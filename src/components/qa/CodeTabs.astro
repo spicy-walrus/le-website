@@ -1,0 +1,32 @@
+---
+// Each fenced code block inside becomes a tab. Without JS every block shows, one after another.
+interface Props { labels: string[] }
+const { labels } = Astro.props;
+---
+<div class="tabs" data-codetabs>
+  <div role="tablist" aria-label="Code samples" class="tablist">
+    {labels.map((l, i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-tab={i}>{l}</button>)}
+  </div>
+  <div class="panels"><slot /></div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-codetabs]")) {
+    const panels = [...root.querySelectorAll<HTMLElement>(".panels > pre")];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const show = (n: number) => {
+      panels.forEach((p, i) => (p.hidden = i !== n));
+      tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === n)));
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+    show(0);
+  }
+</script>
+
+<style>
+  .tabs { border: 1px solid #262b33; border-radius: 12px; overflow: hidden; background: #07080a; }
+  .tablist { display: flex; border-bottom: 1px solid #262b33; font-family: var(--font-mono); }
+  button { height: 44px; padding: 0 18px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #a1a8b3; font: inherit; font-size: 13px; cursor: pointer; }
+  button[aria-selected="true"] { color: #e7e9ec; border-bottom-color: #b6f35c; }
+  .panels :global(pre) { border: 0 !important; border-radius: 0 !important; }
+</style>

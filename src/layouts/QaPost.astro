@@ -1,0 +1,150 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { MarkdownHeading } from "astro";
+import Base from "./Base.astro";
+import { formatDate } from "../lib/posts";
+
+interface Props { post: CollectionEntry<"blog">; headings: MarkdownHeading[]; minutes: number }
+const { post, headings, minutes } = Astro.props;
+const { title, description, date, repo, commits } = post.data;
+const toc = headings.filter((h) => h.depth === 2);
+
+// Falling test tokens behind the page; decorative, stops under reduced motion.
+const TOK = ["assert", "200", "0", "1", "expect(", "404", "retry", "{}", "503", "ok", "fail", "=>", "null", "✓", "✗", "await"];
+const rain = Array.from({ length: 26 }, (_, i) => {
+  const lines = Array.from({ length: 160 }, (_, j) => TOK[(i * 7 + j * 5 + (j % 3) * i) % TOK.length]);
+  return { text: lines.concat(lines).join("\n"), dur: `${40 + ((i * 13) % 35)}s`, offset: `${-((i * 53) % 400)}px` };
+});
+---
+<Base title={title} description={description}>
+  <div class="qa-page">
+    <div class="rain" aria-hidden="true">
+      {rain.map((c) => <span style={`margin-top:${c.offset};animation-duration:${c.dur}`}>{c.text}</span>)}
+    </div>
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="top">
+        <a href="/" class="brand">~/<span>[your-name]</span></a>
+        <nav aria-label="Main"><a href="/">home</a><a href="/?topic=qa#latest">qa</a><a href="/?topic=existence#latest">existence</a><a href="/?topic=tirade#latest">tirades</a></nav>
+      </header>
+
+      <p class="crumb"><a href="/">posts</a> / <span class="lime">QA</span> / {post.id}</p>
+      <h1>{title}</h1>
+      <p class="dek">{description}</p>
+
+      {repo && (
+        <section class="repo" aria-label="Repository">
+          <div class="repo-main">
+            <span class="repo-name">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"></path><path d="M4 18a2 2 0 0 1 2-2h12"></path></svg>
+              {repo.name}
+            </span>
+            <span class="repo-summary">{repo.summary}</span>
+            <span class="badges">
+              {repo.badges.map((b) => <span class={`badge ${b.tone}`}>{b.label}</span>)}
+              {repo.stats && <span class="stats">{repo.stats}</span>}
+            </span>
+          </div>
+          <div class="repo-actions">
+            <a class="btn-primary" href={repo.url}>View on GitHub</a>
+          </div>
+        </section>
+      )}
+
+      <div class="layout">
+        <article class="prose">
+          <slot />
+        </article>
+
+        <aside>
+          <dl class="meta">
+            <dt>published</dt><dd>{formatDate(date)}</dd>
+            <dt>read</dt><dd>{minutes} min</dd>
+            <dt>views</dt><dd data-views>—</dd>
+          </dl>
+          {toc.length > 0 && (
+            <nav aria-label="On this page" class="toc">
+              <span class="aside-label">on this page</span>
+              {toc.map((h, i) => <a href={`#${h.slug}`}>{String(i + 1).padStart(2, "0")} · {h.text}</a>)}
+            </nav>
+          )}
+          {commits && (
+            <div class="commits">
+              <span class="aside-label">recent commits</span>
+              {commits.map((c) => <span class="commit"><span class="sha">{c.sha}</span><span>{c.message}</span></span>)}
+            </div>
+          )}
+        </aside>
+      </div>
+
+      <slot name="after" />
+
+      <footer><span>© {date.getUTCFullYear()} [your-name] · built with astro</span><a href="/">← back home</a></footer>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .qa-page { --q-bg: #0a0c0e; --q-panel: #13161b; --q-line: #262b33; --q-line2: #3a414c; --q-fg: #e7e9ec; --q-soft: #d5d9df; --q-muted: #a1a8b3; --q-lime: #b6f35c; --q-blue: #8ab4ff; --q-orange: #ffa657;
+    position: relative; overflow: hidden; min-height: 100vh; background: var(--q-bg); color: var(--q-fg); }
+  .rain { position: absolute; inset: 0; display: flex; justify-content: space-between; padding: 0 10px; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; color: var(--q-lime); opacity: 0.13; pointer-events: none; overflow: hidden; }
+  .rain span { display: block; white-space: pre; animation: rain linear infinite; }
+  @keyframes rain { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+  .glow { position: absolute; inset: 0 0 auto 0; height: 420px; background: linear-gradient(180deg, rgba(182, 243, 92, 0.1), transparent); }
+  @media (prefers-reduced-motion: reduce) { .rain span { animation: none; } }
+
+  .wrap { position: relative; max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--q-line); font-family: var(--font-mono); }
+  .brand { font-size: 18px; font-weight: 700; }
+  .brand span, .lime { color: var(--q-lime); }
+  .top nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+  .top a:hover, footer a:hover, .crumb a:hover { color: var(--q-lime); }
+
+  .crumb { margin: 40px 0 0; font-family: var(--font-mono); font-size: 14px; color: var(--q-muted); }
+  h1 { margin: 16px 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.02em; max-width: 900px; }
+  .dek { margin: 0 0 36px; font-size: 20px; line-height: 1.6; color: var(--q-muted); max-width: 760px; }
+
+  .repo { border: 1px solid var(--q-line2); border-radius: 16px; background: var(--q-panel); padding: 24px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; }
+  .repo-main { flex: 999 1 420px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .repo-name { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 18px; font-weight: 700; }
+  .repo-name svg { color: var(--q-muted); }
+  .repo-summary { font-size: 15px; color: var(--q-muted); line-height: 1.5; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; }
+  .badge { padding: 4px 8px; border-radius: 6px; }
+  .badge.green { background: #1e3a1a; color: var(--q-lime); }
+  .badge.orange { background: #2a2016; color: var(--q-orange); }
+  .badge.blue { background: #1b2436; color: var(--q-blue); }
+  .badge.grey { background: #22262d; color: var(--q-soft); }
+  .stats { padding: 4px 8px; color: var(--q-muted); }
+  .repo-actions { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
+  .btn-primary { height: 44px; border-radius: 10px; background: var(--q-lime); color: #0e1013; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+
+  .layout { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 48px; align-items: flex-start; }
+  aside { flex: 1 1 240px; display: flex; flex-direction: column; gap: 24px; font-family: var(--font-mono); font-size: 13px; }
+  .meta { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; padding: 20px; border: 1px solid var(--q-line); border-radius: 12px; background: var(--q-panel); }
+  .meta dt { color: var(--q-muted); }
+  .meta dd { margin: 0; }
+  .aside-label { color: var(--q-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
+  .toc, .commits { display: flex; flex-direction: column; gap: 12px; }
+  .toc a:hover { color: var(--q-lime); }
+  .commit { display: flex; flex-direction: column; gap: 2px; }
+  .commit span:last-child { font-family: var(--font-sans); font-size: 14px; }
+  .sha { color: var(--q-blue); }
+
+  .prose { flex: 999 1 620px; min-width: 0; font-size: 18px; line-height: 1.75; color: var(--q-soft); display: flex; flex-direction: column; gap: 22px; }
+  .prose :global(p) { margin: 0; }
+  .prose :global(h2) { margin: 16px 0 0; font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--q-fg); counter-increment: h2; }
+  .prose :global(h2)::before { content: counter(h2, decimal-leading-zero) " "; color: var(--q-lime); }
+  .prose { counter-reset: h2; }
+  .prose :global(a) { color: var(--q-lime); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(code:not(pre code)) { font-family: var(--font-mono); font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--q-panel); }
+  .prose :global(pre) { margin: 0; padding: 20px 24px; border: 1px solid var(--q-line); border-radius: 12px; font-size: 14px; line-height: 1.7; overflow-x: auto; }
+  .prose :global(pre code) { font-family: var(--font-mono); }
+  .prose :global(table) { border-collapse: separate; border-spacing: 0; overflow: clip; width: 100%; border: 1px solid var(--q-line); border-radius: 12px; font-size: 15px; line-height: 1.5; background: var(--q-bg); }
+  .prose :global(th) { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--q-muted); background: var(--q-panel); text-align: left; }
+  .prose :global(th), .prose :global(td) { padding: 14px 16px; border-bottom: 1px solid var(--q-line); vertical-align: top; }
+  .prose :global(tbody tr:last-child td) { border-bottom: 0; }
+
+  footer { margin-top: 80px; padding: 36px 0 56px; border-top: 1px solid var(--q-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 13px; color: var(--q-muted); }
+</style>

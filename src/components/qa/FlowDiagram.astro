@@ -1,0 +1,19 @@
+---
+interface Props { steps: string[]; highlight?: string }
+const { steps, highlight } = Astro.props;
+---
+<ol class="flow" aria-label="Request path">
+  {steps.map((s, i) => (
+    <>
+      {i > 0 && <li aria-hidden="true" class="arrow">→</li>}
+      <li class:list={["step", { hot: s === highlight }]}>{s}</li>
+    </>
+  ))}
+</ol>
+
+<style>
+  .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 14px; }
+  .step { padding: 14px 16px; border: 1px solid #3a414c; border-radius: 10px; background: #13161b; color: #e7e9ec; }
+  .hot { border-color: #b6f35c; background: #1a2414; color: #b6f35c; }
+  .arrow { color: #a1a8b3; }
+</style>

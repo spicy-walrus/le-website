@@ -10,6 +10,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
     "@astrojs/netlify": "^8.2.15",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/svelte": "^9.1.7",

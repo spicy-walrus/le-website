@@ -1,0 +1,18 @@
+---
+interface Props { passed: number; failed: number; flaky: number; note?: string }
+const { passed, failed, flaky, note } = Astro.props;
+const total = passed + failed + flaky;
+---
+<div class="testbar">
+  <div class="bar" role="img" aria-label={`${total} tests: ${passed} passed, ${failed} failed, ${flaky} flaky`}>
+    <span style={`flex:${passed}`} class="p"></span><span style={`flex:${failed}`} class="f"></span><span style={`flex:${flaky}`} class="k"></span>
+  </div>
+  <span class="legend"><span class="pt">{passed} passed</span> · <span class="ft">{failed} failed</span> · <span class="kt">{flaky} flaky</span>{note && ` · ${note}`}</span>
+</div>
+
+<style>
+  .testbar { display: flex; flex-direction: column; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: #a1a8b3; }
+  .bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; }
+  .p { background: #b6f35c; } .f { background: #ff6b6b; } .k { background: #ffa657; }
+  .pt { color: #b6f35c; } .ft { color: #ff8a8a; } .kt { color: #ffa657; }
+</style>
