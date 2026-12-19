@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { block } from "./lib/blocks";
+import { block, dropNulls } from "./lib/blocks";
 
 const repo = z.object({
   name: z.string(),
@@ -31,10 +31,11 @@ const blog = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     kind: z.enum(["qa", "existence", "tirade"]),
-    repo: repo.optional(),
-    commits: z.array(z.object({ sha: z.string(), message: z.string() })).optional(),
-    trip: trip.optional(),
-    blocks: z.array(block).default([]),
+    // Optional sections may come back from the CMS as null when left empty.
+    repo: z.preprocess(dropNulls, repo.optional()),
+    commits: z.preprocess(dropNulls, z.array(z.object({ sha: z.string(), message: z.string() })).optional()),
+    trip: z.preprocess(dropNulls, trip.optional()),
+    blocks: z.preprocess(dropNulls, z.array(block).default([])),
   }),
 });
 

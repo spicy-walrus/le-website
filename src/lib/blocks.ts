@@ -21,6 +21,13 @@ export const BLOCKS = {
 
 export type BlockType = keyof typeof BLOCKS;
 
+/** The CMS saves empty optional fields as null; treat null as "not set" so the schema's defaults apply. */
+export const dropNulls = (v: unknown): unknown =>
+  v === null ? undefined
+  : Array.isArray(v) ? v.map(dropNulls)
+  : typeof v === "object" && v ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== null).map(([k, x]) => [k, dropNulls(x)]))
+  : v;
+
 export const block = z.discriminatedUnion("type", [
   BLOCKS.text.extend({ type: z.literal("text") }),
   BLOCKS.quote.extend({ type: z.literal("quote") }),

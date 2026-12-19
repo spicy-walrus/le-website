@@ -25,3 +25,16 @@ describe("CMS config matches the block schema", () => {
     expect(config.collections[0].extension).toBe("md");
   });
 });
+
+describe("what the CMS saves", () => {
+  it("parses blocks with empty optional fields saved as null", async () => {
+    const { block, dropNulls } = await import("./blocks");
+    const { z } = await import("astro/zod");
+    // Shape of a real save from /admin (19 Dec): empty number and size left as null.
+    const saved = [{ type: "layers", start: null, layers: [{ name: "A", date: "d", title: "t", text: "x", size: null }] }, { type: "text", heading: null, md: null, note: null }];
+    const parsed = z.array(block).parse(dropNulls(saved)) as Array<Record<string, unknown>>;
+    expect(parsed[0]).toMatchObject({ type: "layers", layers: [{ size: "medium" }] });
+    expect(parsed[0].start).toBeUndefined();
+    expect(parsed[1]).toEqual({ type: "text", md: "" });
+  });
+});
