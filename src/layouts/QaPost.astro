@@ -4,6 +4,7 @@ import type { MarkdownHeading } from "astro";
 import Base from "./Base.astro";
 import Icon from "../components/Icon.astro";
 import SiteNav from "../components/SiteNav.astro";
+import { handle } from "../lib/site";
 import { formatDate } from "../lib/posts";
 
 // A post, or a listing page (QA index) that passes title and description instead.
@@ -31,7 +32,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
 
     <div class="wrap">
       <header class="top">
-        <a href="/" class="brand">~/<span>the-jacob-reynolds</span></a>
+        <a href="/" class="brand">~/<span>{handle}</span></a>
         <SiteNav theme="qa" current="qa" />
       </header>
 
@@ -85,7 +86,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
 
       <slot name="after" />
 
-      <footer><span>© {new Date().getUTCFullYear()} the-jacob-reynolds · built with astro</span><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
+      <footer><span>© {new Date().getUTCFullYear()} {handle} · built with astro</span><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
     </div>
   </div>
 </Base>

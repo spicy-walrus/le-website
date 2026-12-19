@@ -2,13 +2,48 @@
 backend:
   name: github
   repo: spicy-walrus/le-website
-  branch: main
+  # Saves go to the drafts branch: no Netlify build. Publishing = merging content into main (one deploy).
+  branch: content
   auth_methods: [token]
 site_url: https://spicy-walrus-le-website.netlify.app
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
 collections:
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Site settings
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Your name, widget: string, hint: "Shown in every header and footer. QA pages show it as a shell handle." }
+          - { name: description, label: Site description, widget: text, hint: "For search engines and link previews." }
+          - { name: github, label: GitHub link, widget: string }
+          - name: home
+            label: Home page
+            widget: object
+            fields:
+              - { name: headline, label: Headline, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: about, label: About tile, widget: text }
+              - { name: now, label: Now tile, widget: text }
+          - name: topics
+            label: Topic pages
+            widget: object
+            fields:
+              - name: qa
+                label: QA page
+                widget: object
+                fields: [{ name: title, label: Title, widget: string }, { name: intro, label: Intro, widget: text }]
+              - name: existence
+                label: Existence page
+                widget: object
+                fields: [{ name: title, label: Title, widget: string }, { name: intro, label: Intro, widget: text }]
+              - name: tirade
+                label: Titillating tirades page
+                widget: object
+                fields: [{ name: title, label: Title, widget: string }, { name: intro, label: Intro, widget: text }]
   - name: posts
     label: Posts
     label_singular: Post

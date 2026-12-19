@@ -5,6 +5,7 @@ import FlipMosaic from "../components/FlipMosaic.astro";
 import PostFinder from "../components/PostFinder.svelte";
 import Icon from "../components/Icon.astro";
 import SiteNav from "../components/SiteNav.astro";
+import { site } from "../lib/site";
 import { formatDate, newestFirst, postText, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst(await getCollection("blog"));
@@ -26,13 +27,13 @@ const rain = Array.from({ length: 12 }, (_, i) => {
     <FlipMosaic />
     <div class="wrap">
       <header class="top">
-        <a href="/" class="brand">The Jacob Reynolds<span>.</span></a>
+        <a href="/" class="brand">{site.name}<span>.</span></a>
         <SiteNav theme="home" current="home" />
       </header>
 
       <section class="hero">
-        <h1>Code, ruins, and opinions nobody asked for.</h1>
-        <p>A tester’s blog in three moods: QA for the day job, Existence for the trips and big questions, and Titillating tirades for everything else.</p>
+        <h1>{site.home.headline}</h1>
+        <p>{site.home.intro}</p>
       </section>
 
       <div class="bento">
@@ -76,16 +77,16 @@ const rain = Array.from({ length: 12 }, (_, i) => {
         </a>
 
         <div id="about" class="tile about">
-          <p>Hi, I’m The Jacob Reynolds. I break software for a living and wander around old ruins when I can.</p>
+          <p>{site.home.about}</p>
           <div class="links">
-            <a class="btn btn--tile" style="--c: var(--qa)" href="https://github.com/spicy-walrus"><span class="btn__cell"><Icon name="code" /></span>GitHub</a>
+            <a class="btn btn--tile" style="--c: var(--qa)" href={site.github}><span class="btn__cell"><Icon name="code" /></span>GitHub</a>
             <a class="btn btn--tile" style="--c: var(--ex)" href="/rss.xml"><span class="btn__cell"><Icon name="rss" /></span>RSS</a>
           </div>
         </div>
 
         <div class="tile visits">
           <span class="label"><span class="live" aria-hidden="true"></span>NOW</span>
-          <span class="now">Reading about Karahan Tepe and rewriting a flaky test.</span>
+          <span class="now">{site.home.now}</span>
         </div>
       </div>
 
@@ -94,7 +95,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
         <PostFinder client:visible posts={list} />
       </section>
 
-      <footer><span>© {new Date().getFullYear()} The Jacob Reynolds</span><span>Built with Astro · hosted on Netlify</span></footer>
+      <footer><span>© {new Date().getFullYear()} {site.name}</span><span>Built with Astro · hosted on Netlify</span></footer>
     </div>
   </div>
 </Base>

@@ -2,11 +2,12 @@
 import { getCollection } from "astro:content";
 import QaPost from "../layouts/QaPost.astro";
 import Icon from "../components/Icon.astro";
+import { site } from "../lib/site";
 import { formatDate, newestFirst, postText, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kind === "qa"));
 ---
-<QaPost title="QA" description="Tests, tools, and the things they caught. Every post here is a run; every bug is a finding.">
+<QaPost title={site.topics.qa.title} description={site.topics.qa.intro}>
   <ul class="runs">
     {posts.map((p) => (
       <li>

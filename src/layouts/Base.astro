@@ -8,9 +8,10 @@ import "@fontsource-variable/geist-mono";
 import "@fontsource/playfair-display/600-italic.css";
 import "../styles/theme.css";
 import "../styles/buttons.css";
+import { site } from "../lib/site";
 
 interface Props { title: string; description?: string }
-const { title, description = "A tester's blog: QA, Existence and Titillating tirades." } = Astro.props;
+const { title, description = site.description } = Astro.props;
 const pageTitle = title === "le website" ? title : `${title} · le website`;
 ---
 <html lang="en">

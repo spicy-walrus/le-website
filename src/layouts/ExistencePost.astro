@@ -6,6 +6,7 @@ import Base from "./Base.astro";
 import DayTabs from "../components/existence/DayTabs.svelte";
 import Icon from "../components/Icon.astro";
 import SiteNav from "../components/SiteNav.astro";
+import { site } from "../lib/site";
 import { formatDate } from "../lib/posts";
 
 // A post, or the Existence index (title, description and map stops passed in).
@@ -62,7 +63,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
 
     <div class="wrap">
       <header class="top">
-        <a href="/" class="brand">The Jacob Reynolds</a>
+        <a href="/" class="brand">{site.name}</a>
         <SiteNav theme="existence" current="existence" />
       </header>
 
@@ -140,7 +141,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
 
       <slot name="after" />
 
-      <footer><span>© {new Date().getUTCFullYear()} The Jacob Reynolds{date && ` · ${formatDate(date)} · ${minutes} min read`}</span><a class="btn btn--stamp btn--sm" style="--c: #ff7a6b" href="/"><Icon name="back" size={16} />Back home</a></footer>
+      <footer><span>© {new Date().getUTCFullYear()} {site.name}{date && ` · ${formatDate(date)} · ${minutes} min read`}</span><a class="btn btn--stamp btn--sm" style="--c: #ff7a6b" href="/"><Icon name="back" size={16} />Back home</a></footer>
     </div>
   </div>
 </Base>

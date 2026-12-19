@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import ExistencePost from "../layouts/ExistencePost.astro";
 import Icon from "../components/Icon.astro";
+import { site } from "../lib/site";
 import { formatDate, newestFirst } from "../lib/posts";
 
 const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kind === "existence"));
@@ -9,7 +10,7 @@ const stops = posts.find((p) => p.data.trip)?.data.trip?.stops;
 const tints = ["#ffd84d", "#ff7a59", "#14b8a6"];
 const tilts = ["-1.5deg", "1deg", "-0.5deg"];
 ---
-<ExistencePost title="Existence" description="Trips, dig sites, and the big questions on the way. Postcards from wherever I wandered off to." stops={stops}>
+<ExistencePost title={site.topics.existence.title} description={site.topics.existence.intro} stops={stops}>
   <div class="cards">
     {posts.map((p, i) => (
       <article class="postcard" style={`transform:rotate(${tilts[i % 3]})`}>

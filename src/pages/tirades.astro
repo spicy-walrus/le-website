@@ -1,12 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 import TiradePost from "../layouts/TiradePost.astro";
+import { site } from "../lib/site";
 import { formatDate, newestFirst } from "../lib/posts";
 
 const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kind === "tirade"));
 const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 ---
-<TiradePost title="Titillating tirades" description="Opinions, delivered with feeling. Arguments in numbered steps, footnotes in the margin, and a vote at the end.">
+<TiradePost title={site.topics.tirade.title} description={site.topics.tirade.intro}>
   <ol class="entries">
     {posts.map((p, i) => (
       <li>

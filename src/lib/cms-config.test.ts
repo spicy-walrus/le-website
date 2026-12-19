@@ -6,7 +6,8 @@ import { BLOCKS } from "./blocks";
 // The editor (/admin) and the site must agree on blocks, or a saved post would fail the build.
 type Field = { name: string; types?: { name: string; fields?: Field[] }[] };
 const config = parse(readFileSync("public/admin/config.yml", "utf8"));
-const fields: Field[] = config.collections[0].fields;
+const posts = config.collections.find((c: { name: string }) => c.name === "posts");
+const fields: Field[] = posts.fields;
 const blockTypes = fields.find((f) => f.name === "blocks")!.types!;
 
 describe("CMS config matches the block schema", () => {
@@ -21,8 +22,8 @@ describe("CMS config matches the block schema", () => {
   }
 
   it("saves posts where the site reads them", () => {
-    expect(config.collections[0].folder).toBe("src/content/blog");
-    expect(config.collections[0].extension).toBe("md");
+    expect(posts.folder).toBe("src/content/blog");
+    expect(posts.extension).toBe("md");
   });
 });
 
@@ -36,5 +37,18 @@ describe("what the CMS saves", () => {
     expect(parsed[0]).toMatchObject({ type: "layers", layers: [{ size: "medium" }] });
     expect(parsed[0].start).toBeUndefined();
     expect(parsed[1]).toEqual({ type: "text", md: "" });
+  });
+});
+
+describe("Site settings form matches the site schema", () => {
+  it("edits src/data/site.json with exactly the schema's fields, at every level", async () => {
+    const { siteSchema } = await import("./site");
+    type Nested = { name: string; fields?: Nested[] };
+    const fromConfig = (fs: Nested[]): unknown => Object.fromEntries(fs.map((f) => [f.name, f.fields ? fromConfig(f.fields) : true]));
+    const fromSchema = (s: { shape?: Record<string, unknown> }): unknown =>
+      Object.fromEntries(Object.entries(s.shape ?? {}).map(([k, v]) => [k, (v as { shape?: unknown }).shape ? fromSchema(v as { shape: Record<string, unknown> }) : true]));
+    const settings = config.collections.find((c: { name: string }) => c.name === "settings").files[0];
+    expect(settings.file).toBe("src/data/site.json");
+    expect(fromConfig(settings.fields)).toEqual(fromSchema(siteSchema));
   });
 });

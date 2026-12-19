@@ -1,0 +1,16 @@
+{
+  "name": "The Jacob Reynolds",
+  "description": "A tester's blog: QA, Existence and Titillating tirades.",
+  "github": "https://github.com/spicy-walrus",
+  "home": {
+    "headline": "Code, ruins, and opinions nobody asked for.",
+    "intro": "A tester’s blog in three moods: QA for the day job, Existence for the trips and big questions, and Titillating tirades for everything else.",
+    "about": "Hi, I’m The Jacob Reynolds. I break software for a living and wander around old ruins when I can.",
+    "now": "Reading about Karahan Tepe and rewriting a flaky test."
+  },
+  "topics": {
+    "qa": { "title": "QA", "intro": "Tests, tools, and the things they caught. Every post here is a run; every bug is a finding." },
+    "existence": { "title": "Existence", "intro": "Trips, dig sites, and the big questions on the way. Postcards from wherever I wandered off to." },
+    "tirade": { "title": "Titillating tirades", "intro": "Opinions, delivered with feeling. Arguments in numbered steps, footnotes in the margin, and a vote at the end." }
+  }
+}

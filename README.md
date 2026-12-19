@@ -31,17 +31,23 @@ CI runs all of it on every push and pull request. Screenshot comparisons only ru
 ## Writing posts
 
 Open `/admin` on the live site and sign in with a GitHub token (fine-grained, this repo only, Contents: read and write).
-A post is a title, description, date and topic, plus **blocks** you add and reorder: text, pull quote, table, and each
-design's pieces (code tabs, test bar, layer picker, photos, argument, dialogue, vote). Saving commits to `main`.
 
-Block types live in `src/lib/blocks.ts` and are mirrored in `public/admin/config.yml`; a unit test fails if they drift apart.
-A new block type needs both, plus a case in `src/components/Blocks.astro`.
+- **Posts:** a title, description, date and topic, plus **blocks** you add and reorder: text, pull quote, table, and each
+  design's pieces (code tabs, test bar, layer picker, photos, argument, dialogue, vote).
+- **Site settings:** your name, the home page headline, intro, About and Now tiles, GitHub link, and each topic page's title and intro.
+
+Saves go to the **`content` branch** as drafts: no build, nothing goes live. To publish a batch, merge `content` into `main`
+(a pull request `content → main` on GitHub, or `git merge origin/content` locally and push). That is one deploy.
+
+Block types live in `src/lib/blocks.ts`, site text in `src/data/site.json` (schema in `src/lib/site.ts`); both are mirrored in
+`public/admin/config.yml`, and unit tests fail if they drift apart. A new block type also needs a case in `src/components/Blocks.astro`.
 
 ## Where things are
 
 | Path | What |
 | --- | --- |
 | `src/content/blog/` | Posts |
+| `src/data/site.json` | Site settings (page text) |
 | `src/layouts/` | The three post designs (also used for the topic pages) |
 | `src/components/` | Blocks, islands, buttons, nav |
 | `src/styles/` | Theme tokens and the shared button styles |
