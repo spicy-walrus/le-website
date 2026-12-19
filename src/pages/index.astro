@@ -15,10 +15,11 @@ const list = posts.map((p) => ({ url: `/blog/${p.id}/`, title: p.data.title, des
 
 // Columns of test tokens for the QA tile's code rain (static; decorative).
 const TOKENS = ["assert", "200", "0", "1", "expect(", "404", "retry", "{}", "503", "ok", "fail", "=>", "null", "1", "0"];
-const rain = Array.from({ length: 12 }, (_, i) => ({
-  offset: `${((i * 37) % 90) - 60}px`,
-  text: Array.from({ length: 28 }, (_, j) => TOKENS[(i * 7 + j * 5) % TOKENS.length]).join("\n"),
-}));
+// Text is doubled so the column can loop when it falls on hover.
+const rain = Array.from({ length: 12 }, (_, i) => {
+  const col = Array.from({ length: 28 }, (_, j) => TOKENS[(i * 7 + j * 5) % TOKENS.length]);
+  return { offset: `${((i * 37) % 90) - 60}px`, dur: `${6 + ((i * 5) % 7)}s`, text: col.concat(col).join("\n") };
+});
 ---
 <Base title="le website">
   <div class="page">
@@ -38,7 +39,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
         <a class="tile qa" href={`/blog/${qa.id}/`}>
           <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
           <div class="rain" aria-hidden="true">
-            {rain.map((c) => <span style={`margin-top:${c.offset}`}>{c.text}</span>)}
+            {rain.map((c) => <span style={`margin-top:${c.offset};--d:${c.dur}`}>{c.text}</span>)}
           </div>
           <div class="fade" aria-hidden="true"></div>
           <div class="tile-body">
@@ -83,7 +84,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
         </div>
 
         <div class="tile visits">
-          <span class="label">NOW</span>
+          <span class="label"><span class="live" aria-hidden="true"></span>NOW</span>
           <span class="now">Reading about Karahan Tepe and rewriting a flaky test.</span>
         </div>
       </div>
@@ -133,7 +134,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
   .ex .chip { background: var(--ex-ink); color: var(--ex); }
 
   .tt { flex: 1 1 340px; min-height: 320px; background: var(--tt-bg); color: var(--fg); }
-  .rays { position: absolute; left: 50%; top: -40%; width: 140%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: repeating-conic-gradient(from 0deg, var(--tt-ray) 0deg 2deg, transparent 2deg 12deg); }
+  .rays { position: absolute; left: -20%; top: -40%; width: 140%; aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(from 0deg, var(--tt-ray) 0deg 2deg, transparent 2deg 12deg); }
   .frame { position: absolute; inset: 12px; border: 1px solid var(--tt-metal); border-radius: 16px; opacity: 0.6; }
   .tt .chip { border: 1px solid var(--tt-metal); color: var(--tt-metal); letter-spacing: 0.08em; }
   .tt .title { font-family: var(--font-display); font-style: italic; font-weight: 600; line-height: 1.15; }
@@ -150,6 +151,23 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
   h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
 
   footer { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+
+  /* Hover: motion inside each card */
+  .qa:hover .rain span { animation: fall var(--d) linear infinite; }
+  .ex:hover .route { animation: march 0.9s linear infinite; }
+  .ex circle { transform-box: fill-box; transform-origin: center; }
+  .ex:hover circle { animation: bob 1.6s ease-in-out infinite; }
+  .ex:hover circle:nth-of-type(2) { animation-delay: -0.5s; }
+  .ex:hover circle:nth-of-type(3) { animation-delay: -1s; }
+  .tt:hover .rays { animation: spin 24s linear infinite; }
+  .label { display: inline-flex; align-items: center; gap: 8px; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .visits:hover .live { animation: live 1.2s ease-out infinite; }
+  @keyframes fall { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+  @keyframes march { to { stroke-dashoffset: -14; } }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes live { 0% { box-shadow: 0 0 0 0 currentColor; } 100% { box-shadow: 0 0 0 8px transparent; } }
 
   /* Hover: a bright segment races round the tile's edge */
   .trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
@@ -168,5 +186,6 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
   @media (prefers-reduced-motion: reduce) {
     .tile { transition: none; } a.tile:hover { transform: none; }
     a.tile:hover .trace rect, a.tile:focus-visible .trace rect { animation: none; stroke-dasharray: none; }
+    .qa:hover .rain span, .ex:hover .route, .ex:hover circle, .tt:hover .rays, .visits:hover .live { animation: none; }
   }
 </style>

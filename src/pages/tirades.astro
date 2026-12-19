@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import TiradePost from "../layouts/TiradePost.astro";
-import Icon from "../components/Icon.astro";
 import { formatDate, newestFirst } from "../lib/posts";
 
 const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kind === "tirade"));

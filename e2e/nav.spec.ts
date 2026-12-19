@@ -1,0 +1,28 @@
+import { expect, test } from "@playwright/test";
+
+const TOPICS = [
+  { tab: "QA", short: "qa", path: "/qa/", heading: "QA" },
+  { tab: "Existence", short: "existence", path: "/existence/", heading: "Existence" },
+  { tab: "Titillating tirades", short: "tirades", path: "/tirades/", heading: "Titillating tirades" },
+];
+
+test("home marks its own tab as current", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+});
+
+for (const t of TOPICS) {
+  test(`the ${t.tab} tab opens its topic page, which links to its posts`, async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: t.tab, exact: true }).click();
+    await expect(page).toHaveURL(t.path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(t.heading);
+    // The topic page marks its own tab (QA's tabs use short names).
+    await expect(page.getByRole("navigation", { name: "Main" }).locator('[aria-current="page"]')).toContainText(t.short === "qa" ? "qa" : t.tab);
+    const first = page.locator("main, article, .listing, .runs, .entries").getByRole("link").first();
+    const href = await first.getAttribute("href");
+    expect(href).toMatch(/^\/blog\/.+\/$/);
+    await first.click();
+    await expect(page).toHaveURL(href!);
+  });
+}

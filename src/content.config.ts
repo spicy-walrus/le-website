@@ -4,7 +4,7 @@ import { z } from "astro/zod";
 
 const repo = z.object({
   name: z.string(),
-  url: z.string().url(),
+  url: z.url(),
   summary: z.string(),
   badges: z.array(z.object({ label: z.string(), tone: z.enum(["green", "orange", "blue", "grey"]) })).default([]),
   stats: z.string().optional(),

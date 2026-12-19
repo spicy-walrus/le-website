@@ -7,7 +7,9 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "e2e": "playwright test",
+    "e2e:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.1-noble bash -lc 'npm i -g pnpm@12.29.0 >/dev/null && CI=true pnpm install --frozen-lockfile && pnpm build && pnpm exec playwright test e2e/visual.spec.ts --update-snapshots'"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
@@ -25,6 +27,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/svelte": "^5.4.2",
     "happy-dom": "^21.0.4",
     "pagefind": "^1.6.0",
