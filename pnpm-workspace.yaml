@@ -1,2 +1,9 @@
 allowBuilds:
   esbuild: true
+# Security: force patched versions of transitive deps (Dependabot alerts, 19 Dec 2026).
+# All come in through astro and @astrojs/netlify; drop each once upstream ships the fix.
+overrides:
+  tar: ">=8.0.2"
+  css-what: ">=8.1.0"
+  glob@>=13.0.0 <14.0.6: ">=14.0.6"
+  minimatch@>=7.0.0 <11.0.8: ">=11.0.8"
