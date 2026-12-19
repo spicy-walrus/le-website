@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bento home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0D10}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.tile{transition:transform .2s ease}.tile:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion: reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #ECEDEF; background: #0C0D10; min-height: 100%">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 28px 56px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0">
+<a href="HomeBento.dc.html" style="font-size: 18px; font-weight: 700; letter-spacing: -0.01em">[your name]</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 14px; color: #A3A7B0">
+<a href="QAPost.dc.html">QA</a><a href="ExistencePost.dc.html">Existence</a><a href="TiradePost.dc.html">Titillating tirades</a><a href="#about">About</a>
+<a href="#latest" style="height: 36px; padding: 0 12px; border: 1px solid #2A2D35; border-radius: 10px; display: flex; align-items: center; gap: 8px; color: #ECEDEF"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A7B0">⌘K</span></a>
+</nav>
+</header>
+
+<section style="padding: 56px 0 40px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: clamp(44px, 6.5vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; max-width: 900px">Code, ruins, and opinions nobody asked for.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #A3A7B0; max-width: 560px">A tester’s blog in three moods: QA for the day job, Existence for the trips and big questions, and Titillating tirades for everything else.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+
+<a class="tile" href="QAPost.dc.html" style="flex: 2 1 560px; min-height: 420px; position: relative; overflow: hidden; border-radius: 24px; background: #07090B; border: 1px solid #1D2A17; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; gap: 18px; padding: 16px; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.5; color: #B6F35C; opacity: 0.28; overflow: hidden">
+<sc-for list="{{rain}}" as="col" hint-placeholder-count="12">
+<span style="flex: 1; white-space: pre; margin-top: {{col.offset}}">{{col.text}}</span>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,11,0) 30%, #07090B 85%)"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #B6F35C; color: #07090B; font-size: 12px; font-weight: 700; letter-spacing: 0.04em">QA</span>
+<span style="font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; max-width: 560px">fault-proxy: breaking mobile networks on purpose</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #A3A7B0">6 Dec 2026 · 9 min · 1,930 reads</span>
+</div>
+</a>
+
+<a class="tile" href="ExistencePost.dc.html" style="flex: 1 1 340px; min-height: 420px; position: relative; overflow: hidden; border-radius: 24px; background: #FFD84D; color: #1B1A17; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; box-sizing: border-box">
+<svg aria-hidden="true" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path d="M-20 90 C60 40 120 140 200 90 S340 40 420 100" fill="none" stroke="#F5B700" stroke-width="2"></path>
+<path d="M-20 140 C60 90 120 190 200 140 S340 90 420 150" fill="none" stroke="#F5B700" stroke-width="2"></path>
+<path d="M-20 190 C60 140 120 240 200 190 S340 140 420 200" fill="none" stroke="#F5B700" stroke-width="2"></path>
+<path d="M40 60 C120 120 90 200 200 200 S300 120 350 60" fill="none" stroke="#FF5A47" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"></path>
+<circle cx="40" cy="60" r="9" fill="#14B8A6"></circle><circle cx="200" cy="200" r="9" fill="#FF5A47"></circle><circle cx="350" cy="60" r="9" fill="#4361EE"></circle>
+</svg>
+<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #1B1A17; color: #FFD84D; font-size: 12px; font-weight: 700; letter-spacing: 0.04em">EXISTENCE</span>
+<span style="font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">Eleven thousand years, seen from a walkway</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #4A4535">14 Dec 2026 · 10 min</span>
+</div>
+</a>
+
+<a class="tile" href="TiradePost.dc.html" style="flex: 1 1 340px; min-height: 320px; position: relative; overflow: hidden; border-radius: 24px; background: #0F1F1A; color: #F1E7CF; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: -40%; width: 140%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(212,175,55,0.35) 0deg 2deg, transparent 2deg 12deg)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 12px; border: 1px solid rgba(212,175,55,0.6); border-radius: 16px"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; padding: 5px 10px; border: 1px solid #D4AF37; border-radius: 999px; color: #D4AF37; font-size: 12px; font-weight: 700; letter-spacing: 0.08em">TITILLATING TIRADES</span>
+<span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; font-size: 30px; line-height: 1.15">Is a bug still a bug if nobody files it?</span>
+</div>
+</a>
+
+<div id="about" style="flex: 1 1 340px; min-height: 320px; border-radius: 24px; background: #15171C; border: 1px solid #23262E; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div data-picture-slot style="width: 64px; height: 64px; border-radius: 50%; background: #2A2D35; font-size: 10px; color: #A3A7B0; display: flex; align-items: center; justify-content: center">You</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Hi, I’m [your name]. I break software for a living and wander around old ruins when I can.</p>
+</div>
+<div style="display: flex; gap: 10px">
+<a href="#about" style="height: 44px; padding: 0 16px; border-radius: 12px; background: #ECEDEF; color: #0C0D10; font-size: 14px; font-weight: 600; display: flex; align-items: center">GitHub</a>
+<a href="#about" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #2A2D35; font-size: 14px; font-weight: 600; display: flex; align-items: center">RSS</a>
+</div>
+</div>
+
+<div style="flex: 1 1 240px; min-height: 320px; border-radius: 24px; background: #15171C; border: 1px solid #23262E; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3A7B0">VISITS · LIVE FROM THE RUST API</span>
+<span style="font-size: 56px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">48,213</span>
+<span style="font-size: 15px; line-height: 1.5; color: #A3A7B0">Now: reading about Karahan Tepe and rewriting a flaky test.</span>
+</div>
+</div>
+
+<section id="latest" style="margin-top: 64px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Everything</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+</sc-for>
+<label for="sb" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search posts</label>
+<input id="sb" type="search" placeholder="Search…" value="{{q}}" onInput="{{onSearch}}" style="height: 40px; width: 200px; padding: 0 14px; border-radius: 999px; border: 1px solid #2A2D35; background: #15171C; color: #ECEDEF; font: inherit; font-size: 14px">
+</div>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #23262E">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="6">
+<li style="border-bottom: 1px solid #23262E">
+<a href="{{p.href}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 18px 4px">
+<span style="flex: 0 0 170px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A3A7B0"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{p.color}}"></span>{{p.cat}}</span>
+<span style="flex: 999 1 360px; font-size: 18px; font-weight: 500">{{p.title}}</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #A3A7B0">{{p.date}}</span>
+</a>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #A3A7B0">No posts match “{{q}}”.</p></sc-if>
+</section>
+
+<footer style="margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #A3A7B0"><span>© 2026 [your name]</span><span>Built with Astro · API in Rust</span></footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
+const CATS = { qa: { label: 'QA', color: '#B6F35C', href: 'QAPost.dc.html' }, ex: { label: 'Existence', color: '#FFD84D', href: 'ExistencePost.dc.html' }, tt: { label: 'Titillating tirades', color: '#D4AF37', href: 'TiradePost.dc.html' } };
+const POSTS = [
+  { cat: 'ex', title: 'Eleven thousand years, seen from a walkway', date: '14 Dec 2026' },
+  { cat: 'qa', title: 'fault-proxy: breaking mobile networks on purpose', date: '6 Dec 2026' },
+  { cat: 'tt', title: 'On doing the least that fully works', date: '24 Nov 2026' },
+  { cat: 'tt', title: 'Is a bug still a bug if nobody files it?', date: '19 Nov 2026' },
+  { cat: 'tt', title: 'Every meeting could have been a checklist', date: '15 Nov 2026' },
+  { cat: 'qa', title: 'Flaky is a diagnosis, not a category', date: '3 Nov 2026' },
+  { cat: 'ex', title: 'A weekend sieving spoil at a community dig', date: '20 Oct 2026' }
+];
+const TOKENS = ['assert', '200', '0', '1', 'expect(', '404', 'retry', '{}', '503', 'ok', 'fail', '=>', 'null', '1', '0'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'all', q: '' }; }
+  renderVals() {
+    const { cat, q } = this.state, s = q.trim().toLowerCase();
+    const rain = Array.from({ length: 12 }, (_, i) => ({ offset: ((i * 37) % 90) - 60 + 'px', text: Array.from({ length: 28 }, (_, j) => TOKENS[(i * 7 + j * 5) % TOKENS.length]).join('\n') }));
+    const posts = POSTS.filter((p) => (cat === 'all' || p.cat === cat) && (!s || p.title.toLowerCase().includes(s))).map((p) => ({ ...p, cat: CATS[p.cat].label, color: CATS[p.cat].color, href: CATS[p.cat].href }));
+    const chips = [['all', 'All'], ['qa', 'QA'], ['ex', 'Existence'], ['tt', 'Titillating tirades']].map(([id, label]) => ({ label, pressed: cat === id ? 'true' : 'false', bg: cat === id ? '#ECEDEF' : 'transparent', fg: cat === id ? '#0C0D10' : '#ECEDEF', border: cat === id ? '#ECEDEF' : '#2A2D35', pick: () => this.setState({ cat: id }) }));
+    return { rain, posts, chips, q, none: posts.length === 0, onSearch: (e) => this.setState({ q: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

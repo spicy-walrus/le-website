@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Existence travel log</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #4361EE;outline-offset:3px}
+.march{stroke-dasharray:10 10;animation:march 1.2s linear infinite}@keyframes march{to{stroke-dashoffset:-20}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}@keyframes ping{from{transform:scale(.4);opacity:.7}to{transform:scale(2.4);opacity:0}}
+.plane{offset-rotate:auto;animation:fly 14s linear infinite}@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+.cloud{animation:cloud 46s linear infinite}@keyframes cloud{from{transform:translateX(-320px)}to{transform:translateX(1560px)}}
+.twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.dt{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:2px solid #1B1A17;border-radius:16px}
+.dt th,.dt td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:2px solid #F3E6C4}
+.dt tbody tr:last-child th,.dt tbody tr:last-child td{border-bottom:0}
+@media (prefers-reduced-motion: reduce){.march,.bob,.ping,.plane,.cloud,.twinkle{animation:none}}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: {{th.ink}}; background: {{th.bg}}; min-height: 100%; position: relative; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 1280 4300" preserveAspectRatio="xMidYMin slice" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="2.4" fill="{{th.dot}}"></circle></pattern>
+<pattern id="landdots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="3.6" fill="{{th.land}}"></circle></pattern></defs>
+<rect width="1280" height="4300" fill="url(#dots)"></rect>
+<path d="M840 60 C1000 30 1220 90 1270 240 C1300 360 1170 440 1050 400 C930 360 870 220 840 60 Z" fill="url(#landdots)"></path>
+<path d="M-20 1120 C140 1060 270 1150 250 1300 C230 1430 70 1470 -20 1430 Z" fill="url(#landdots)"></path>
+<path d="M1080 2180 C1210 2140 1300 2230 1300 2380 C1300 2500 1170 2540 1110 2460 C1050 2380 1030 2230 1080 2180 Z" fill="url(#landdots)"></path>
+<path d="M-20 3280 C150 3220 300 3320 270 3470 C240 3600 60 3620 -20 3580 Z" fill="url(#landdots)"></path>
+<g fill="#FFFFFF" opacity="{{th.starOpacity}}"><circle class="twinkle" cx="200" cy="140" r="2"></circle><circle class="twinkle" cx="640" cy="90" r="1.6" style="animation-delay: 1s"></circle><circle class="twinkle" cx="420" cy="760" r="2" style="animation-delay: 2s"></circle><circle class="twinkle" cx="1000" cy="1600" r="1.8" style="animation-delay: .5s"></circle><circle class="twinkle" cx="300" cy="2600" r="2" style="animation-delay: 1.5s"></circle><circle class="twinkle" cx="900" cy="3600" r="1.6" style="animation-delay: 2.4s"></circle><circle class="twinkle" cx="1180" cy="3000" r="2" style="animation-delay: .8s"></circle></g>
+<g class="cloud" fill="{{th.cloud}}"><ellipse cx="0" cy="720" rx="90" ry="26"></ellipse><ellipse cx="50" cy="700" rx="60" ry="30"></ellipse></g>
+<g class="cloud" fill="{{th.cloud}}" style="animation-duration: 60s; animation-delay: -20s"><ellipse cx="0" cy="1900" rx="110" ry="28"></ellipse><ellipse cx="-40" cy="1878" rx="60" ry="30"></ellipse></g>
+<g class="cloud" fill="{{th.cloud}}" style="animation-duration: 52s; animation-delay: -35s"><ellipse cx="0" cy="3050" rx="90" ry="24"></ellipse><ellipse cx="40" cy="3030" rx="54" ry="28"></ellipse></g>
+<g fill="none" stroke="{{th.route}}" stroke-width="3" stroke-linecap="round">
+<path class="march" d="M1080 300 C800 420 300 900 90 1220"></path>
+<path class="march" d="M90 1280 C400 1500 900 1900 1180 2270"></path>
+<path class="march" d="M1180 2330 C900 2700 400 3100 110 3370"></path>
+</g>
+<g class="plane" style="offset-path: path('M1080 300 C800 420 300 900 90 1220')"><path d="M-22 0 L22 0 M2 0 L-10 -20 M2 0 L-10 20 M-18 0 L-24 -9 M-18 0 L-24 9" stroke="{{th.route}}" stroke-width="5" stroke-linecap="round" fill="none"></path></g>
+<g class="plane" style="offset-path: path('M90 1280 C400 1500 900 1900 1180 2270'); animation-duration: 18s; animation-delay: -6s"><path d="M-22 0 L22 0 M2 0 L-10 -20 M2 0 L-10 20 M-18 0 L-24 -9 M-18 0 L-24 9" stroke="{{th.route}}" stroke-width="5" stroke-linecap="round" fill="none"></path></g>
+<g class="plane" style="offset-path: path('M1180 2330 C900 2700 400 3100 110 3370'); animation-duration: 16s; animation-delay: -10s"><path d="M-22 0 L22 0 M2 0 L-10 -20 M2 0 L-10 20 M-18 0 L-24 -9 M-18 0 L-24 9" stroke="{{th.route}}" stroke-width="5" stroke-linecap="round" fill="none"></path></g>
+<circle class="ping" cx="{{p0.x}}" cy="{{p0.y}}" r="20" fill="none" stroke="{{p0.color}}" stroke-width="3" style="animation-delay: {{p0.delay}}"></circle>
+<g transform="{{p0.at}}"><g class="bob" style="animation-delay: {{p0.delay}}"><path d="M0 0 C-22 -30 -26 -44 -26 -56 A26 26 0 1 1 26 -56 C26 -44 22 -30 0 0 Z" fill="{{p0.color}}" stroke="{{th.pinStroke}}" stroke-width="2"></path><circle cy="-56" r="10" fill="#FFFFFF"></circle></g></g>
+<g transform="{{p0.labelAt}}"><rect width="{{p0.labelW}}" height="28" rx="6" fill="{{th.labelBg}}"></rect><text x="10" y="19" font-family="DM Mono, monospace" font-size="13" fill="{{th.labelFg}}" letter-spacing="1">{{p0.label}}</text></g>
+<circle class="ping" cx="{{p1.x}}" cy="{{p1.y}}" r="20" fill="none" stroke="{{p1.color}}" stroke-width="3" style="animation-delay: {{p1.delay}}"></circle>
+<g transform="{{p1.at}}"><g class="bob" style="animation-delay: {{p1.delay}}"><path d="M0 0 C-22 -30 -26 -44 -26 -56 A26 26 0 1 1 26 -56 C26 -44 22 -30 0 0 Z" fill="{{p1.color}}" stroke="{{th.pinStroke}}" stroke-width="2"></path><circle cy="-56" r="10" fill="#FFFFFF"></circle></g></g>
+<g transform="{{p1.labelAt}}"><rect width="{{p1.labelW}}" height="28" rx="6" fill="{{th.labelBg}}"></rect><text x="10" y="19" font-family="DM Mono, monospace" font-size="13" fill="{{th.labelFg}}" letter-spacing="1">{{p1.label}}</text></g>
+<circle class="ping" cx="{{p2.x}}" cy="{{p2.y}}" r="20" fill="none" stroke="{{p2.color}}" stroke-width="3" style="animation-delay: {{p2.delay}}"></circle>
+<g transform="{{p2.at}}"><g class="bob" style="animation-delay: {{p2.delay}}"><path d="M0 0 C-22 -30 -26 -44 -26 -56 A26 26 0 1 1 26 -56 C26 -44 22 -30 0 0 Z" fill="{{p2.color}}" stroke="{{th.pinStroke}}" stroke-width="2"></path><circle cy="-56" r="10" fill="#FFFFFF"></circle></g></g>
+<g transform="{{p2.labelAt}}"><rect width="{{p2.labelW}}" height="28" rx="6" fill="{{th.labelBg}}"></rect><text x="10" y="19" font-family="DM Mono, monospace" font-size="13" fill="{{th.labelFg}}" letter-spacing="1">{{p2.label}}</text></g>
+<circle class="ping" cx="{{p3.x}}" cy="{{p3.y}}" r="20" fill="none" stroke="{{p3.color}}" stroke-width="3" style="animation-delay: {{p3.delay}}"></circle>
+<g transform="{{p3.at}}"><g class="bob" style="animation-delay: {{p3.delay}}"><path d="M0 0 C-22 -30 -26 -44 -26 -56 A26 26 0 1 1 26 -56 C26 -44 22 -30 0 0 Z" fill="{{p3.color}}" stroke="{{th.pinStroke}}" stroke-width="2"></path><circle cy="-56" r="10" fill="#FFFFFF"></circle></g></g>
+<g transform="{{p3.labelAt}}"><rect width="{{p3.labelW}}" height="28" rx="6" fill="{{th.labelBg}}"></rect><text x="10" y="19" font-family="DM Mono, monospace" font-size="13" fill="{{th.labelFg}}" letter-spacing="1">{{p3.label}}</text></g>
+</svg>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; position: relative">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0">
+<a href="BentoTokyo.dc.html" style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; text-decoration: none">[your name]</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; font-weight: 600">
+<a href="QAPost.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none">QA</a>
+<a href="ExPinsSky.dc.html" style="padding: 10px 14px; border-radius: 999px; background: {{th.ink}}; color: {{th.bg}}; text-decoration: none">Existence</a>
+<a href="TiradeNavyMotion.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none">Titillating tirades</a>
+</nav>
+</header>
+
+<section style="padding: 48px 0 32px; display: flex; flex-direction: column; gap: 22px; max-width: 920px">
+<span style="align-self: flex-start; transform: rotate(-3deg); padding: 8px 16px; border-radius: 12px; background: {{th.accent}}; color: #1B1A17; border: 2px solid {{th.shadow}}; font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; box-shadow: 4px 4px 0 {{th.shadow}}">EXISTENCE · TRAVEL LOG</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(48px, 7vw, 90px); line-height: 0.96; letter-spacing: -0.035em">Eleven thousand years, seen from a walkway</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; color: {{th.inkSoft}}; max-width: 700px">Three days around Şanlıurfa, three very old places, and one ring of carved stones built before farming that made me go quiet.</p>
+</section>
+
+<div role="group" aria-label="Boarding pass" style="display: flex; flex-wrap: wrap; max-width: 860px; background: #FFFFFF; color: #1B1A17; border: 2px solid #1B1A17; border-radius: 22px; overflow: hidden; box-shadow: 6px 6px 0 {{th.shadow}}">
+<div style="flex: 3 1 420px; padding: 24px 28px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #2F45C4">BOARDING PASS · EXISTENCE AIR</span>
+<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<span style="display: flex; flex-direction: column"><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #4F4B40">FROM</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1">[CITY]</span></span>
+<svg aria-hidden="true" width="64" height="24" viewBox="0 0 64 24"><path d="M2 12 H54 M44 4 L56 12 L44 20" fill="none" stroke="#FF5A47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="display: flex; flex-direction: column"><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #4F4B40">TO</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1">GNY</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 28px; font-family: 'DM Mono', monospace; font-size: 13px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="color: #4F4B40">PASSENGER</span><span>[YOUR NAME]</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="color: #4F4B40">DATE</span><span>12 DEC 2026</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="color: #4F4B40">STOPS</span><span>3 SITES · 3 DAYS</span></span>
+</div>
+</div>
+<div style="flex: 1 1 180px; padding: 24px; border-left: 3px dashed #1B1A17; background: {{th.accent}}; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.6">ŞANLIURFA<br>GÖBEKLI TEPE<br>KARAHAN TEPE</span>
+<span aria-hidden="true" style="height: 44px; background: repeating-linear-gradient(90deg, #1B1A17 0 3px, transparent 3px 5px, #1B1A17 5px 6px, transparent 6px 10px)"></span>
+</div>
+</div>
+
+<dl style="margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 200px; padding: 18px 20px; border-radius: 18px; background: {{th.chip}}; border: 2px solid {{th.shadow}}"><dt style="font-family: 'DM Mono', monospace; font-size: 12px; color: {{th.inkSoft}}">DAYS</dt><dd style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">3</dd></div>
+<div style="flex: 1 1 200px; padding: 18px 20px; border-radius: 18px; background: {{th.chip}}; border: 2px solid {{th.shadow}}"><dt style="font-family: 'DM Mono', monospace; font-size: 12px; color: {{th.inkSoft}}">SITES</dt><dd style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">3</dd></div>
+<div style="flex: 1 1 200px; padding: 18px 20px; border-radius: 18px; background: {{th.chip}}; border: 2px solid {{th.shadow}}"><dt style="font-family: 'DM Mono', monospace; font-size: 12px; color: {{th.inkSoft}}">YEARS BACK</dt><dd style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">~11,600</dd></div>
+<div style="flex: 1 1 200px; padding: 18px 20px; border-radius: 18px; background: {{th.chip}}; border: 2px solid {{th.shadow}}"><dt style="font-family: 'DM Mono', monospace; font-size: 12px; color: {{th.inkSoft}}">KM DRIVEN</dt><dd style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">[KM]</dd></div>
+</dl>
+
+<section aria-label="Itinerary" style="margin-top: 48px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.02em">The route, day by day</h2>
+<div role="tablist" aria-label="Day" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{d.selected}}" onClick="{{d.pick}}" style="height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid {{th.shadow}}; background: {{d.bg}}; color: {{d.fg}}; font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: {{d.color}}"></span>{{d.tab}}</button>
+</sc-for>
+</div>
+<div role="tabpanel" style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px; border-radius: 28px; background: #FFFFFF; color: #1B1A17; border: 2px solid #1B1A17; box-shadow: 6px 6px 0 {{th.shadow}}">
+<div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #B23A16">{{day.tab}} · {{day.place}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1">{{day.title}}</span>
+<span style="font-size: 17px; line-height: 1.65; color: #3E3A31">{{day.text}}</span>
+</div>
+<div style="flex: 1 1 220px; padding: 20px; border-radius: 18px; background: #FFF4CC; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Caveat, cursive; font-size: 28px; line-height: 1">Tip</span>
+<span style="font-size: 16px; line-height: 1.55">{{day.tip}}</span>
+</div>
+</div>
+</section>
+
+<div data-picture-slot style="margin-top: 48px; width: 100%; aspect-ratio: 21 / 9; border-radius: 28px; border: 2px solid {{th.shadow}}; background: {{th.chip}}; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 14px; color: {{th.inkSoft}}">Enclosure D from the walkway</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; padding-top: 40px; align-items: flex-start">
+<article style="flex: 999 1 600px; min-width: 0; background: #FFFFFF; color: #1B1A17; border: 2px solid #1B1A17; border-radius: 28px; padding: 44px; box-sizing: border-box; font-size: 19px; line-height: 1.75; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0"><span style="float: left; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 80px; line-height: 0.8; padding: 8px 12px 0 0; color: #FF5A47">T</span>he roof over the dig is modern and very large, and for the first ten minutes I looked at it instead of the stones. Then a T-shaped pillar came into focus with a fox carved down its side, and I stopped looking at anything else.</p>
+<p style="margin: 0">People built these enclosures around 9600 BCE, before pottery and before farming had properly started. You don’t walk among them. You stand on a walkway and look down, which turns out to be the right way round.</p>
+<h2 style="margin: 12px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em">Dig down through the layers</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: stretch">
+<div role="group" aria-label="Layers, top to bottom" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="4">
+<button type="button" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="min-height: {{l.h}}; border: 2px solid #1B1A17; border-radius: 14px; background: {{l.bg}}; color: {{l.fg}}; font-family: 'DM Mono', monospace; font-size: 13px; text-align: left; padding: 10px 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 2px"><span style="font-weight: 500">{{l.name}}</span><span>{{l.date}}</span></button>
+</sc-for>
+</div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #FFF4CC">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #B23A16">{{active.name}} · {{active.date}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1">{{active.title}}</span>
+<span style="font-size: 16px; line-height: 1.6; color: #3E3A31">{{active.text}}</span>
+</div>
+</div>
+<h2 style="margin: 12px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em">Three pillars worth finding</h2>
+<table class="dt" style="font-size: 16px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 22%; background: #FFD84D; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500">Pillar</th>
+<th scope="col" style="width: 22%; background: #FFD84D; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500">Where</th>
+<th scope="col" style="width: 56%; background: #FFD84D; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500">Look for</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 600">Pillar 43</th><td>Enclosure D</td><td>The “Vulture Stone”: a vulture, a scorpion and a crowd of birds.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Pillar 18</th><td>Enclosure D</td><td>Carved arms, hands and a belt: the stone is a body.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Pillar 27</th><td>Enclosure C</td><td>A predator carved almost free of the stone.</td></tr>
+</tbody>
+</table>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; padding: 12px 4px">
+<figure style="margin: 0; flex: 1 1 240px; transform: rotate(-2.5deg); background: #FFFFFF; padding: 12px 12px 14px; border: 1px solid #D9D3C3; box-shadow: 0 10px 24px rgba(27,26,23,0.18); position: relative">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: -12px; width: 90px; height: 24px; transform: translateX(-50%) rotate(3deg); background: rgba(255,216,77,0.75)"></span>
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #CFF3EE; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 13px; color: #24504A">Pillar 43 close-up</div>
+<figcaption style="padding-top: 10px; font-family: Caveat, cursive; font-size: 26px; line-height: 1.1; text-align: center">The Vulture Stone!!</figcaption>
+</figure>
+<figure style="margin: 0; flex: 1 1 240px; transform: rotate(2deg); background: #FFFFFF; padding: 12px 12px 14px; border: 1px solid #D9D3C3; box-shadow: 0 10px 24px rgba(27,26,23,0.18); position: relative">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: -12px; width: 90px; height: 24px; transform: translateX(-50%) rotate(-4deg); background: rgba(67,97,238,0.45)"></span>
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #DDE3FF; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 13px; color: #2C356B">Karahan Tepe</div>
+<figcaption style="padding-top: 10px; font-family: Caveat, cursive; font-size: 26px; line-height: 1.1; text-align: center">A face in the bedrock</figcaption>
+</figure>
+</div>
+<p style="margin: 12px 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; color: #B23A16">Somebody carved that fox, and then somebody buried it on purpose.</p>
+<p style="margin: 0">Nobody is sure why the enclosures were filled in, or exactly what they were for. Standing over them, I found I didn’t mind. Some questions are better company than answers.</p>
+</article>
+
+<aside style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 24px">
+<div style="transform: rotate(2deg); padding: 24px; border: 3px dashed #4361EE; border-radius: 24px; background: #FFFFFF; color: #1B1A17; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.45">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: #2F45C4">PASSPORT STAMP</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1">Göbekli Tepe</span>
+<span>Şanlıurfa Province, Türkiye<br>37.223° N, 38.922° E</span>
+<span>Pre-Pottery Neolithic, c. 9600–8200 BCE</span>
+<span>Excavated since 1995 · UNESCO World Heritage Site, 2018</span>
+</div>
+<fieldset style="margin: 0; padding: 22px 24px; border: 2px solid #1B1A17; border-radius: 24px; background: #FFFFFF; color: #1B1A17; display: flex; flex-direction: column; gap: 4px">
+<legend style="padding: 0 6px; font-family: Caveat, cursive; font-size: 28px">Packing list</legend>
+<sc-for list="{{packing}}" as="k" hint-placeholder-count="5">
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; cursor: pointer"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #FF5A47">{{k}}</label>
+</sc-for>
+</fieldset>
+</aside>
+</div>
+
+<section aria-label="Next destinations" style="margin-top: 56px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.02em">Pinned for next time</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<sc-for list="{{next}}" as="n" hint-placeholder-count="3">
+<div style="flex: 1 1 260px; transform: rotate({{n.tilt}}); padding: 22px; border-radius: 10px; background: #FFFFFF; color: #1B1A17; border: 2px solid #1B1A17; box-shadow: 5px 5px 0 {{th.shadow}}; display: flex; flex-direction: column; gap: 10px; position: relative">
+<span aria-hidden="true" style="position: absolute; right: 16px; top: 16px; width: 56px; height: 64px; border: 2px dashed #1B1A17; border-radius: 4px; background: {{n.color}}"></span>
+<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #4F4B40">POSTCARD · {{n.where}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.05; padding-right: 70px">{{n.name}}</span>
+<span style="font-family: Caveat, cursive; font-size: 24px; line-height: 1.15">{{n.note}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Reactions" style="margin-top: 56px; max-width: 760px; padding: 28px; border-radius: 28px; background: {{th.panel}}; color: {{th.panelInk}}; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px">Stamp this post</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{reactions}}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid {{r.color}}; background: {{r.bg}}; color: {{r.fg}}; font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer">{{r.label}}<span style="opacity: 0.85">{{r.count}}</span></button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; opacity: 0.85">2,481 reads · one stamp per reader, no accounts.</p>
+</section>
+
+<footer style="margin-top: 56px; padding: 32px 0 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: 'DM Mono', monospace; font-size: 13px; color: {{th.inkSoft}}">
+<span>© 2026 [your name] · Astro + Rust</span><a href="BentoTokyo.dc.html">← Back home</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palette":{"editor":"enum","options":["sky","sunset","night"],"default":"night"},"$preview":{"width":1280,"height":4350}}'>
+const PALETTES = {
+  sky: { bg: '#EAF4FF', dot: '#BBD3EE', land: '#7FB0E3', route: '#2F45C4', ink: '#1B1A17', inkSoft: '#4A4D57', accent: '#FFD84D', shadow: '#1B1A17', chip: '#FFFFFF', cloud: '#FFFFFF', labelBg: '#1B1A17', labelFg: '#FFFFFF', pinStroke: '#1B1A17', panel: '#1B1A17', panelInk: '#FFF8E6', starOpacity: 0, pins: ['#FFD84D', '#14B8A6', '#FF5A47', '#4361EE'] },
+  sunset: { bg: '#FFE4D2', dot: '#F6BFA0', land: '#EE8F6B', route: '#7A2E8E', ink: '#2A1420', inkSoft: '#6A3B3F', accent: '#FFB347', shadow: '#2A1420', chip: '#FFF8F2', cloud: '#FFF3EA', labelBg: '#2A1420', labelFg: '#FFF3EA', pinStroke: '#2A1420', panel: '#2A1420', panelInk: '#FFE4D2', starOpacity: 0, pins: ['#FFB347', '#13A89E', '#E8505B', '#7A2E8E'] },
+  night: { bg: '#0F1535', dot: '#26306B', land: '#3B4A9E', route: '#7DDCFF', ink: '#F1F3FF', inkSoft: '#B9C0E8', accent: '#FFD84D', shadow: '#7DDCFF', chip: '#1C2452', cloud: 'rgba(255,255,255,0.14)', labelBg: '#FFD84D', labelFg: '#0F1535', pinStroke: '#0F1535', panel: '#1C2452', panelInk: '#F1F3FF', starOpacity: 1, pins: ['#FFD84D', '#3EE6C4', '#FF6B8B', '#7DDCFF'] }
+};
+const PINS = [
+  { label: 'HOME', x: 1080, y: 300, lx: 1110 },
+  { label: 'ŞANLIURFA', x: 90, y: 1250, lx: 124 },
+  { label: 'GÖBEKLI TEPE', x: 1180, y: 2300, lx: 1000 },
+  { label: 'KARAHAN TEPE', x: 110, y: 3400, lx: 144 }
+];
+const DAYS = [
+  { tab: 'Day 1', place: 'Şanlıurfa', title: 'Fish pools and the Urfa Man', text: 'Arrive, wander the old town and Balıklıgöl, the sacred fish pools, then spend the afternoon in the Archaeology Museum with the Urfa Man, a life-size stone figure carved around the same time as the enclosures.', tip: 'Do the museum first. It makes the sites make sense.' },
+  { tab: 'Day 2', place: 'Göbekli Tepe', title: 'The walkway day', text: 'Early start to beat the heat. The enclosures sit under a huge roof and you circle them on walkways, looking down on pillars carved with foxes, boars, snakes and vultures.', tip: 'Bring binoculars or a zoom lens. You are metres from the carvings, not centimetres.' },
+  { tab: 'Day 3', place: 'Karahan Tepe', title: 'The quieter sister site', text: 'Part of the same family of hilltop sites. Fewer people, rougher paths, and a human head carved straight out of the bedrock, watching over a room of pillars.', tip: '[YOUR TIP]' }
+];
+const LAYERS = [
+  { id: 'top', name: 'Surface', date: 'recent', h: '56px', bg: '#FFE8A3', fg: '#1B1A17', title: 'Topsoil and plough zone', text: 'Disturbed soil with later finds mixed in. Before 1995 this was a farmed mound with broken stone poking through.' },
+  { id: 'l2', name: 'Layer II', date: 'c. 8800–8200 BCE', h: '80px', bg: '#FFB547', fg: '#1B1A17', title: 'Smaller rooms, shorter pillars', text: 'Rectangular buildings with pillars a metre or two tall. The ambition shrinks, but the T-shape and the animals carry on.' },
+  { id: 'l3', name: 'Layer III', date: 'c. 9600–8800 BCE', h: '120px', bg: '#FF7A59', fg: '#1B1A17', title: 'The great enclosures', text: 'The round and oval enclosures A–D, ringed by T-shaped pillars, the tallest over five metres. This is what you see from the walkway.' },
+  { id: 'rock', name: 'Bedrock', date: 'limestone plateau', h: '60px', bg: '#3A3F8F', fg: '#FFFFFF', title: 'Where the stone came from', text: 'The limestone plateau itself, with quarry marks and cut basins where pillars were worked out of the rock.' }
+];
+const NEXT = [
+  { name: 'Çatalhöyük', where: 'TÜRKİYE', note: 'Houses you entered through the roof?!', color: '#FFD84D', tilt: '-1.5deg' },
+  { name: 'Petra', where: 'JORDAN', note: 'Walk the Siq at sunrise.', color: '#FF7A59', tilt: '1deg' },
+  { name: 'Knossos', where: 'CRETE', note: 'Labyrinth stories, real or not.', color: '#14B8A6', tilt: '-0.5deg' }
+];
+const PACKING = ['Sun hat', 'Two litres of water', 'Shoes for rough paths', 'Lens cloth (dust!)', 'Patience for the walkway'];
+const REACTIONS = [{ id: 'go', label: 'Want to go', base: 64 }, { id: 'been', label: 'Been there', base: 11 }, { id: 'more', label: 'Tell me more', base: 27 }];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { day: 0, layer: 'l3', picked: null }; }
+  renderVals() {
+    const th = PALETTES[this.props.palette ?? 'night'] || PALETTES.sky;
+    const { day, layer, picked } = this.state;
+    const pins = PINS.map((p, i) => ({ ...p, color: th.pins[i], delay: i * 0.6 + 's', at: 'translate(' + p.x + ' ' + p.y + ')', labelAt: 'translate(' + p.lx + ' ' + (p.y - 52) + ')', labelW: p.label.length * 10 + 20 }));
+    const days = DAYS.map((d, i) => ({ ...d, color: th.pins[i + 1], selected: day === i ? 'true' : 'false', bg: day === i ? th.ink : 'transparent', fg: day === i ? th.bg : th.ink, pick: () => this.setState({ day: i }) }));
+    const layers = LAYERS.map((l) => ({ ...l, pressed: l.id === layer ? 'true' : 'false', bg: l.id === layer ? '#1B1A17' : l.bg, fg: l.id === layer ? '#FFD84D' : l.fg, pick: () => this.setState({ layer: l.id }) }));
+    const reactions = REACTIONS.map((r, i) => {
+      const on = picked === r.id, c = th.pins[(i + 1) % 4];
+      return { label: r.label, color: c, count: r.base + (on ? 1 : 0), pressed: on ? 'true' : 'false', bg: on ? c : 'transparent', fg: on ? '#1B1A17' : th.panelInk, pick: () => this.setState({ picked: on ? null : r.id }) };
+    });
+    return { th, p0: pins[0], p1: pins[1], p2: pins[2], p3: pins[3], days, day: DAYS[day], layers, active: LAYERS.find((l) => l.id === layer), next: NEXT, packing: PACKING, reactions };
+  }
+}
+</script>
+</body>
+</html>

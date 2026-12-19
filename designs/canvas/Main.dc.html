@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editorial blog home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#121316;text-decoration:none}a:hover{color:#2B4BFF}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #2B4BFF;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #121316; background: #FFFFFF; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0; border-bottom: 1px solid #E4E5E9">
+<a href="Main.dc.html" style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1">[Your name]</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="Main.dc.html">Writing</a>
+<a href="#topics">Topics</a>
+<a href="#about">About</a>
+<a href="#rss">RSS</a>
+</nav>
+</header>
+
+<section style="padding: 88px 0 56px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Personal blog</p>
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 7vw, 88px); line-height: 1.02; letter-spacing: -0.01em; max-width: 920px">Notes on testing software, and on <em>everything else</em>.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A4D55; max-width: 620px">QA write-ups from the day job, philosophy I can’t stop thinking about, and the occasional rant I’ll probably regret.</p>
+</section>
+
+<a href="EditorialPost.dc.html" style="display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; background: #F3F4F7; border-radius: 20px; align-items: flex-end">
+<div style="flex: 999 1 480px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4D55">Latest · QA notes</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">The test passed. That’s what worries me.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A4D55; max-width: 620px">A green run proves only what the assertion checked. On false greens, vacuous waits and the tests that can’t fail.</p>
+</div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #4A4D55">
+<span>12 Dec 2026</span>
+<span>8 min read</span>
+<span style="display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>1,204 reads</span>
+</div>
+</a>
+
+<section id="topics" style="padding: 72px 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px">All writing</h2>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 0 1 340px; min-width: 240px">
+<label for="search-a" style="font-size: 13px; font-weight: 600; color: #4A4D55">Search posts</label>
+<div style="display: flex; align-items: center; gap: 10px; border: 1px solid #C9CBD1; border-radius: 12px; padding: 0 14px; height: 48px; background: #FFFFFF">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A4D55" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="search-a" type="search" placeholder="Try “flaky” or “meeting”" value="{{q}}" onInput="{{onSearch}}" style="flex: 1; border: 0; outline: none; font: inherit; font-size: 16px; background: transparent; color: #121316; min-width: 0">
+</div>
+</div>
+</div>
+<div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{tags}}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #121316; background: {{t.bg}}; color: {{t.fg}}; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="5">
+<li style="border-top: 1px solid #E4E5E9">
+<a href="EditorialPost.dc.html" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 28px 0; align-items: baseline">
+<span style="flex: 0 0 130px; font-size: 14px; color: #4A4D55">{{p.date}}</span>
+<span style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.15">{{p.title}}</span>
+<span style="font-size: 16px; line-height: 1.55; color: #4A4D55">{{p.excerpt}}</span>
+</span>
+<span style="flex: 0 0 180px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #4A4D55">
+<span style="font-weight: 600; color: #121316">{{p.tag}}</span>
+<span>{{p.mins}} min · {{p.reads}} reads</span>
+</span>
+</a>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 40px 0; border-top: 1px solid #E4E5E9; font-size: 17px; color: #4A4D55">Nothing matches “{{q}}”. Try a broader word, or pick All.</p>
+</sc-if>
+
+<footer id="about" style="margin-top: 80px; padding: 40px 0 56px; border-top: 1px solid #E4E5E9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #4A4D55">
+<span>© 2026 [Your name]. Written by a person, mostly at night.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a id="rss" href="#rss">RSS</a><a href="#about">GitHub</a><span>Built with Astro · API in Rust</span></span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2B4BFF","options":["#2B4BFF","#C2410C","#0F766E","#121316"]},"$preview":{"width":1280,"height":2200}}'>
+const POSTS = [
+  { title: 'Flaky is a diagnosis, not a category', excerpt: 'Calling a test flaky ends the conversation. Four questions that restart it.', tag: 'QA notes', date: '3 Dec 2026', mins: 6, reads: '892' },
+  { title: 'On doing the least that fully works', excerpt: 'Laziness as a discipline: what you skip is a decision, so make it on purpose.', tag: 'Philosophy', date: '24 Nov 2026', mins: 11, reads: '2,310' },
+  { title: 'Every meeting could have been a checklist', excerpt: 'Not every meeting. But more of them than we admit, and here is how to tell.', tag: 'Rants', date: '15 Nov 2026', mins: 4, reads: '3,047' },
+  { title: 'A week with a phone that kept forgetting its proxy', excerpt: 'DHCP, a test iPhone and five days of “couldn’t load”. A small detective story.', tag: 'Personal', date: '2 Nov 2026', mins: 7, reads: '640' },
+  { title: 'Is a bug still a bug if nobody files it?', excerpt: 'Trees falling in forests, defects nobody reports, and who gets to decide what is broken.', tag: 'Philosophy', date: '19 Oct 2026', mins: 9, reads: '1,518' },
+  { title: 'Screenshots are not evidence until you look at them', excerpt: 'A green visual suite once compared two broken images. Notes on trusting baselines.', tag: 'QA notes', date: '5 Oct 2026', mins: 5, reads: '1,102' }
+];
+const TOPICS = ['All', 'QA notes', 'Philosophy', 'Rants', 'Personal'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '', tag: 'All' }; }
+  renderVals() {
+    const q = this.state.q, tag = this.state.tag, s = q.trim().toLowerCase();
+    const posts = POSTS.filter((p) => (tag === 'All' || p.tag === tag) && (!s || (p.title + ' ' + p.excerpt + ' ' + p.tag).toLowerCase().includes(s)));
+    const tags = TOPICS.map((t) => ({ label: t, pick: () => this.setState({ tag: t }), pressed: t === tag ? 'true' : 'false', bg: t === tag ? '#121316' : '#FFFFFF', fg: t === tag ? '#FFFFFF' : '#121316' }));
+    return { posts, tags, q, none: posts.length === 0, onSearch: (e) => this.setState({ q: e.target.value }), accent: this.props.accent ?? '#2B4BFF' };
+  }
+}
+</script>
+</body>
+</html>

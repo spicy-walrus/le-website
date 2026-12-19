@@ -1,0 +1,558 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-19T07:27:21Z"
+  },
+  "title": "Blog page concepts",
+  "launch": {
+    "view": "canvas",
+    "page": "round6"
+  },
+  "pages": [
+    {
+      "id": "round6",
+      "name": "Round 6"
+    },
+    {
+      "id": "round5",
+      "name": "Round 5"
+    },
+    {
+      "id": "round4",
+      "name": "Round 4"
+    },
+    {
+      "id": "round3",
+      "name": "Round 3"
+    },
+    {
+      "id": "round2",
+      "name": "Round 2"
+    },
+    {
+      "id": "round1",
+      "name": "Round 1"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 2200,
+      "title": "A · Editorial — Home",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "round1"
+    },
+    "EditorialPost.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 2560,
+      "title": "A · Editorial — Post",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "round1"
+    },
+    "LogHome.dc.html": {
+      "x": 0,
+      "y": 3000,
+      "w": 1280,
+      "h": 2000,
+      "title": "B · Test log — Home",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "round1"
+    },
+    "LogPost.dc.html": {
+      "x": 1360,
+      "y": 3000,
+      "w": 1280,
+      "h": 2320,
+      "title": "B · Test log — Post",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "round1"
+    },
+    "Home2000.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1500,
+      "title": "Home — early 2000s",
+      "page": "round2",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PostQA.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 2500,
+      "title": "Post — QA / code / GitHub",
+      "page": "round2",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PostDig.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 3350,
+      "title": "Post — travel & archaeology",
+      "page": "round2",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PostPhilosophy.dc.html": {
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 2600,
+      "title": "Post — philosophy",
+      "page": "round2",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeBento.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Home — bento",
+      "page": "round3",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeMinimal.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1350,
+      "title": "Home — minimal list",
+      "page": "round3",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeGallery.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1750,
+      "title": "Home — cover gallery",
+      "page": "round3",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "QAPost.dc.html": {
+      "x": 0,
+      "y": 2400,
+      "w": 1280,
+      "h": 2550,
+      "title": "Post — QA (code rain)",
+      "page": "round3",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ExistencePost.dc.html": {
+      "x": 1360,
+      "y": 2400,
+      "w": 1280,
+      "h": 3300,
+      "title": "Post — Existence (map & journey)",
+      "page": "round3",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TiradePost.dc.html": {
+      "x": 2720,
+      "y": 2400,
+      "w": 1280,
+      "h": 2850,
+      "title": "Post — Titillating tirades (deco)",
+      "page": "round3",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoPaper.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Bento — Paper",
+      "page": "round4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoIndigo.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Bento — Indigo night",
+      "page": "round4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoSunset.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Bento — Plum sunset",
+      "page": "round4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ExistenceAtlas.dc.html": {
+      "x": 0,
+      "y": 2400,
+      "w": 1280,
+      "h": 3400,
+      "title": "Existence — atlas",
+      "page": "round4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ExistencePins.dc.html": {
+      "x": 1360,
+      "y": 2400,
+      "w": 1280,
+      "h": 3500,
+      "title": "Existence — travel pins",
+      "page": "round4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TiradeOxblood.dc.html": {
+      "x": 0,
+      "y": 6400,
+      "w": 1280,
+      "h": 2850,
+      "title": "Tirades — oxblood & gold",
+      "page": "round4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TiradeNavy.dc.html": {
+      "x": 1360,
+      "y": 6400,
+      "w": 1280,
+      "h": 2850,
+      "title": "Tirades — navy & silver",
+      "page": "round4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TiradeIvory.dc.html": {
+      "x": 2720,
+      "y": 6400,
+      "w": 1280,
+      "h": 2850,
+      "title": "Tirades — ivory & black",
+      "page": "round4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoTokyo.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Bento — Tokyo Night",
+      "page": "round5",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoGraphite.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Bento — Graphite",
+      "page": "round5",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoTokyoAurora.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Bento — Tokyo Night + drifting aurora",
+      "page": "round5",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoGraphiteGrid.dc.html": {
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Bento — Graphite + moving grid",
+      "page": "round5",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ExPinsSky.dc.html": {
+      "x": 0,
+      "y": 2400,
+      "w": 1280,
+      "h": 4350,
+      "title": "Existence pins — Sky (expanded, motion)",
+      "page": "round5",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ExPinsSunset.dc.html": {
+      "x": 1360,
+      "y": 2400,
+      "w": 1280,
+      "h": 4350,
+      "title": "Existence pins — Sunset",
+      "page": "round5",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ExPinsNight.dc.html": {
+      "x": 2720,
+      "y": 2400,
+      "w": 1280,
+      "h": 4350,
+      "title": "Existence pins — Night flight",
+      "page": "round5",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TiradeNavyMotion.dc.html": {
+      "x": 0,
+      "y": 7200,
+      "w": 1280,
+      "h": 2850,
+      "title": "Tirades — navy & silver, with motion",
+      "page": "round5",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoTokyoCubes.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Tokyo Night — floating cubes",
+      "page": "round6",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoTokyoFlip.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Tokyo Night — flip mosaic",
+      "page": "round6",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BentoTokyoIso.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "Tokyo Night — isometric blocks",
+      "page": "round6",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "EditorialPost.dc.html",
+    "LogHome.dc.html",
+    "LogPost.dc.html",
+    "Home2000.dc.html",
+    "PostQA.dc.html",
+    "PostDig.dc.html",
+    "PostPhilosophy.dc.html",
+    "HomeBento.dc.html",
+    "HomeMinimal.dc.html",
+    "HomeGallery.dc.html",
+    "QAPost.dc.html",
+    "ExistencePost.dc.html",
+    "TiradePost.dc.html",
+    "BentoPaper.dc.html",
+    "BentoIndigo.dc.html",
+    "BentoSunset.dc.html",
+    "ExistenceAtlas.dc.html",
+    "ExistencePins.dc.html",
+    "TiradeOxblood.dc.html",
+    "TiradeNavy.dc.html",
+    "TiradeIvory.dc.html",
+    "BentoTokyo.dc.html",
+    "BentoGraphite.dc.html",
+    "BentoTokyoAurora.dc.html",
+    "BentoGraphiteGrid.dc.html",
+    "ExPinsSky.dc.html",
+    "ExPinsSunset.dc.html",
+    "ExPinsNight.dc.html",
+    "TiradeNavyMotion.dc.html",
+    "BentoTokyoCubes.dc.html",
+    "BentoTokyoFlip.dc.html",
+    "BentoTokyoIso.dc.html"
+  ],
+  "notes": {
+    "titleA": {
+      "x": 0,
+      "y": -320,
+      "text": "A · Editorial — essays first, light, serif display",
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "round1"
+    },
+    "titleB": {
+      "x": 0,
+      "y": 2680,
+      "text": "B · Test log — dark, monospace, QA-report details",
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "round1"
+    },
+    "build": {
+      "x": 2720,
+      "y": 0,
+      "w": 560,
+      "size": "m",
+      "fill": "blue",
+      "text": "How these map to the build\n\nAstro (static front end)\n• Posts: Markdown in src/content/blog, a collection in src/content.config.ts (glob loader + Zod schema: title, date, tags, description).\n• Home: src/pages/index.astro → getCollection('blog'), newest first.\n• Post: src/pages/blog/[slug].astro → getStaticPaths + render(post).\n• Everything is static HTML; only two small islands ship JS:\n  – <Reactions client:visible /> (views + reactions)\n  – <Search client:idle /> (the search box + topic filter)\n\nRust API (small, e.g. axum + SQLite)\n• POST /api/views/:slug → counts a read, returns total\n• GET/POST /api/reactions/:slug → counts per reaction\n• GET /api/search?q= → titles + excerpts (index built from the same Markdown at deploy)\n\nNo accounts, no cookies: one anonymous reaction per browser kept in localStorage; rate-limit by IP on the API.",
+      "page": "round1"
+    },
+    "titleR2": {
+      "x": 0,
+      "y": -320,
+      "text": "Round 2 — early-2000s home + three post styles",
+      "kind": "title1",
+      "maxW": 5360,
+      "page": "round2"
+    },
+    "buildR2": {
+      "x": 5440,
+      "y": 0,
+      "w": 560,
+      "size": "m",
+      "fill": "blue",
+      "page": "round2",
+      "text": "Build notes (same stack as round 1)\n\n• Astro: one collection with a `kind` field (qa | dig | philosophy) so each post picks its layout: src/layouts/QaPost.astro, DigPost.astro, EssayPost.astro.\n• Home: static index.astro in the 2000s skin; the hit counter is the Rust views total (GET /api/views).\n• Islands: Reactions (client:visible), Search (client:idle). Nothing else ships JS.\n• QA post: repo card + commits can be fetched from the GitHub API at build time, so no token in the browser.\n• Rust (axum + SQLite): views, reactions, search. Same three endpoints."
+    },
+    "titleR3a": {
+      "x": 0,
+      "y": -320,
+      "text": "Round 3 — three modern home concepts",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "round3"
+    },
+    "titleR3b": {
+      "x": 0,
+      "y": 2080,
+      "text": "Round 3 — posts: QA · Existence · Titillating tirades",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "round3"
+    },
+    "titleR4a": {
+      "x": 0,
+      "y": -320,
+      "text": "Round 4 — bento in three more colourways",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "round4"
+    },
+    "titleR4b": {
+      "x": 0,
+      "y": 2080,
+      "text": "Existence — atlas vs travel pins",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "round4"
+    },
+    "titleR4c": {
+      "x": 0,
+      "y": 6080,
+      "text": "Titillating tirades — three colourways",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "round4"
+    },
+    "tweakR4": {
+      "x": 4080,
+      "y": 0,
+      "w": 420,
+      "size": "m",
+      "fill": "orange",
+      "page": "round4",
+      "text": "Each bento artboard has a Theme switch in Tweaks (paper · indigo · sunset · midnight), so any of them can show any colourway."
+    },
+    "titleR5a": {
+      "x": 0,
+      "y": -320,
+      "text": "Bento — Tokyo Night & Graphite: static, then with moving backgrounds",
+      "kind": "title1",
+      "maxW": 5360,
+      "page": "round5"
+    },
+    "titleR5b": {
+      "x": 0,
+      "y": 2080,
+      "text": "Existence — travel pins, expanded and moving, three palettes",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "round5"
+    },
+    "titleR5c": {
+      "x": 0,
+      "y": 6880,
+      "text": "Titillating tirades — navy & silver in motion",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "round5"
+    },
+    "tweakR5": {
+      "x": 5440,
+      "y": 0,
+      "w": 420,
+      "size": "m",
+      "fill": "orange",
+      "page": "round5",
+      "text": "Every bento here has two switches in Tweaks: Theme (tokyo · graphite · paper · indigo · sunset · midnight) and Motion (none · aurora · grid). Mix any theme with any background."
+    },
+    "titleR6": {
+      "x": 0,
+      "y": -320,
+      "text": "Round 6 — Tokyo Night bento with block motion",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "round6"
+    },
+    "picks": {
+      "x": 4080,
+      "y": 0,
+      "w": 460,
+      "size": "m",
+      "fill": "green",
+      "page": "round6",
+      "text": "Picks so far\n\n• Home: Bento — Tokyo Night (still) · Round 5\n   + a block-motion background from this page, if one lands\n• QA post: code rain · Round 3\n• Existence post: travel pins — Sunset · Round 5\n• Titillating tirades: navy & silver with motion · Round 5"
+    },
+    "tweakR6": {
+      "x": 4080,
+      "y": 560,
+      "w": 460,
+      "size": "m",
+      "fill": "orange",
+      "page": "round6",
+      "text": "Motion in Tweaks now has: none · cubes · flip · iso · aurora · grid. Theme still switches the colourway."
+    }
+  },
+  "designSystems": []
+}

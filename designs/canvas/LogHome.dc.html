@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test log blog home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1013}
+a{color:#E7E9EC;text-decoration:none}a:hover{color:#B6F35C}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #B6F35C;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #E7E9EC; background: #0E1013; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid #262B33; font-family: 'JetBrains Mono', monospace">
+<a href="LogHome.dc.html" style="font-size: 18px; font-weight: 700">~/<span style="color: {{accent}}">[your-name]</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
+<a href="LogHome.dc.html">posts</a><a href="#topics">topics</a><a href="#about">about</a><a href="#about">rss</a>
+</nav>
+</header>
+
+<section style="padding: 80px 0 48px; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #A1A8B3">$ cat README.md</p>
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; max-width: 900px">Test notes, philosophy, and the occasional rant.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #A1A8B3; max-width: 640px">Written by someone who breaks software for a living and can’t stop asking why it was built that way.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 1px; background: #262B33; border: 1px solid #262B33; border-radius: 12px; overflow: hidden; font-family: 'JetBrains Mono', monospace">
+<div style="flex: 1 1 200px; background: #13161B; padding: 18px 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #A1A8B3; text-transform: uppercase; letter-spacing: 0.08em">last run</span><span style="font-size: 18px">12 Dec 2026</span></div>
+<div style="flex: 1 1 200px; background: #13161B; padding: 18px 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #A1A8B3; text-transform: uppercase; letter-spacing: 0.08em">posts</span><span style="font-size: 18px">{{total}}</span></div>
+<div style="flex: 1 1 200px; background: #13161B; padding: 18px 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #A1A8B3; text-transform: uppercase; letter-spacing: 0.08em">topics</span><span style="font-size: 18px">qa · philosophy · rant · personal</span></div>
+</div>
+
+<a href="LogPost.dc.html" style="margin-top: 40px; display: flex; flex-direction: column; gap: 16px; padding: 36px; border: 1px solid #262B33; border-radius: 16px; background: #13161B">
+<span style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A1A8B3">
+<span style="padding: 4px 10px; border-radius: 6px; background: #B6F35C; color: #0E1013; font-weight: 700">LATEST</span>
+<span style="color: #B6F35C">[qa]</span><span>12 Dec 2026 · 8 min · 1,204 reads</span>
+</span>
+<span style="font-size: 40px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em">The test passed. That’s what worries me.</span>
+<span style="font-size: 17px; line-height: 1.6; color: #A1A8B3; max-width: 700px">A green run proves only what the assertion checked. On false greens, vacuous waits and the tests that can’t fail.</span>
+</a>
+
+<section id="topics" style="padding: 64px 0 20px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="search-b" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A1A8B3">search posts</label>
+<div style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px; border: 1px solid #3A414C; border-radius: 12px; background: #13161B; font-family: 'JetBrains Mono', monospace">
+<span aria-hidden="true" style="color: {{accent}}; font-size: 16px">$ grep</span>
+<input id="search-b" type="search" placeholder="flaky, proxy, meeting…" value="{{q}}" onInput="{{onSearch}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #E7E9EC; font: inherit; font-size: 16px">
+<span style="font-size: 13px; color: #A1A8B3">{{matchLabel}}</span>
+</div>
+</div>
+<div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace">
+<sc-for list="{{tags}}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: inherit; font-size: 14px; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<ul style="list-style: none; margin: 0; padding: 0; border: 1px solid #262B33; border-radius: 16px; overflow: hidden">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="5">
+<li style="border-top: {{p.rule}}">
+<a href="LogPost.dc.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; padding: 24px 28px">
+<span style="flex: 0 0 130px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{p.color}}">{{p.tag}}</span>
+<span style="flex: 999 1 380px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 22px; line-height: 1.25; font-weight: 600">{{p.title}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #A1A8B3">{{p.excerpt}}</span>
+</span>
+<span style="flex: 0 0 210px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A1A8B3; text-align: right">{{p.date}} · {{p.mins}}m · {{p.reads}}</span>
+</a>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #FFA657">0 matches for “{{q}}”. exit code 1, try a broader word.</p>
+</sc-if>
+
+<footer id="about" style="margin-top: 80px; padding: 36px 0 56px; border-top: 1px solid #262B33; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A1A8B3">
+<span>© 2026 [your-name] · built with astro · api in rust</span>
+<span style="display: flex; gap: 20px"><a href="#about">rss</a><a href="#about">github</a></span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B6F35C","options":["#B6F35C","#8AB4FF","#FFA657","#D2A8FF"]},"$preview":{"width":1280,"height":2000}}'>
+const COLORS = { qa: '#B6F35C', philosophy: '#8AB4FF', rant: '#FFA657', personal: '#D2A8FF' };
+const POSTS = [
+  { title: 'Flaky is a diagnosis, not a category', excerpt: 'Calling a test flaky ends the conversation. Four questions that restart it.', topic: 'qa', date: '3 Dec 2026', mins: 6, reads: '892' },
+  { title: 'On doing the least that fully works', excerpt: 'Laziness as a discipline: what you skip is a decision, so make it on purpose.', topic: 'philosophy', date: '24 Nov 2026', mins: 11, reads: '2,310' },
+  { title: 'Every meeting could have been a checklist', excerpt: 'Not every meeting. But more of them than we admit, and here is how to tell.', topic: 'rant', date: '15 Nov 2026', mins: 4, reads: '3,047' },
+  { title: 'A week with a phone that kept forgetting its proxy', excerpt: 'DHCP, a test iPhone and five days of “couldn’t load”. A small detective story.', topic: 'personal', date: '2 Nov 2026', mins: 7, reads: '640' },
+  { title: 'Is a bug still a bug if nobody files it?', excerpt: 'Trees falling in forests, defects nobody reports, and who gets to decide what is broken.', topic: 'philosophy', date: '19 Oct 2026', mins: 9, reads: '1,518' },
+  { title: 'Screenshots are not evidence until you look at them', excerpt: 'A green visual suite once compared two broken images. Notes on trusting baselines.', topic: 'qa', date: '5 Oct 2026', mins: 5, reads: '1,102' }
+];
+const TOPICS = ['all', 'qa', 'philosophy', 'rant', 'personal'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '', tag: 'all' }; }
+  renderVals() {
+    const q = this.state.q, tag = this.state.tag, s = q.trim().toLowerCase();
+    const posts = POSTS.filter((p) => (tag === 'all' || p.topic === tag) && (!s || (p.title + ' ' + p.excerpt + ' ' + p.topic).toLowerCase().includes(s)))
+      .map((p, i) => ({ ...p, tag: '[' + p.topic + ']', color: COLORS[p.topic], rule: i === 0 ? '0' : '1px solid #262B33' }));
+    const tags = TOPICS.map((t) => ({ label: t === 'all' ? 'all' : '[' + t + ']', pick: () => this.setState({ tag: t }), pressed: t === tag ? 'true' : 'false', bg: t === tag ? '#E7E9EC' : 'transparent', fg: t === tag ? '#0E1013' : '#E7E9EC', border: t === tag ? '#E7E9EC' : '#3A414C' }));
+    return { posts, tags, q, matchLabel: posts.length + (posts.length === 1 ? ' match' : ' matches'), total: POSTS.length + 1, none: posts.length === 0, onSearch: (e) => this.setState({ q: e.target.value }), accent: this.props.accent ?? '#B6F35C' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+**/secrets/**
+*.pem
+*.key
+*.cert
+*.p12
+*.jks
+*.keystore
+*.gpg
+id_rsa*
+*.tfvars
+**/terraform.tfstate*
+**/*password*
+**/*credentials*
+**/*token*
+
+# Dependencies and build output
+node_modules
+dist
+.astro
+target
+.netlify
+
+# OS
+.DS_Store

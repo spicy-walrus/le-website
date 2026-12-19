@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test log blog post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1013}
+a{color:#E7E9EC}a:hover{color:#B6F35C}
+button:focus-visible,a:focus-visible{outline:2px solid #B6F35C;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #E7E9EC; background: #0E1013; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid #262B33; font-family: 'JetBrains Mono', monospace">
+<a href="LogHome.dc.html" style="font-size: 18px; font-weight: 700; text-decoration: none">~/<span style="color: {{accent}}">[your-name]</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
+<a href="LogHome.dc.html" style="text-decoration: none">posts</a><a href="LogHome.dc.html" style="text-decoration: none">topics</a><a href="#about" style="text-decoration: none">about</a><a href="#about" style="text-decoration: none">rss</a>
+</nav>
+</header>
+
+<p style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A1A8B3"><a href="LogHome.dc.html" style="text-decoration: none">posts</a> / <span style="color: #B6F35C">[qa]</span> / the-test-passed</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 56px; padding-top: 32px; align-items: flex-start">
+
+<aside style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; padding: 20px; border: 1px solid #262B33; border-radius: 12px; background: #13161B">
+<dt style="color: #A1A8B3">published</dt><dd style="margin: 0">12 Dec 2026</dd>
+<dt style="color: #A1A8B3">read</dt><dd style="margin: 0">8 min</dd>
+<dt style="color: #A1A8B3">views</dt><dd style="margin: 0">1,205</dd>
+<dt style="color: #A1A8B3">topic</dt><dd style="margin: 0; color: #B6F35C">[qa]</dd>
+</dl>
+<nav aria-label="On this page" style="display: flex; flex-direction: column; gap: 12px">
+<span style="color: #A1A8B3; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px">on this page</span>
+<a href="#s1" style="text-decoration: none">01 · the green that lied</a>
+<a href="#s2" style="text-decoration: none">02 · the test that can’t fail</a>
+<a href="#s3" style="text-decoration: none">03 · make it fail on purpose</a>
+</nav>
+</aside>
+
+<article style="flex: 999 1 600px; min-width: 0; max-width: 720px">
+<h1 style="margin: 0 0 20px; font-size: clamp(38px, 5vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.02em">The test passed. That’s what worries me.</h1>
+<p style="margin: 0 0 40px; font-size: 20px; line-height: 1.6; color: #A1A8B3">A green run proves only what the assertion checked. On false greens, vacuous waits and the tests that can’t fail.</p>
+
+<div style="font-size: 18px; line-height: 1.75; color: #D5D9DF; display: flex; flex-direction: column; gap: 22px">
+<h2 id="s1" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: #E7E9EC"><span style="color: {{accent}}">01</span> the green that lied</h2>
+<p style="margin: 0">Last month a suite went green on a page that wasn’t there. The deploy had failed, the site was serving a holding page, and forty-one checks passed anyway. Nobody was lying. The tests simply never asked the question we thought they were asking.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 1px; background: #262B33; border: 1px solid #262B33; border-radius: 12px; overflow: hidden; font-size: 15px; line-height: 1.55">
+<div style="flex: 1 1 240px; background: #13161B; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B6F35C; letter-spacing: 0.08em">EXPECTED</span><span>Suite fails: the product page is gone.</span></div>
+<div style="flex: 1 1 240px; background: #13161B; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFA657; letter-spacing: 0.08em">ACTUAL</span><span>41 passed, 0 failed, holding page served.</span></div>
+</div>
+
+<h2 id="s2" style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: #E7E9EC"><span style="color: {{accent}}">02</span> the test that can’t fail</h2>
+<p style="margin: 0">Here is the shape I see most. It reads like a check. It isn’t one.</p>
+<pre style="margin: 0; padding: 22px 24px; background: #07080A; border: 1px solid #262B33; border-radius: 12px; color: #E7E9EC; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7; overflow-x: auto; white-space: pre"><code><span style="color: #8B93A0">// Passes forever if the banner never renders</span>
+const banner = page.locator('.promo-banner');
+if (await banner.isVisible()) {
+  await expect(banner).toHaveText('Free shipping');
+}</code></pre>
+<p style="margin: 0">If the banner is missing, the branch is skipped and the test reports success. The fix is one line: assert that it is visible. The harder habit is asking of every test, before trusting it, <em>what would make this fail?</em></p>
+<p style="margin: 8px 0; padding: 24px 0; border-top: 1px solid #262B33; border-bottom: 1px solid #262B33; font-size: 26px; line-height: 1.35; font-weight: 500; color: #E7E9EC">A test you have never seen fail is a rumour, not a result.</p>
+
+<h2 id="s3" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: #E7E9EC"><span style="color: {{accent}}">03</span> make it fail on purpose</h2>
+<p style="margin: 0">Before a new check goes in, break the thing it guards: rename the selector, return the wrong total, unplug the network. If the test stays green, it was decoration. It takes five minutes and has saved me more than any framework upgrade.</p>
+<p style="margin: 0">None of this is new. But a green tick is very persuasive, and the cheapest bug to ship is the one your own suite vouched for.</p>
+</div>
+
+<section aria-label="Reactions" style="margin-top: 52px; padding: 28px; border: 1px solid #262B33; border-radius: 16px; background: #13161B; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #A1A8B3">$ react --to this-post</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace">
+<sc-for list="{{reactions}}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}; font: inherit; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer"><span style="font-weight: 700">{{r.sym}}</span>{{r.label}}<span style="opacity: 0.75">{{r.count}}</span></button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #A1A8B3">One reaction per reader. No accounts, no tracking cookies.</p>
+</section>
+
+<nav aria-label="More posts" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px">
+<a href="LogHome.dc.html" style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; padding: 22px; border: 1px solid #262B33; border-radius: 12px; text-decoration: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8AB4FF">← newer · [philosophy]</span>
+<span style="font-size: 19px; font-weight: 600; line-height: 1.3">Is a bug still a bug if nobody files it?</span>
+</a>
+<a href="LogHome.dc.html" style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; padding: 22px; border: 1px solid #262B33; border-radius: 12px; text-decoration: none; text-align: right">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B6F35C">older · [qa] →</span>
+<span style="font-size: 19px; font-weight: 600; line-height: 1.3">Flaky is a diagnosis, not a category</span>
+</a>
+</nav>
+</article>
+</div>
+
+<footer id="about" style="margin-top: 96px; padding: 36px 0 56px; border-top: 1px solid #262B33; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A1A8B3">
+<span>© 2026 [your-name] · built with astro · api in rust</span>
+<span>rss · github</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B6F35C","options":["#B6F35C","#8AB4FF","#FFA657","#D2A8FF"]},"$preview":{"width":1280,"height":2320}}'>
+const REACTIONS = [
+  { id: 'agree', sym: '+1', label: 'agreed', base: 42 },
+  { id: 'think', sym: '?', label: 'made me think', base: 17 },
+  { id: 'disagree', sym: '-1', label: 'not convinced', base: 6 }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: null }; }
+  renderVals() {
+    const picked = this.state.picked, accent = this.props.accent ?? '#B6F35C';
+    const reactions = REACTIONS.map((r) => {
+      const on = picked === r.id;
+      return { sym: r.sym, label: r.label, count: r.base + (on ? 1 : 0), pressed: on ? 'true' : 'false', bg: on ? accent : 'transparent', fg: on ? '#0E1013' : '#E7E9EC', border: on ? accent : '#3A414C', pick: () => this.setState({ picked: on ? null : r.id }) };
+    });
+    return { reactions, accent };
+  }
+}
+</script>
+</body>
+</html>

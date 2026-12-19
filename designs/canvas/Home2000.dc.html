@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Early 2000s home page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#1E3A70}
+a{color:#0033CC}a:visited{color:#551A8B}a:hover{color:#CC0000}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px dotted #CC0000;outline-offset:2px}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.blink{animation:none!important}}
+</style>
+</helmet>
+<div style="min-height: 100%; background: #1E3A70; padding: 28px 16px 48px; box-sizing: border-box; font-family: Verdana, Tahoma, sans-serif; font-size: 14px; color: #1A1A1A">
+<div style="max-width: 860px; margin: 0 auto; background: #FFFFFF; border: 3px outset #9FB3D9">
+
+<header style="background: #2F55A4; border-bottom: 3px solid #F2C230; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a href="Home2000.dc.html" style="font-family: 'Trebuchet MS', Verdana, sans-serif; font-size: 36px; font-weight: bold; color: #FFFFFF; text-decoration: none; text-shadow: 2px 2px 0 #10254F">[Your name]’s Homepage</a>
+<span style="color: #FFF3C4; font-size: 14px; font-style: italic">bugs, ruins &amp; big questions since 2026</span>
+</div>
+<span style="font-size: 12px; color: #FFFFFF">Last updated: 14 Dec 2026</span>
+</header>
+
+<div style="background: #FFF7D6; border-bottom: 1px solid #D9C27A; padding: 8px 24px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span class="blink" style="background: #CC0000; color: #FFFFFF; font-weight: bold; padding: 1px 6px; animation: blink 1s steps(1) 6">NEW!</span>
+<span>Dig diary from Göbekli Tepe is up. Sign the guestbook if you read it!</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 20px">
+
+<aside style="flex: 1 1 190px; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 2px solid #2F55A4">
+<div style="background: #2F55A4; color: #FFFFFF; font-weight: bold; font-size: 13px; padding: 4px 8px">:: Navigate ::</div>
+<div style="padding: 6px 4px; display: flex; flex-direction: column; background: #EEF2FA">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="min-height: 40px; text-align: left; padding: 0 8px; border: 0; background: {{s.bg}}; color: {{s.fg}}; font: inherit; font-size: 14px; font-weight: bold; cursor: pointer; text-decoration: underline">» {{s.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="border: 2px solid #2F55A4">
+<div style="background: #2F55A4; color: #FFFFFF; font-weight: bold; font-size: 13px; padding: 4px 8px">:: Search ::</div>
+<div style="padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #EEF2FA">
+<label for="s2000" style="font-size: 12px">Search this site:</label>
+<input id="s2000" type="search" value="{{q}}" onInput="{{onSearch}}" placeholder="pillars, flaky…" style="height: 32px; border: 2px inset #B8C4DC; font: inherit; font-size: 14px; padding: 0 6px; min-width: 0">
+</div>
+</div>
+
+<div style="border: 2px solid #2F55A4; text-align: center">
+<div style="background: #2F55A4; color: #FFFFFF; font-weight: bold; font-size: 13px; padding: 4px 8px; text-align: left">:: Visitors ::</div>
+<div style="padding: 12px 8px; background: #EEF2FA; display: flex; flex-direction: column; gap: 8px; align-items: center">
+<div role="img" aria-label="48,213 visitors" style="display: flex; gap: 2px">
+<sc-for list="{{digits}}" as="d" hint-placeholder-count="6">
+<span aria-hidden="true" style="width: 20px; height: 28px; background: #111111; color: #7CFF6B; font-family: 'Courier New', monospace; font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center">{{d}}</span>
+</sc-for>
+</div>
+<span style="font-size: 12px">visitors since launch</span>
+</div>
+</div>
+
+<div style="border: 2px solid #2F55A4; text-align: center">
+<div style="background: #2F55A4; color: #FFFFFF; font-weight: bold; font-size: 13px; padding: 4px 8px; text-align: left">:: Webring ::</div>
+<div style="padding: 10px 6px; background: #EEF2FA; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<span>Testers Who Dig Ring</span>
+<span><a href="#ring">« prev</a> | <a href="#ring">random</a> | <a href="#ring">next »</a></span>
+</div>
+</div>
+</aside>
+
+<main style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Trebuchet MS', Verdana, sans-serif; font-size: 24px; color: #2F55A4">Welcome to my little corner of the web!</h1>
+<p style="margin: 0; line-height: 1.6">I break software for a living, wander around ancient ruins when I can, and think too hard about both. Pick a section on the left, or read what’s new below.</p>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: #F2F2F2; border: 1px dashed #999999; font-size: 12px">
+<span aria-hidden="true" style="width: 60px; height: 14px; background: repeating-linear-gradient(45deg, #F2C230 0 8px, #1A1A1A 8px 16px)"></span>
+This site is always under construction.
+</div>
+
+<h2 style="margin: 4px 0 0; font-family: 'Trebuchet MS', Verdana, sans-serif; font-size: 19px; border-bottom: 2px solid #F2C230; padding-bottom: 4px">What’s New</h2>
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="5">
+<article style="border: 2px solid {{p.color}}">
+<div style="background: {{p.color}}; color: #FFFFFF; padding: 5px 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: bold"><span>{{p.section}}</span><span>{{p.date}}</span></div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+<a href="{{p.href}}" style="font-size: 17px; font-weight: bold">{{p.title}}</a>
+<p style="margin: 0; line-height: 1.55; font-size: 14px">{{p.blurb}}</p>
+<span style="font-size: 12px; color: #555555">{{p.reads}} reads · {{p.comments}}</span>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 12px; border: 2px solid #CC0000; background: #FFF0F0">404: no posts match “{{q}}”. Try another word!</p>
+</sc-if>
+</main>
+</div>
+
+<footer style="border-top: 3px solid #F2C230; background: #EEF2FA; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; align-items: center; font-size: 12px; text-align: center">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<span style="width: 88px; height: 31px; box-sizing: border-box; border: 2px outset #DDDDDD; background: #FF5D01; color: #FFFFFF; font-family: Verdana, sans-serif; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; line-height: 1.1">BUILT WITH<br>ASTRO</span>
+<span style="width: 88px; height: 31px; box-sizing: border-box; border: 2px outset #DDDDDD; background: #1A1A1A; color: #F2C230; font-family: Verdana, sans-serif; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; line-height: 1.1">RUST<br>INSIDE</span>
+<span style="width: 88px; height: 31px; box-sizing: border-box; border: 2px outset #DDDDDD; background: #FFFFFF; color: #2F55A4; font-family: Verdana, sans-serif; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; line-height: 1.1">NO COOKIES<br>JUST BUGS</span>
+<span style="width: 88px; height: 31px; box-sizing: border-box; border: 2px outset #DDDDDD; background: #2F55A4; color: #FFFFFF; font-family: Verdana, sans-serif; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; line-height: 1.1">BEST VIEWED<br>800×600</span>
+</div>
+<span>© 2026 [Your name] · <a href="#guestbook">Sign my guestbook</a> · <a href="#rss">RSS</a> · <a href="#email">Email me</a></span>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+const SECTIONS = [
+  { id: 'all', label: 'Home', color: '#2F55A4' },
+  { id: 'qa', label: 'QA Lab', color: '#1F7A3A' },
+  { id: 'dig', label: 'Digs & Travels', color: '#9C4A24' },
+  { id: 'phil', label: 'Philosophy', color: '#6B2E8F' }
+];
+const POSTS = [
+  { kind: 'dig', title: 'Eleven thousand years, seen from a walkway', blurb: 'Three days around Şanlıurfa: Göbekli Tepe, Karahan Tepe and the Urfa Man. Photos, a layer diagram, and why the pillars made me go quiet.', date: '14 Dec 2026', reads: '2,481', comments: '12 guestbook notes', href: 'PostDig.dc.html' },
+  { kind: 'qa', title: 'fault-proxy: breaking mobile networks on purpose', blurb: 'A small Rust tool that drops, delays and mangles requests so the app’s error screens finally get tested. Repo, test runs and what it caught.', date: '6 Dec 2026', reads: '1,930', comments: '8 guestbook notes', href: 'PostQA.dc.html' },
+  { kind: 'phil', title: 'Is a bug still a bug if nobody files it?', blurb: 'Berkeley, trees in forests and unreported defects. An argument in three steps, and a dialogue between a tester and a developer.', date: '19 Nov 2026', reads: '3,312', comments: '21 guestbook notes', href: 'PostPhilosophy.dc.html' },
+  { kind: 'qa', title: 'Flaky is a diagnosis, not a category', blurb: 'Calling a test flaky ends the conversation. Four questions that restart it.', date: '3 Nov 2026', reads: '892', comments: '3 guestbook notes', href: 'PostQA.dc.html' },
+  { kind: 'dig', title: 'A weekend sieving spoil at a community dig', blurb: 'Mostly mud, two clay pipe stems and one very good sandwich.', date: '20 Oct 2026', reads: '714', comments: '5 guestbook notes', href: 'PostDig.dc.html' }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '', kind: 'all' }; }
+  renderVals() {
+    const q = this.state.q, kind = this.state.kind, s = q.trim().toLowerCase();
+    const color = (k) => SECTIONS.find((x) => x.id === k).color;
+    const label = (k) => SECTIONS.find((x) => x.id === k).label;
+    const posts = POSTS.filter((p) => (kind === 'all' || p.kind === kind) && (!s || (p.title + ' ' + p.blurb).toLowerCase().includes(s)))
+      .map((p) => ({ ...p, color: color(p.kind), section: label(p.kind) }));
+    const sections = SECTIONS.map((x) => ({ label: x.label, pick: () => this.setState({ kind: x.id }), pressed: x.id === kind ? 'true' : 'false', bg: x.id === kind ? '#2F55A4' : 'transparent', fg: x.id === kind ? '#FFFFFF' : '#0033CC' }));
+    return { posts, sections, q, none: posts.length === 0, digits: '048213'.split(''), onSearch: (e) => this.setState({ q: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

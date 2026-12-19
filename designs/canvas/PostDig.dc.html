@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Travel and archaeology post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFE7DA}
+a{color:#2A231B}a:hover{color:#9C4A24}
+button:focus-visible,a:focus-visible{outline:2px solid #9C4A24;outline-offset:3px}
+.dt{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border-top:2px solid #2A231B}
+.dt th,.dt td{padding:14px 12px 14px 0;text-align:left;vertical-align:top;border-bottom:1px solid #CDBFA8}
+</style>
+</helmet>
+<div style="font-family: 'Source Serif 4', Georgia, serif; color: #2A231B; background: #EFE7DA; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; border-bottom: 1px solid #CDBFA8">
+<a href="Home2000.dc.html" style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; text-decoration: none">[Your name]</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em">
+<a href="Home2000.dc.html" style="text-decoration: none">Home</a><a href="PostDig.dc.html" style="text-decoration: none">Digs &amp; travels</a><a href="#map" style="text-decoration: none">Map</a><a href="#about" style="text-decoration: none">About</a>
+</nav>
+</header>
+
+<section style="padding: 64px 0 36px; display: flex; flex-direction: column; gap: 20px; max-width: 900px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #9C4A24">Field journal · Şanlıurfa, Türkiye · December 2026</p>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(48px, 7vw, 92px); line-height: 0.98; letter-spacing: -0.01em">Eleven thousand years, seen from a walkway</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #5E5447; max-width: 720px">Three days around Şanlıurfa: Göbekli Tepe, Karahan Tepe and the Urfa Man. Why a ring of carved stones built before farming made me go quiet.</p>
+</section>
+
+<div data-picture-slot style="width: 100%; aspect-ratio: 21 / 9; background: #D9CBB4; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #5E5447">Enclosure D from the walkway</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 56px; padding-top: 48px; align-items: flex-start">
+<article style="flex: 999 1 600px; min-width: 0; max-width: 700px; font-size: 19px; line-height: 1.75; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0"><span style="float: left; font-family: 'Cormorant Garamond', serif; font-size: 84px; line-height: 0.8; padding: 8px 10px 0 0; color: #9C4A24">T</span>he roof over the dig is modern and very large, and for the first ten minutes I looked at it instead of the stones. Then a T-shaped pillar came into focus with a fox carved down its side, and I stopped looking at anything else.</p>
+<p style="margin: 0">People built these enclosures around 9600 BCE, before pottery, before farming had properly started, and long before anyone wrote anything down. You don’t walk among them. You stand on a walkway and look down, which turns out to be the right way round.</p>
+
+<h2 style="margin: 16px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1.1">Reading the layers</h2>
+<p style="margin: 0">The site is a mound built up over centuries. Tap a layer to see what it holds.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div role="group" aria-label="Stratigraphy, top to bottom" style="flex: 1 1 260px; display: flex; flex-direction: column; border: 2px solid #2A231B; border-radius: 4px; overflow: hidden">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="4">
+<button type="button" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="min-height: {{l.h}}; border: 0; border-bottom: 1px solid #2A231B; background: {{l.bg}}; color: {{l.fg}}; font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: left; padding: 10px 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 2px; outline-offset: -4px"><span style="font-weight: 500">{{l.name}}</span><span style="opacity: 0.85">{{l.date}}</span></button>
+</sc-for>
+</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #F7F2EA; border: 1px solid #CDBFA8; border-radius: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9C4A24">{{active.name}} · {{active.date}}</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15">{{active.title}}</span>
+<span style="font-size: 16px; line-height: 1.6; color: #463D33">{{active.text}}</span>
+</div>
+</div>
+
+<h2 style="margin: 16px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1.1">Three pillars worth finding</h2>
+<table class="dt" style="font-size: 16px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 22%; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5447">Pillar</th>
+<th scope="col" style="width: 22%; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5447">Where</th>
+<th scope="col" style="width: 56%; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5447">Look for</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 600">Pillar 43</th><td>Enclosure D</td><td>The “Vulture Stone”: a vulture, a scorpion and a crowd of birds.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Pillar 18</th><td>Enclosure D</td><td>A central pillar with carved arms, hands and a belt: the stone is a body.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Pillar 27</th><td>Enclosure C</td><td>A predator carved almost free of the stone, climbing down its face.</td></tr>
+</tbody>
+</table>
+
+<h2 style="margin: 16px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1.1">Photos</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div data-picture-slot style="flex: 2 1 320px; aspect-ratio: 4 / 3; background: #D9CBB4; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5E5447">Pillar 43 close-up</div>
+<div data-picture-slot style="flex: 1 1 200px; aspect-ratio: 3 / 4; background: #D9CBB4; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5E5447">Karahan Tepe</div>
+</div>
+
+<blockquote style="margin: 16px 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 36px; line-height: 1.2; color: #9C4A24">Somebody carved that fox, and then somebody buried it on purpose.</blockquote>
+<p style="margin: 0">Nobody is sure why the enclosures were filled in, or exactly what they were for. Standing over them, I found I didn’t mind. Some questions are better company than answers.</p>
+</article>
+
+<aside id="map" style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 24px">
+<div style="padding: 22px; background: #F7F2EA; border: 1px solid #CDBFA8; border-radius: 4px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.45">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9C4A24">Site card</span>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5E5447">Site</dt><dd style="margin: 2px 0 0">Göbekli Tepe</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5E5447">Where</dt><dd style="margin: 2px 0 0">Şanlıurfa Province, southeastern Türkiye<br>37.223° N, 38.922° E</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5E5447">Period</dt><dd style="margin: 2px 0 0">Pre-Pottery Neolithic, c. 9600–8200 BCE</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5E5447">Dug since</dt><dd style="margin: 2px 0 0">1995, first led by Klaus Schmidt</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5E5447">Status</dt><dd style="margin: 2px 0 0">UNESCO World Heritage Site (2018)</dd></div>
+</dl>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9C4A24">The trip</span>
+<span><strong>Day 1</strong> · Şanlıurfa Archaeology Museum and the Urfa Man.</span>
+<span><strong>Day 2</strong> · Göbekli Tepe, enclosures A–D from the walkways.</span>
+<span><strong>Day 3</strong> · Karahan Tepe, a head carved out of the bedrock.</span>
+<span style="color: #5E5447">Getting there: [HOW YOU TRAVELLED]<br>Entry: [PRICE]</span>
+</div>
+</aside>
+</div>
+
+<section aria-label="Reactions" style="margin-top: 56px; max-width: 700px; padding: 28px 0; border-top: 2px solid #2A231B; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">Leave a mark</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{reactions}}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #2A231B; background: {{r.bg}}; color: {{r.fg}}; font-family: 'IBM Plex Mono', monospace; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer">{{r.label}}<span style="opacity: 0.8">{{r.count}}</span></button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; color: #5E5447">2,481 reads · one mark per reader, no accounts.</p>
+</section>
+
+<footer id="about" style="margin-top: 64px; padding: 36px 0 56px; border-top: 1px solid #CDBFA8; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5E5447">
+<span>© 2026 [Your name] · built with Astro · API in Rust</span>
+<a href="Home2000.dc.html">← Back home</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3350}}'>
+const LAYERS = [
+  { id: 'top', name: 'Surface', date: 'recent', h: '56px', bg: '#C9B48F', fg: '#2A231B', title: 'Topsoil and plough zone', text: 'Disturbed soil with later finds mixed in. This is what the hill looked like before 1995: a farmed mound with broken stone poking through.' },
+  { id: 'l2', name: 'Layer II', date: 'c. 8800–8200 BCE', h: '84px', bg: '#B08A5A', fg: '#1A140E', title: 'Smaller rooms, shorter pillars', text: 'Rectangular buildings with pillars around a metre or two tall. The ambition shrinks, but the T-shape and the animals carry on.' },
+  { id: 'l3', name: 'Layer III', date: 'c. 9600–8800 BCE', h: '132px', bg: '#8C5A32', fg: '#FFFFFF', title: 'The great enclosures', text: 'The round and oval enclosures A–D, ringed by T-shaped pillars, with the tallest central pillars over five metres. This is what you see from the walkway.' },
+  { id: 'rock', name: 'Bedrock', date: 'limestone plateau', h: '64px', bg: '#4A3A2A', fg: '#FFFFFF', title: 'Where the stone came from', text: 'The limestone plateau itself, with quarry marks and cut basins where pillars were worked out of the rock.' }
+];
+const REACTIONS = [
+  { id: 'go', label: 'Want to go', base: 64 },
+  { id: 'been', label: 'Been there', base: 11 },
+  { id: 'more', label: 'Tell me more', base: 27 }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { layer: 'l3', picked: null }; }
+  renderVals() {
+    const { layer, picked } = this.state;
+    const layers = LAYERS.map((l) => ({ ...l, pressed: l.id === layer ? 'true' : 'false', bg: l.id === layer ? '#2A231B' : l.bg, fg: l.id === layer ? '#F7F2EA' : l.fg, pick: () => this.setState({ layer: l.id }) }));
+    const reactions = REACTIONS.map((r) => {
+      const on = picked === r.id;
+      return { label: r.label, count: r.base + (on ? 1 : 0), pressed: on ? 'true' : 'false', bg: on ? '#2A231B' : 'transparent', fg: on ? '#F7F2EA' : '#2A231B', pick: () => this.setState({ picked: on ? null : r.id }) };
+    });
+    return { layers, active: LAYERS.find((l) => l.id === layer), reactions };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA post with code rain</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1013}
+a{color:#E7E9EC}a:hover{color:#B6F35C}
+button:focus-visible,a:focus-visible{outline:2px solid #B6F35C;outline-offset:3px}
+.rain{display:block;animation:rain linear infinite}
+@keyframes rain{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.rain{animation:none}}
+.ft{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #262B33;border-radius:12px}
+.ft th,.ft td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #262B33}
+.ft tbody tr:last-child td,.ft tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #E7E9EC; background: #0A0C0E; min-height: 100%; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; justify-content: space-between; padding: 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6; color: #B6F35C; opacity: 0.13; pointer-events: none; overflow: hidden">
+<sc-for list="{{rain}}" as="col" hint-placeholder-count="26">
+<span class="rain" style="white-space: pre; margin-top: {{col.offset}}; animation-duration: {{col.dur}}">{{col.text}}</span>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 420px; background: linear-gradient(180deg, rgba(182,243,92,0.10), rgba(10,12,14,0))"></div>
+<div style="max-width: 1160px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; position: relative">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid #262B33; font-family: 'JetBrains Mono', monospace">
+<a href="HomeBento.dc.html" style="font-size: 18px; font-weight: 700; text-decoration: none">~/<span style="color: #B6F35C">[your-name]</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
+<a href="HomeBento.dc.html" style="text-decoration: none">home</a><a href="QAPost.dc.html" style="text-decoration: none">qa</a><a href="ExistencePost.dc.html" style="text-decoration: none">existence</a><a href="TiradePost.dc.html" style="text-decoration: none">tirades</a><a href="#about" style="text-decoration: none">about</a>
+</nav>
+</header>
+
+<p style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A1A8B3"><a href="HomeBento.dc.html" style="text-decoration: none">posts</a> / <span style="color: #B6F35C">QA</span> / fault-proxy</p>
+<h1 style="margin: 16px 0 16px; font-size: clamp(38px, 5vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.02em; max-width: 900px">fault-proxy: breaking mobile networks on purpose</h1>
+<p style="margin: 0 0 36px; font-size: 20px; line-height: 1.6; color: #A1A8B3; max-width: 760px">A small Rust tool that drops, delays and mangles API calls so an app’s error screens finally get tested. What it is, how it sits in the chain, and what it caught in its first week.</p>
+
+<section id="projects" aria-label="Repository" style="border: 1px solid #3A414C; border-radius: 16px; background: #13161B; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center">
+<div style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A1A8B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"></path><path d="M4 18a2 2 0 0 1 2-2h12"></path></svg>[your-name]/fault-proxy</span>
+<span style="font-size: 15px; color: #A1A8B3; line-height: 1.5">Rule-based fault injection for HTTP APIs. Timeouts, 5xx, slow bodies, broken JSON. One TOML file.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span style="padding: 4px 8px; border-radius: 6px; background: #1E3A1A; color: #B6F35C">ci · passing</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #2A2016; color: #FFA657">rust</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #1B2436; color: #8AB4FF">v0.4.0</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #22262D; color: #D5D9DF">MIT</span>
+<span style="padding: 4px 8px; color: #A1A8B3">★ 128 · 9 forks · 6 issues</span>
+</span>
+</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
+<a href="#projects" style="height: 44px; border-radius: 10px; background: #B6F35C; color: #0E1013; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">View on GitHub</a>
+<button type="button" onClick="{{copy}}" style="height: 44px; border-radius: 10px; border: 1px solid #3A414C; background: transparent; color: #E7E9EC; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">{{copyLabel}}</button>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 56px; padding-top: 48px; align-items: flex-start">
+<article style="flex: 999 1 620px; min-width: 0; font-size: 18px; line-height: 1.75; color: #D5D9DF; display: flex; flex-direction: column; gap: 22px">
+
+<h2 id="q1" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: #E7E9EC"><span style="color: #B6F35C">01</span> why break things on purpose</h2>
+<p style="margin: 0">Happy paths get tested every day. The screen that appears when a payment call times out gets tested by customers. I wanted a way to make the network misbehave on cue, per endpoint, from a file I could commit next to the tests.</p>
+
+<h2 id="q2" style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: #E7E9EC"><span style="color: #B6F35C">02</span> where it sits</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
+<span style="padding: 14px 16px; border: 1px solid #3A414C; border-radius: 10px; background: #13161B">test phone</span>
+<span aria-hidden="true" style="color: #A1A8B3">→</span>
+<span style="padding: 14px 16px; border: 1px solid #3A414C; border-radius: 10px; background: #13161B">capture proxy</span>
+<span aria-hidden="true" style="color: #A1A8B3">→</span>
+<span style="padding: 14px 16px; border: 1px solid #B6F35C; border-radius: 10px; background: #1A2414; color: #B6F35C">fault-proxy</span>
+<span aria-hidden="true" style="color: #A1A8B3">→</span>
+<span style="padding: 14px 16px; border: 1px solid #3A414C; border-radius: 10px; background: #13161B">real API</span>
+</div>
+<p style="margin: 0">It runs on loopback behind the capture proxy, so the phone needs no extra setup and anything not matched by a rule passes straight through.</p>
+
+<h2 id="q3" style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: #E7E9EC"><span style="color: #B6F35C">03</span> rules and a run</h2>
+<div style="border: 1px solid #262B33; border-radius: 12px; overflow: hidden; background: #07080A">
+<div role="tablist" aria-label="Code samples" style="display: flex; border-bottom: 1px solid #262B33; font-family: 'JetBrains Mono', monospace">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 44px; padding: 0 18px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.fg}}; font: inherit; font-size: 13px; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{showToml}}" hint-placeholder-val="{{ true }}">
+<pre style="margin: 0; padding: 20px 24px; color: #E7E9EC; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7; overflow-x: auto; white-space: pre"><code><span style="color: #8B93A0"># faults.toml</span>
+[[rule]]
+match    = "POST /api/payments"
+fault    = "timeout"
+after_ms = 8000
+
+[[rule]]
+match  = "GET /api/usage"
+fault  = "status"
+status = 503
+rate   = 0.25</code></pre>
+</sc-if>
+<sc-if value="{{showRun}}" hint-placeholder-val="{{ false }}">
+<pre style="margin: 0; padding: 20px 24px; color: #E7E9EC; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7; overflow-x: auto; white-space: pre"><code><span style="color: #8B93A0">$ fault-proxy run --rules faults.toml</span>
+listening on 127.0.0.1:9091
+<span style="color: #FFA657">FAULT</span>  POST /api/payments   timeout after 8000ms
+<span style="color: #B6F35C">PASS </span>  GET  /api/account    200 in 142ms
+<span style="color: #FFA657">FAULT</span>  GET  /api/usage      503 (rate 0.25)
+<span style="color: #B6F35C">PASS </span>  GET  /api/usage      200 in 188ms</code></pre>
+</sc-if>
+</div>
+
+<h2 id="q4" style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: #E7E9EC"><span style="color: #B6F35C">04</span> what it caught</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px" role="img" aria-label="136 tests: 128 passed, 6 failed, 2 flaky">
+<span style="flex: 128; background: #B6F35C"></span><span style="flex: 6; background: #FF6B6B"></span><span style="flex: 2; background: #FFA657"></span>
+</div>
+<span style="color: #A1A8B3"><span style="color: #B6F35C">128 passed</span> · <span style="color: #FF8A8A">6 failed</span> · <span style="color: #FFA657">2 flaky</span> · first full run, 136 tests</span>
+</div>
+<table class="ft" style="font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 14%; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #A1A8B3; background: #13161B">id</th>
+<th scope="col" style="width: 22%; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #A1A8B3; background: #13161B">fault</th>
+<th scope="col" style="width: 46%; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #A1A8B3; background: #13161B">what broke</th>
+<th scope="col" style="width: 18%; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #A1A8B3; background: #13161B">status</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 400">#12</th><td>timeout</td><td>Payment spinner never stops; no retry offered.</td><td style="color: #B6F35C">fixed</td></tr>
+<tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 400">#14</th><td>503</td><td>Usage chart shows zero instead of an error.</td><td style="color: #FFA657">open</td></tr>
+<tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 400">#15</th><td>bad JSON</td><td>App crashes to the home screen.</td><td style="color: #B6F35C">fixed</td></tr>
+</tbody>
+</table>
+<p style="margin: 0">Three real bugs in a week, none of which a happy-path suite could have found. The chart one is my favourite: a confident zero is worse than an honest error.</p>
+</article>
+
+<aside style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; padding: 20px; border: 1px solid #262B33; border-radius: 12px; background: #13161B">
+<dt style="color: #A1A8B3">published</dt><dd style="margin: 0">6 Dec 2026</dd>
+<dt style="color: #A1A8B3">read</dt><dd style="margin: 0">9 min</dd>
+<dt style="color: #A1A8B3">views</dt><dd style="margin: 0">1,930</dd>
+</dl>
+<nav aria-label="On this page" style="display: flex; flex-direction: column; gap: 12px">
+<span style="color: #A1A8B3; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px">on this page</span>
+<a href="#q1" style="text-decoration: none">01 · why</a><a href="#q2" style="text-decoration: none">02 · where it sits</a><a href="#q3" style="text-decoration: none">03 · rules and a run</a><a href="#q4" style="text-decoration: none">04 · what it caught</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="color: #A1A8B3; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px">recent commits</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="color: #8AB4FF">a3f9c21</span><span style="font-family: 'IBM Plex Sans', sans-serif; font-size: 14px">Add slow-body fault</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="color: #8AB4FF">7be0d44</span><span style="font-family: 'IBM Plex Sans', sans-serif; font-size: 14px">Match rules by method + path</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="color: #8AB4FF">19c2e07</span><span style="font-family: 'IBM Plex Sans', sans-serif; font-size: 14px">Fail safe: pass through on bad rule file</span></span>
+</div>
+</aside>
+</div>
+
+<section aria-label="Reactions" style="margin-top: 52px; max-width: 760px; padding: 28px; border: 1px solid #262B33; border-radius: 16px; background: #13161B; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #A1A8B3">$ react --to this-post</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace">
+<sc-for list="{{reactions}}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}; font: inherit; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer"><span style="font-weight: 700">{{r.sym}}</span>{{r.label}}<span style="opacity: 0.75">{{r.count}}</span></button>
+</sc-for>
+</div>
+</section>
+
+<footer id="about" style="margin-top: 80px; padding: 36px 0 56px; border-top: 1px solid #262B33; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A1A8B3">
+<span>© 2026 [your-name] · built with astro · api in rust</span>
+<a href="HomeBento.dc.html">← back home</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2550}}'>
+const REACTIONS = [
+  { id: 'useful', sym: '+1', label: 'useful', base: 31 },
+  { id: 'try', sym: '>_', label: 'going to try it', base: 12 },
+  { id: 'star', sym: '★', label: 'starred it', base: 9 }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: null, tab: 'toml', copied: false }; }
+  renderVals() {
+    const { picked, tab, copied } = this.state;
+    const reactions = REACTIONS.map((r) => {
+      const on = picked === r.id;
+      return { sym: r.sym, label: r.label, count: r.base + (on ? 1 : 0), pressed: on ? 'true' : 'false', bg: on ? '#B6F35C' : 'transparent', fg: on ? '#0E1013' : '#E7E9EC', border: on ? '#B6F35C' : '#3A414C', pick: () => this.setState({ picked: on ? null : r.id }) };
+    });
+    const tabs = [['toml', 'faults.toml'], ['run', 'terminal']].map(([id, label]) => ({ label, selected: tab === id ? 'true' : 'false', fg: tab === id ? '#E7E9EC' : '#A1A8B3', line: tab === id ? '#B6F35C' : 'transparent', pick: () => this.setState({ tab: id }) }));
+    const TOK = ['assert', '200', '0', '1', 'expect(', '404', 'retry', '{}', '503', 'ok', 'fail', '=>', 'null', '✓', '✗', 'await'];
+    const rain = Array.from({ length: 26 }, (_, i) => { const lines = Array.from({ length: 160 }, (_, j) => TOK[(i * 7 + j * 5 + (j % 3) * i) % TOK.length]); return { text: lines.concat(lines).join('\n'), dur: 40 + ((i * 13) % 35) + 's', offset: -((i * 53) % 400) + 'px' }; });
+    return { rain, reactions, tabs, showToml: tab === 'toml', showRun: tab === 'run', copyLabel: copied ? 'copied ✓' : 'git clone …/fault-proxy', copy: () => this.setState({ copied: true }) };
+  }
+}
+</script>
+</body>
+</html>
