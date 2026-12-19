@@ -19,8 +19,8 @@
 
 <div role="group" aria-label="Choose one" class="options">
   {#each options as label, i}
-    <button type="button" aria-pressed={picked === i} onclick={() => pick(i)}>
-      <span class="mark" aria-hidden="true">{picked === i ? "◆" : "◇"}</span>
+    <button type="button" class="btn btn--deco choice" aria-pressed={picked === i} onclick={() => pick(i)}>
+      <span class="btn__diamond" aria-hidden="true"></span>
       <span>{label}</span>
     </button>
   {/each}
@@ -31,8 +31,6 @@
 
 <style>
   .options { max-width: 680px; display: flex; flex-direction: column; gap: 10px; }
-  button { min-height: 54px; border: 1px solid var(--t-line); background: var(--t-panel); color: var(--t-body); font-family: var(--font-body-t); font-size: 18px; text-align: left; padding: 0 18px; cursor: pointer; display: flex; align-items: center; gap: 14px; }
-  button[aria-pressed="true"] { border-color: var(--t-light); background: var(--t-fill); font-style: italic; }
-  .mark { color: var(--t-metal); font-style: normal; font-size: 12px; }
+  .choice { height: auto; min-height: 54px; width: 100%; padding: 8px 18px; gap: 14px; text-align: left; font: 400 18px var(--font-body-t); letter-spacing: 0; text-transform: none; }
   .note { margin: 16px 0 0; font-size: 16px; font-style: italic; color: var(--t-muted); }
 </style>

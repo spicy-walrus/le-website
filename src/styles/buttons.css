@@ -1,0 +1,80 @@
+/*
+ * One button behaviour, four page looks (designs/canvas/ButtonsByTheme.dc.html).
+ * Every button: icon beside the label, full-colour fill on hover, pulse, slight motion.
+ * Look: .btn--tile (home), .btn--term (QA), .btn--stamp (Existence), .btn--deco (Tirades).
+ * Colour: set --c (e.g. style="--c: var(--qa)"). Selected: aria-pressed / aria-selected="true".
+ */
+.btn {
+  --c: var(--accent, #7aa2f7);
+  position: relative; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px;
+  font: 600 15px var(--font-sans); color: inherit; text-decoration: none; cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+.btn--sm { height: 38px; padding: 0 14px; font-size: 14px; gap: 8px; }
+.btn--icon { width: 46px; padding: 0; justify-content: center; }
+.btn__icon { flex: none; }
+.btn::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--c); opacity: 0; pointer-events: none; }
+.btn:hover::after { animation: btn-ring 1.4s ease-out infinite; }
+.btn:hover .btn__icon { animation: btn-nudge 0.9s ease-in-out infinite; }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@keyframes btn-ring { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.14, 1.4); } }
+@keyframes btn-nudge { 50% { transform: translateX(3px) rotate(-8deg); } }
+
+/* Home: two-cell tile; the icon square flips like the mosaic */
+.btn--tile { color: var(--fg); padding: 0 16px 0 0; gap: 14px; background: var(--surface); border: 2px solid var(--c); border-radius: 4px; }
+.btn--tile.btn--sm { padding: 0 14px 0 0; }
+.btn--tile.btn--icon { padding: 0; }
+.btn__cell { align-self: stretch; width: 42px; display: flex; align-items: center; justify-content: center; background: var(--c); color: var(--bg); }
+.btn--sm .btn__cell { width: 34px; }
+.btn--icon .btn__cell { width: 100%; }
+.btn--tile:hover, .btn--tile[aria-pressed="true"], .btn--tile[aria-selected="true"] { background: var(--c); color: var(--bg); }
+.btn--tile:hover .btn__cell, .btn--tile[aria-pressed="true"] .btn__cell { background: var(--bg); color: var(--c); }
+.btn--tile:hover .btn__cell { animation: btn-flip 0.6s ease-in-out; }
+.btn--tile:hover .btn__icon { animation: none; }
+.btn--tile:active { transform: scale(0.96); }
+@keyframes btn-flip { to { transform: rotateY(360deg); } }
+
+/* QA: terminal bracket */
+.btn--term {
+  --c: #b6f35c; color: var(--c); font-family: var(--font-mono); font-weight: 500; background: #13161b; border: 0;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+.btn--term::before, .btn--term::after { opacity: 0.6; }
+.btn--term::before { content: "["; }
+.btn--term::after { content: "]"; position: static; inset: auto; border: 0; }
+.btn--term:hover::after { animation: none; opacity: 0.6; }
+.btn--term.btn--icon::before, .btn--term.btn--icon::after { content: none; }
+.btn--term:hover, .btn--term[aria-pressed="true"], .btn--term[aria-selected="true"] { background: var(--c); color: #0a0c0e; }
+.btn--term:hover { animation: btn-glow 1.4s ease-in-out infinite; }
+.btn--term:active { transform: translateY(2px); }
+@keyframes btn-glow { 50% { filter: brightness(1.15); } }
+
+/* Existence: offset block, as a stamp */
+.btn--stamp { --c: #ffb347; color: #2a1420; font-weight: 700; background: #fff8f2; border: 2px solid #2a1420; border-radius: 12px; box-shadow: 4px 4px 0 #2a1420; }
+.btn--stamp::after { border-radius: 14px; border-color: #2a1420; }
+.btn--stamp:hover, .btn--stamp[aria-pressed="true"], .btn--stamp[aria-selected="true"] { background: var(--c); transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 6px 6px 0 #2a1420; }
+.btn--stamp:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #2a1420; }
+
+/* Tirades: deco plaque with a silver sheen */
+.btn--deco {
+  --c: #c7cdd8; color: #e3e7ef; font: 600 12px "Josefin Sans", var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase;
+  background: transparent; border: 1px solid var(--c); border-radius: 0; overflow: hidden;
+  box-shadow: inset 0 0 0 3px #0c1428, inset 0 0 0 4px rgba(199, 205, 216, 0.45);
+}
+/* No colour fade: the sheen gradient can't fade, so fading text would flash dark-on-dark on mouse-out. */
+.btn--deco { transition: transform 0.12s; }
+.btn--deco::after { display: none; }
+.btn__diamond { width: 8px; height: 8px; flex: none; background: currentColor; transform: rotate(45deg); transition: transform 0.4s; }
+.btn--deco:hover .btn__diamond, .btn--deco[aria-pressed="true"] .btn__diamond { transform: rotate(225deg); }
+.btn--deco:hover, .btn--deco[aria-pressed="true"] {
+  background: linear-gradient(110deg, #c7cdd8 35%, #fff 50%, #c7cdd8 65%) 0 0 / 260% 100%; color: #0c1428;
+  box-shadow: inset 0 0 0 3px #c7cdd8, inset 0 0 0 4px #0c1428;
+}
+.btn--deco:hover { animation: btn-sheen 1.8s ease-in-out infinite, btn-halo 1.8s ease-in-out infinite; }
+.btn--deco:active { transform: translateY(1px); }
+@keyframes btn-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes btn-halo { 50% { filter: drop-shadow(0 0 10px rgba(199, 205, 216, 0.45)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn *, .btn::after { animation: none !important; transition: none !important; }
+}

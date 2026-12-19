@@ -1,5 +1,6 @@
 <script lang="ts">
   interface Day { tab: string; place: string; title: string; text: string; tip: string }
+  import Icon from "../Icon.svelte";
   let { days, colors }: { days: Day[]; colors: string[] } = $props();
   let current = $state(0);
   const day = $derived(days[current]);
@@ -7,8 +8,8 @@
 
 <div role="tablist" aria-label="Day" class="tabs">
   {#each days as d, i}
-    <button type="button" role="tab" id={`day-tab-${i}`} aria-controls="day-panel" aria-selected={current === i} onclick={() => (current = i)}>
-      <span class="dot" style:background={colors[i % colors.length]} aria-hidden="true"></span>{d.tab}
+    <button type="button" role="tab" class="btn btn--stamp btn--sm" style:--c={colors[i % colors.length]} id={`day-tab-${i}`} aria-controls="day-panel" aria-selected={current === i} onclick={() => (current = i)}>
+      <Icon name="clock" size={14} />{d.tab}
     </button>
   {/each}
 </div>
@@ -25,10 +26,7 @@
 </div>
 
 <style>
-  .tabs { display: flex; flex-wrap: wrap; gap: 10px; }
-  button { height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--x-ink); background: transparent; color: var(--x-ink); font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  button[aria-selected="true"] { background: var(--x-ink); color: var(--x-bg); }
-  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 14px; }
   .panel { display: flex; flex-wrap: wrap; gap: 24px; padding: 28px; border-radius: 28px; background: #fff; color: #1b1a17; border: 2px solid #1b1a17; box-shadow: 6px 6px 0 var(--x-shadow); }
   .main { flex: 2 1 380px; display: flex; flex-direction: column; gap: 12px; }
   .kicker { font-family: var(--font-mono); font-size: 13px; color: #b23a16; }

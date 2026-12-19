@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import FlipMosaic from "../components/FlipMosaic.astro";
 import PostFinder from "../components/PostFinder.svelte";
+import Icon from "../components/Icon.astro";
 import { formatDate, newestFirst, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst(await getCollection("blog"));
@@ -77,8 +78,8 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
         <div id="about" class="tile about">
           <p>Hi, I’m [your name]. I break software for a living and wander around old ruins when I can.</p>
           <div class="links">
-            <a class="solid" href="https://github.com/spicy-walrus">GitHub</a>
-            <a class="ghost" href="/rss.xml">RSS</a>
+            <a class="btn btn--tile" style="--c: var(--qa)" href="https://github.com/spicy-walrus"><span class="btn__cell"><Icon name="code" /></span>GitHub</a>
+            <a class="btn btn--tile" style="--c: var(--ex)" href="/rss.xml"><span class="btn__cell"><Icon name="rss" /></span>RSS</a>
           </div>
         </div>
 
@@ -142,10 +143,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
 
   .about { flex: 1 1 340px; min-height: 320px; background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--line); justify-content: space-between; gap: 20px; }
   .about p { margin: 0; font-size: 17px; line-height: 1.55; }
-  .links { display: flex; gap: 10px; }
-  .links a { height: 44px; padding: 0 16px; border-radius: 12px; font-size: 14px; font-weight: 600; display: flex; align-items: center; }
-  .solid { background: var(--fg); color: var(--bg); }
-  .ghost { border: 1px solid var(--line); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
 
   .visits { flex: 1 1 240px; min-height: 320px; background: var(--accent); color: var(--on-accent); justify-content: space-between; gap: 20px; }
   .label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }

@@ -8,6 +8,7 @@ import "@fontsource/josefin-sans/500.css";
 import "@fontsource/josefin-sans/600.css";
 import type { CollectionEntry } from "astro:content";
 import Base from "./Base.astro";
+import Icon from "../components/Icon.astro";
 import { formatDate } from "../lib/posts";
 
 interface Props { post: CollectionEntry<"blog">; minutes: number }
@@ -50,7 +51,7 @@ const stars = [
 
           <slot name="after" />
 
-          <footer><span>© {date.getUTCFullYear()} [Your name] · Astro &amp; Netlify</span><a href="/">← Back home</a></footer>
+          <footer><span>© {date.getUTCFullYear()} [Your name] · Astro &amp; Netlify</span><a class="btn btn--deco btn--sm" href="/"><Icon name="back" size={16} /><span>Back home</span></a></footer>
         </div>
       </div>
     </div>
@@ -65,8 +66,8 @@ const stars = [
     background-color: var(--t-ground);
     background-image: radial-gradient(circle at 50% 100%, transparent 17px, rgba(199, 205, 216, 0.22) 18px, transparent 19.5px, transparent 27px, rgba(199, 205, 216, 0.22) 28px, transparent 29.5px, transparent 37px, rgba(199, 205, 216, 0.22) 38px, transparent 39.5px);
     background-size: 80px 40px; animation: drift 40s linear infinite; }
-  .t-page a { color: var(--t-light); text-decoration: none; }
-  .t-page a:hover, .top nav a.here { color: #fff; }
+  .t-page a:not(.btn) { color: var(--t-light); text-decoration: none; }
+  .t-page a:not(.btn):hover, .top nav a.here { color: #fff; }
 
   .frame-outer { border: 1px solid var(--t-metal); padding: 6px; max-width: 1180px; margin: 0 auto; }
   .frame-inner { border: 3px double var(--t-metal); background: var(--t-ground); position: relative; overflow: hidden; }
@@ -97,7 +98,7 @@ const stars = [
   .prose :global(blockquote)::before { content: "◇ ◆ ◇"; letter-spacing: 0.6em; color: var(--t-metal); font-size: 12px; }
   .prose :global(blockquote p) { margin: 0; max-width: 760px; font-family: var(--font-display-t); font-style: italic; font-weight: 500; font-size: 40px; line-height: 1.2; color: var(--t-light); }
 
-  footer { width: 100%; max-width: 1000px; margin-top: 72px; padding: 30px 0 44px; border-top: 1px solid var(--t-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--font-label); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-muted); }
+  footer { width: 100%; max-width: 1000px; margin-top: 72px; padding: 30px 0 44px; border-top: 1px solid var(--t-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-label); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-muted); }
 
   @keyframes drift { to { background-position: 80px 40px; } }
   @keyframes spin { to { transform: rotate(360deg); } }

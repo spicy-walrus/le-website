@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import type { MarkdownHeading } from "astro";
 import Base from "./Base.astro";
+import Icon from "../components/Icon.astro";
 import { formatDate } from "../lib/posts";
 
 interface Props { post: CollectionEntry<"blog">; headings: MarkdownHeading[]; minutes: number }
@@ -47,7 +48,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
             </span>
           </div>
           <div class="repo-actions">
-            <a class="btn-primary" href={repo.url}>View on GitHub</a>
+            <a class="btn btn--term" href={repo.url}><span>view on github</span><Icon name="external" size={16} /></a>
           </div>
         </section>
       )}
@@ -79,7 +80,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
 
       <slot name="after" />
 
-      <footer><span>© {date.getUTCFullYear()} [your-name] · built with astro</span><a href="/">← back home</a></footer>
+      <footer><span>© {date.getUTCFullYear()} [your-name] · built with astro</span><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
     </div>
   </div>
 </Base>
@@ -98,7 +99,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
   .brand { font-size: 18px; font-weight: 700; }
   .brand span, .lime { color: var(--q-lime); }
   .top nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
-  .top a:hover, footer a:hover, .crumb a:hover { color: var(--q-lime); }
+  .top a:hover, .crumb a:hover { color: var(--q-lime); }
 
   .crumb { margin: 40px 0 0; font-family: var(--font-mono); font-size: 14px; color: var(--q-muted); }
   h1 { margin: 16px 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.02em; max-width: 900px; }
@@ -116,8 +117,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
   .badge.blue { background: #1b2436; color: var(--q-blue); }
   .badge.grey { background: #22262d; color: var(--q-soft); }
   .stats { padding: 4px 8px; color: var(--q-muted); }
-  .repo-actions { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
-  .btn-primary { height: 44px; border-radius: 10px; background: var(--q-lime); color: #0e1013; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .repo-actions { flex: 0 1 auto; display: flex; flex-direction: column; gap: 10px; }
 
   .layout { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 48px; align-items: flex-start; }
   aside { flex: 1 1 240px; display: flex; flex-direction: column; gap: 24px; font-family: var(--font-mono); font-size: 13px; }
@@ -145,5 +145,5 @@ const rain = Array.from({ length: 26 }, (_, i) => {
   .prose :global(th), .prose :global(td) { padding: 14px 16px; border-bottom: 1px solid var(--q-line); vertical-align: top; }
   .prose :global(tbody tr:last-child td) { border-bottom: 0; }
 
-  footer { margin-top: 80px; padding: 36px 0 56px; border-top: 1px solid var(--q-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 13px; color: var(--q-muted); }
+  footer { margin-top: 80px; padding: 36px 0 56px; border-top: 1px solid var(--q-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 13px; color: var(--q-muted); }
 </style>

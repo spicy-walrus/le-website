@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { KINDS } from "../lib/posts";
+  import Icon from "./Icon.svelte";
   import { filterPosts, topicFromSearch, TOPICS, type ListPost, type Topic } from "../lib/filter";
 
   let { posts }: { posts: ListPost[] } = $props();
@@ -9,6 +10,7 @@
   let hits = $state<string[] | null>(null);
 
   const LABELS: Record<Topic, string> = { all: "All", qa: KINDS.qa.label, existence: KINDS.existence.label, tirade: KINDS.tirade.label };
+  const COLORS: Record<Topic, string> = { all: "var(--accent)", qa: KINDS.qa.dot, existence: KINDS.existence.dot, tirade: KINDS.tirade.dot };
   const shown = $derived(filterPosts(posts, topic, query, hits));
 
   onMount(() => (topic = topicFromSearch(location.search)));
@@ -43,7 +45,9 @@
 <div class="bar">
   <div role="group" aria-label="Filter by topic" class="chips">
     {#each TOPICS as t}
-      <button type="button" aria-pressed={topic === t} onclick={() => pickTopic(t)}>{LABELS[t]}</button>
+      <button type="button" class="btn btn--tile btn--sm" style:--c={COLORS[t]} aria-pressed={topic === t} onclick={() => pickTopic(t)}>
+        <span class="btn__cell"><Icon name="tile" size={12} /></span>{LABELS[t]}
+      </button>
     {/each}
   </div>
   <label class="search">
@@ -69,10 +73,8 @@
 
 <style>
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: -54px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  button { height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
-  button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-  input { height: 40px; width: 200px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  input { height: 38px; width: 200px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; }
   ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   li { border-bottom: 1px solid var(--line); }
   a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 18px 4px; }

@@ -4,6 +4,7 @@ import "@fontsource/caveat/600.css";
 import type { CollectionEntry } from "astro:content";
 import Base from "./Base.astro";
 import DayTabs from "../components/existence/DayTabs.svelte";
+import Icon from "../components/Icon.astro";
 import { formatDate } from "../lib/posts";
 
 interface Props { post: CollectionEntry<"blog">; minutes: number }
@@ -12,6 +13,7 @@ const { title, description, date, trip } = post.data;
 
 // Sunset palette, from designs/canvas/ExPinsSunset.dc.html
 const PINS = ["#ffb347", "#13a89e", "#e8505b", "#7a2e8e"];
+const DAY_COLORS = ["#13a89e", "#ff7a6b", "#c9a0ee"]; // fills that dark ink stays readable on
 const ROUTES = ["M1080 300 C800 420 300 900 90 1220", "M90 1280 C400 1500 900 1900 1180 2270", "M1180 2330 C900 2700 400 3100 110 3370"];
 const pinSpots = [{ x: 1080, y: 300, lx: 1110 }, { x: 90, y: 1250, lx: 124 }, { x: 1180, y: 2300, lx: 1000 }, { x: 110, y: 3400, lx: 144 }];
 const pins = ["HOME", ...(trip?.stops ?? [])].slice(0, 4).map((label, i) => ({ label, ...pinSpots[i], color: PINS[i], delay: `${i * 0.6}s` }));
@@ -97,7 +99,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
 
           <section class="itinerary" aria-labelledby="route-h">
             <h2 id="route-h">The route, day by day</h2>
-            <DayTabs client:visible days={trip.days} colors={PINS.slice(1)} />
+            <DayTabs client:visible days={trip.days} colors={DAY_COLORS} />
           </section>
         </>
       )}
@@ -137,7 +139,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
 
       <slot name="after" />
 
-      <footer><span>© {date.getUTCFullYear()} [your name] · {formatDate(date)} · {minutes} min read</span><a href="/">← Back home</a></footer>
+      <footer><span>© {date.getUTCFullYear()} [your name] · {formatDate(date)} · {minutes} min read</span><a class="btn btn--stamp btn--sm" style="--c: #ff7a6b" href="/"><Icon name="back" size={16} />Back home</a></footer>
     </div>
   </div>
 </Base>
@@ -224,6 +226,6 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
   .pc-name { font-family: var(--font-display-x); font-weight: 800; font-size: 28px; line-height: 1.05; padding-right: 70px; }
   .pc-note { font-family: var(--font-hand); font-size: 24px; line-height: 1.15; }
 
-  footer { margin-top: 56px; padding: 32px 0 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 13px; color: var(--x-soft); }
+  footer { margin-top: 56px; padding: 32px 0 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 13px; color: var(--x-soft); }
   @media (max-width: 640px) { .card { padding: 28px; } }
 </style>
