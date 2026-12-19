@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import QaPost from "../../layouts/QaPost.astro";
+import ExistencePost from "../../layouts/ExistencePost.astro";
 import { KINDS, formatDate, readingMinutes } from "../../lib/posts";
 
 export async function getStaticPaths() {
@@ -15,6 +16,8 @@ const minutes = readingMinutes(post.body ?? "");
 ---
 {post.data.kind === "qa" ? (
   <QaPost post={post} headings={headings} minutes={minutes}><Content /></QaPost>
+) : post.data.kind === "existence" ? (
+  <ExistencePost post={post} minutes={minutes}><Content /></ExistencePost>
 ) : (
   <Base title={post.data.title} description={post.data.description}>
     <main>

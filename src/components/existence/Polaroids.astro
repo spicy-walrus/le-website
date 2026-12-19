@@ -1,0 +1,25 @@
+---
+// Taped photos. Without a `src` a tinted placeholder shows its caption.
+interface Photo { src?: string; alt?: string; caption: string; tint?: string }
+interface Props { photos: Photo[] }
+const { photos } = Astro.props;
+const tilts = ["-2.5deg", "2deg", "-1deg"];
+const tapes = ["rgba(255,216,77,0.75)", "rgba(67,97,238,0.45)", "rgba(232,80,91,0.45)"];
+---
+<div class="polaroids">
+  {photos.map((p, i) => (
+    <figure style={`transform:rotate(${tilts[i % 3]})`}>
+      <span class="tape" aria-hidden="true" style={`background:${tapes[i % 3]}`}></span>
+      {p.src ? <img src={p.src} alt={p.alt ?? ""} loading="lazy" /> : <div class="slot" style={`background:${p.tint ?? "#cff3ee"}`}>photo to come</div>}
+      <figcaption>{p.caption}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .polaroids { display: flex; flex-wrap: wrap; gap: 28px; padding: 12px 4px; }
+  figure { margin: 0; flex: 1 1 240px; background: #fff; padding: 12px 12px 14px; border: 1px solid #d9d3c3; box-shadow: 0 10px 24px rgba(27, 26, 23, 0.18); position: relative; }
+  .tape { position: absolute; left: 50%; top: -12px; width: 90px; height: 24px; transform: translateX(-50%) rotate(3deg); }
+  img, .slot { width: 100%; aspect-ratio: 1; object-fit: cover; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; color: #24504a; }
+  figcaption { padding-top: 10px; font-family: var(--font-hand); font-size: 26px; line-height: 1.1; text-align: center; color: #1b1a17; }
+</style>

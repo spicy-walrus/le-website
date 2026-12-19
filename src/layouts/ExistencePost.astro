@@ -1,0 +1,229 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/caveat/600.css";
+import type { CollectionEntry } from "astro:content";
+import Base from "./Base.astro";
+import DayTabs from "../components/existence/DayTabs.svelte";
+import { formatDate } from "../lib/posts";
+
+interface Props { post: CollectionEntry<"blog">; minutes: number }
+const { post, minutes } = Astro.props;
+const { title, description, date, trip } = post.data;
+
+// Sunset palette, from designs/canvas/ExPinsSunset.dc.html
+const PINS = ["#ffb347", "#13a89e", "#e8505b", "#7a2e8e"];
+const ROUTES = ["M1080 300 C800 420 300 900 90 1220", "M90 1280 C400 1500 900 1900 1180 2270", "M1180 2330 C900 2700 400 3100 110 3370"];
+const pinSpots = [{ x: 1080, y: 300, lx: 1110 }, { x: 90, y: 1250, lx: 124 }, { x: 1180, y: 2300, lx: 1000 }, { x: 110, y: 3400, lx: 144 }];
+const pins = ["HOME", ...(trip?.stops ?? [])].slice(0, 4).map((label, i) => ({ label, ...pinSpots[i], color: PINS[i], delay: `${i * 0.6}s` }));
+const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
+---
+<Base title={title} description={description}>
+  <div class="x-page">
+    <svg class="map" aria-hidden="true" viewBox="0 0 1280 4300" preserveAspectRatio="xMidYMin slice">
+      <defs>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="2.4" fill="#f6bfa0" /></pattern>
+        <pattern id="landdots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="3.6" fill="#ee8f6b" /></pattern>
+      </defs>
+      <rect width="1280" height="4300" fill="url(#dots)" />
+      <path d="M840 60 C1000 30 1220 90 1270 240 C1300 360 1170 440 1050 400 C930 360 870 220 840 60 Z" fill="url(#landdots)" />
+      <path d="M-20 1120 C140 1060 270 1150 250 1300 C230 1430 70 1470 -20 1430 Z" fill="url(#landdots)" />
+      <path d="M1080 2180 C1210 2140 1300 2230 1300 2380 C1300 2500 1170 2540 1110 2460 C1050 2380 1030 2230 1080 2180 Z" fill="url(#landdots)" />
+      <path d="M-20 3280 C150 3220 300 3320 270 3470 C240 3600 60 3620 -20 3580 Z" fill="url(#landdots)" />
+      <g class="cloud"><ellipse cx="0" cy="720" rx="90" ry="26" /><ellipse cx="50" cy="700" rx="60" ry="30" /></g>
+      <g class="cloud" style="animation-duration:60s;animation-delay:-20s"><ellipse cx="0" cy="1900" rx="110" ry="28" /><ellipse cx="-40" cy="1878" rx="60" ry="30" /></g>
+      <g class="cloud" style="animation-duration:52s;animation-delay:-35s"><ellipse cx="0" cy="3050" rx="90" ry="24" /><ellipse cx="40" cy="3030" rx="54" ry="28" /></g>
+      {ROUTES.map((d) => <path class="route" d={d} />)}
+      {ROUTES.map((d, i) => (
+        <g class="plane" style={`offset-path:path('${d}');animation-duration:${14 + i * 2}s;animation-delay:-${i * 5}s`}>
+          <path d="M-22 0 L22 0 M2 0 L-10 -20 M2 0 L-10 20 M-18 0 L-24 -9 M-18 0 L-24 9" />
+        </g>
+      ))}
+      {pins.map((p) => (
+        <>
+          <circle class="ping" cx={p.x} cy={p.y} r="20" stroke={p.color} style={`animation-delay:${p.delay}`} />
+          <g transform={`translate(${p.x} ${p.y})`}><g class="bob" style={`animation-delay:${p.delay}`}>
+            <path d="M0 0 C-22 -30 -26 -44 -26 -56 A26 26 0 1 1 26 -56 C26 -44 22 -30 0 0 Z" fill={p.color} stroke="#2a1420" stroke-width="2" />
+            <circle cy="-56" r="10" fill="#fff" />
+          </g></g>
+          <g transform={`translate(${p.lx} ${p.y - 52})`}>
+            <rect width={p.label.length * 10 + 20} height="28" rx="6" fill="#2a1420" />
+            <text x="10" y="19" class="pin-label">{p.label}</text>
+          </g>
+        </>
+      ))}
+    </svg>
+
+    <div class="wrap">
+      <header class="top">
+        <a href="/" class="brand">[your name]</a>
+        <nav aria-label="Main">
+          <a href="/?topic=qa#latest">QA</a>
+          <a href="/?topic=existence#latest" class="here">Existence</a>
+          <a href="/?topic=tirade#latest">Titillating tirades</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="sticker">EXISTENCE · TRAVEL LOG</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </section>
+
+      {trip && (
+        <>
+          <div class="pass" role="group" aria-label="Boarding pass">
+            <div class="pass-main">
+              <span class="pass-label">BOARDING PASS · EXISTENCE AIR</span>
+              <div class="pass-route">
+                <span class="pass-city"><span class="small">FROM</span><span class="big">{trip.from}</span></span>
+                <svg aria-hidden="true" width="64" height="24" viewBox="0 0 64 24"><path d="M2 12 H54 M44 4 L56 12 L44 20" fill="none" stroke="#ff5a47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span class="pass-city"><span class="small">TO</span><span class="big">{trip.to}</span></span>
+              </div>
+              <div class="pass-facts">
+                <span><span class="small">PASSENGER</span>{trip.passenger}</span>
+                <span><span class="small">DATE</span>{trip.when}</span>
+                <span><span class="small">STOPS</span>{trip.stops.length} SITES</span>
+              </div>
+            </div>
+            <div class="stub">
+              <span>{trip.stops.map((s) => <>{s}<br /></>)}</span>
+              <span class="barcode" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <dl class="stats">
+            {trip.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+          </dl>
+
+          <section class="itinerary" aria-labelledby="route-h">
+            <h2 id="route-h">The route, day by day</h2>
+            <DayTabs client:visible days={trip.days} colors={PINS.slice(1)} />
+          </section>
+        </>
+      )}
+
+      <div class="layout">
+        <article class="card prose"><slot /></article>
+        {trip && (
+          <aside>
+            <div class="stamp">
+              <span class="stamp-label">PASSPORT STAMP</span>
+              <span class="stamp-name">{trip.site.name}</span>
+              {trip.site.lines.map((l) => <span>{l}</span>)}
+            </div>
+            <fieldset class="packing">
+              <legend>Packing list</legend>
+              {trip.packing.map((k) => <label><input type="checkbox" />{k}</label>)}
+            </fieldset>
+          </aside>
+        )}
+      </div>
+
+      {trip && trip.next.length > 0 && (
+        <section class="next" aria-labelledby="next-h">
+          <h2 id="next-h">Pinned for next time</h2>
+          <div class="cards">
+            {trip.next.map((n, i) => (
+              <div class="postcard" style={`transform:rotate(${["-1.5deg", "1deg", "-0.5deg"][i % 3]})`}>
+                <span class="postage" aria-hidden="true" style={`background:${postcardTints[i % 3]}`}></span>
+                <span class="pc-where">POSTCARD · {n.where}</span>
+                <span class="pc-name">{n.name}</span>
+                <span class="pc-note">{n.note}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <slot name="after" />
+
+      <footer><span>© {date.getUTCFullYear()} [your name] · {formatDate(date)} · {minutes} min read</span><a href="/">← Back home</a></footer>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .x-page { --x-bg: #ffe4d2; --x-ink: #2a1420; --x-soft: #6a3b3f; --x-accent: #ffb347; --x-shadow: #2a1420; --x-chip: #fff8f2;
+    --font-display-x: "Bricolage Grotesque Variable", var(--font-sans); --font-hand: "Caveat", cursive;
+    position: relative; overflow: hidden; min-height: 100vh; background: var(--x-bg); color: var(--x-ink); font-family: var(--font-sans); }
+  .map { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cloud { fill: #fff3ea; animation: cloud 46s linear infinite; }
+  .route { fill: none; stroke: #7a2e8e; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 10; animation: march 1.2s linear infinite; }
+  .plane { offset-rotate: auto; animation: fly 14s linear infinite; }
+  .plane path { fill: none; stroke: #7a2e8e; stroke-width: 5; stroke-linecap: round; }
+  .ping { fill: none; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+  .bob { animation: bob 2.4s ease-in-out infinite; }
+  .pin-label { font-family: var(--font-mono); font-size: 13px; fill: #fff3ea; letter-spacing: 1px; }
+  @keyframes march { to { stroke-dashoffset: -20; } }
+  @keyframes fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes ping { from { transform: scale(0.4); opacity: 0.7; } to { transform: scale(2.4); opacity: 0; } }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  @keyframes cloud { from { transform: translateX(-320px); } to { transform: translateX(1560px); } }
+  @media (prefers-reduced-motion: reduce) { .cloud, .route, .plane, .ping, .bob { animation: none; } }
+
+  .wrap { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; }
+  .brand { font-family: var(--font-display-x); font-size: 24px; font-weight: 800; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; font-weight: 600; }
+  .top nav a { padding: 10px 14px; border-radius: 999px; }
+  .top nav a.here, .top nav a:hover { background: var(--x-ink); color: var(--x-bg); }
+
+  .hero { padding: 48px 0 32px; display: flex; flex-direction: column; gap: 22px; max-width: 920px; }
+  .sticker { align-self: flex-start; transform: rotate(-3deg); padding: 8px 16px; border-radius: 12px; background: var(--x-accent); color: #1b1a17; border: 2px solid var(--x-shadow); font-family: var(--font-mono); font-size: 14px; font-weight: 500; box-shadow: 4px 4px 0 var(--x-shadow); }
+  h1 { margin: 0; font-family: var(--font-display-x); font-weight: 800; font-size: clamp(48px, 7vw, 90px); line-height: 0.96; letter-spacing: -0.035em; }
+  .hero p { margin: 0; font-size: 21px; line-height: 1.55; color: var(--x-soft); max-width: 700px; }
+
+  .pass { display: flex; flex-wrap: wrap; max-width: 860px; background: #fff; color: #1b1a17; border: 2px solid #1b1a17; border-radius: 22px; overflow: hidden; box-shadow: 6px 6px 0 var(--x-shadow); }
+  .pass-main { flex: 3 1 420px; padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+  .pass-label { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; color: #2f45c4; }
+  .pass-route { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .pass-city, .pass-facts > span { display: flex; flex-direction: column; gap: 2px; }
+  .small { font-family: var(--font-mono); font-size: 12px; color: #4f4b40; }
+  .big { font-family: var(--font-display-x); font-weight: 800; font-size: 44px; line-height: 1; }
+  .pass-facts { display: flex; flex-wrap: wrap; gap: 14px 28px; font-family: var(--font-mono); font-size: 13px; }
+  .stub { flex: 1 1 180px; padding: 24px; border-left: 3px dashed #1b1a17; background: var(--x-accent); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; }
+  .barcode { height: 44px; background: repeating-linear-gradient(90deg, #1b1a17 0 3px, transparent 3px 5px, #1b1a17 5px 6px, transparent 6px 10px); }
+
+  .stats { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .stats div { flex: 1 1 200px; padding: 18px 20px; border-radius: 18px; background: var(--x-chip); border: 2px solid var(--x-shadow); }
+  .stats dt { font-family: var(--font-mono); font-size: 12px; color: var(--x-soft); }
+  .stats dd { margin: 4px 0 0; font-family: var(--font-display-x); font-weight: 800; font-size: 36px; }
+
+  h2 { margin: 0; font-family: var(--font-display-x); font-weight: 800; font-size: 40px; letter-spacing: -0.02em; }
+  .itinerary { margin-top: 48px; display: flex; flex-direction: column; gap: 18px; }
+
+  .layout { display: flex; flex-wrap: wrap; gap: 32px; padding-top: 48px; align-items: flex-start; }
+  .card { flex: 999 1 600px; min-width: 0; background: #fff; color: #1b1a17; border: 2px solid #1b1a17; border-radius: 28px; padding: 44px; }
+  .prose { font-size: 19px; line-height: 1.75; display: flex; flex-direction: column; gap: 22px; }
+  .prose :global(p) { margin: 0; }
+  .prose > :global(p:first-of-type)::first-letter { float: left; font-family: var(--font-display-x); font-weight: 800; font-size: 80px; line-height: 0.8; padding: 8px 12px 0 0; color: #ff5a47; }
+  .prose :global(h2) { margin: 12px 0 0; font-size: 34px; line-height: 1.1; }
+  .prose :global(blockquote) { margin: 12px 0; font-family: var(--font-display-x); font-weight: 800; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; color: #b23a16; }
+  .prose :global(blockquote p) { margin: 0; }
+  .prose :global(table) { border-collapse: separate; border-spacing: 0; overflow: clip; width: 100%; border: 2px solid #1b1a17; border-radius: 16px; font-size: 16px; line-height: 1.5; }
+  .prose :global(th) { background: #ffd84d; font-family: var(--font-mono); font-size: 13px; font-weight: 500; text-align: left; }
+  .prose :global(th), .prose :global(td) { padding: 14px 16px; border-bottom: 2px solid #f3e6c4; vertical-align: top; }
+  .prose :global(tbody tr:last-child td) { border-bottom: 0; }
+  .prose :global(td:first-child) { font-weight: 600; }
+  .prose :global(td:nth-child(-n + 2)) { white-space: nowrap; }
+
+  aside { flex: 1 1 260px; display: flex; flex-direction: column; gap: 24px; }
+  .stamp { transform: rotate(2deg); padding: 24px; border: 3px dashed #4361ee; border-radius: 24px; background: #fff; color: #1b1a17; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.45; }
+  .stamp-label { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: #2f45c4; }
+  .stamp-name { font-family: var(--font-display-x); font-weight: 800; font-size: 26px; line-height: 1; }
+  .packing { margin: 0; padding: 22px 24px; border: 2px solid #1b1a17; border-radius: 24px; background: #fff; color: #1b1a17; display: flex; flex-direction: column; gap: 4px; }
+  legend { padding: 0 6px; font-family: var(--font-hand); font-size: 28px; }
+  .packing label { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; cursor: pointer; }
+  .packing input { width: 20px; height: 20px; accent-color: #e8505b; }
+
+  .next { margin-top: 56px; display: flex; flex-direction: column; gap: 18px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 20px; }
+  .postcard { flex: 1 1 260px; padding: 22px; border-radius: 10px; background: #fff; color: #1b1a17; border: 2px solid #1b1a17; box-shadow: 5px 5px 0 var(--x-shadow); display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .postage { position: absolute; right: 16px; top: 16px; width: 56px; height: 64px; border: 2px dashed #1b1a17; border-radius: 4px; }
+  .pc-where { font-family: var(--font-mono); font-size: 12px; color: #4f4b40; }
+  .pc-name { font-family: var(--font-display-x); font-weight: 800; font-size: 28px; line-height: 1.05; padding-right: 70px; }
+  .pc-note { font-family: var(--font-hand); font-size: 24px; line-height: 1.15; }
+
+  footer { margin-top: 56px; padding: 32px 0 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 13px; color: var(--x-soft); }
+  @media (max-width: 640px) { .card { padding: 28px; } }
+</style>
