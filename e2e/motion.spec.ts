@@ -76,6 +76,19 @@ test.describe("with motion allowed", () => {
     await back.hover();
     await expect.poll(() => anim(back)).toBe("btn-sheen, btn-halo");
   });
+
+  test("About: the scene scrolls, blocks bump and pop a gem, tabs hop", async ({ page }) => {
+    await page.goto("/about/");
+    expect(await anim(page.locator(".scene .ground"))).toBe("par");
+    const blk = page.locator("a.blk").first();
+    const before = await blk.boundingBox();
+    await blk.hover();
+    await expect.poll(async () => (await blk.boundingBox())!.y).toBeLessThan(before!.y);
+    await expect.poll(() => anim(blk.locator(".gem"))).toBe("pop");
+    const tab = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "QA", exact: true });
+    await tab.hover();
+    await expect.poll(() => anim(tab.locator("svg"))).toBe("px-hop");
+  });
 });
 
 test.describe("with reduced motion", () => {
@@ -90,5 +103,11 @@ test.describe("with reduced motion", () => {
     const github = page.locator("#about a.btn--tile").first();
     await github.hover();
     expect(await anim(github, "::after")).toBe("none");
+  });
+
+  test("the About scene stands still", async ({ page }) => {
+    await page.goto("/about/");
+    for (const sel of [".scene .ground", ".scene .far", ".runner", ".star"]) expect(await anim(page.locator(sel).first())).toBe("none");
+    await expect(page.locator(".runner .f1")).toBeHidden();
   });
 });

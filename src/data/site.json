@@ -21,5 +21,33 @@
       "title": "Titillating tirades",
       "intro": "My repressed rage outlet und brain things."
     }
+  },
+  "about": {
+    "kicker": "Stage 4 · Dusk run",
+    "headline": "Still running. Still testing.",
+    "intro": "I’m The Jacob Reynolds. I break software for a living and wander around old ruins when I can.",
+    "bio": "Four stages so far, from Suffolk to the bottom of the world. Hit a block to jump into a topic.",
+    "stages": [
+      {
+        "name": "Bury St Edmunds",
+        "line": "Abbey gate. Brewery smell. Start here.",
+        "current": false
+      },
+      {
+        "name": "Adelaide",
+        "line": "Heat haze level. Watch the magpies.",
+        "current": false
+      },
+      {
+        "name": "Dunedin",
+        "line": "Vertical stage. One very steep street.",
+        "current": false
+      },
+      {
+        "name": "Wellington",
+        "line": "Wind physics on. Coffee power-ups.",
+        "current": true
+      }
+    ]
   }
 }

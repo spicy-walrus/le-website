@@ -1,0 +1,218 @@
+---
+import "@fontsource/press-start-2p/400.css";
+import "@fontsource/vt323/400.css";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import SiteNav from "../components/SiteNav.astro";
+import { site } from "../lib/site";
+
+const about = site.about;
+const posts = await getCollection("blog");
+const count = (kind: string) => posts.filter((p) => p.data.kind === kind).length;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+const blocks = [
+  { label: "QA", icon: "🐞", href: "/qa/", tone: "qa", meta: plural(count("qa"), "run", "runs") },
+  { label: "Existence", icon: "🧭", href: "/existence/", tone: "ex", meta: plural(count("existence"), "trip", "trips") },
+  { label: "Tirades", icon: "📣", href: "/tirades/", tone: "tt", meta: plural(count("tirade"), "rant", "rants") },
+];
+
+// The runner: two frames that differ only in the legs. 1 skin, 2 shirt, 3 eyes, 4 hair, 5 trousers, 6 shoes.
+const BODY = ["..4444..", ".444444.", "..3113..", "..1111..", "...11...", ".222222.", "2.2222.2", "1.2222.1", "..5555.."];
+const LEGS = [["..5..5..", ".55..55.", "66....66"], ["...55...", "..5..5..", ".66..66."]];
+const INK: Record<string, string> = { "1": "#ffc8a2", "2": "#3d7a6a", "3": "#0d0a14", "4": "#6b3e1e", "5": "#2b2b4a", "6": "#0d0a14" };
+const cells = (rows: string[], y0 = 0) =>
+  rows.flatMap((row, y) => [...row].map((c, x) => (c in INK ? { x, y: y + y0, fill: INK[c] } : null)).filter((c) => c !== null));
+const body = cells(BODY);
+const frames = LEGS.map((legs) => cells(legs, BODY.length));
+
+// A stepped pixel sun (radius 10 cells) with the classic cut-out stripes in its lower half.
+const R = 10;
+const sun = Array.from({ length: R * 2 }, (_, i) => {
+  const y = i - R + 0.5;
+  const half = Math.floor(Math.sqrt(R * R - y * y));
+  return { y: i, x: R - half, w: half * 2 };
+}).filter((row) => !(row.y > R && row.y % 3 === 0));
+
+// Fixed star positions so builds are stable.
+const stars = Array.from({ length: 22 }, (_, i) => ({ x: (i * 37 + 11) % 100, y: (i * 53 + 7) % 34, d: ((i * 7) % 10) / 4 }));
+---
+<Base title="About" description={`${about.intro} ${about.bio}`}>
+  <div class="about-page">
+    <div class="stage-top">
+    <div class="scene" aria-hidden="true">
+      {stars.map((s) => <span class="star" style={`left:${s.x}%;top:${s.y}%;animation-delay:-${s.d}s`}></span>)}
+      <svg class="sun" viewBox={`0 0 ${R * 2} ${R * 2}`} shape-rendering="crispEdges">
+        {sun.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" />)}
+      </svg>
+      <span class="cloud c1"></span><span class="cloud c2"></span>
+      <div class="layer far"></div>
+      <div class="layer mid"></div>
+      <div class="layer ground"></div>
+      <svg class="runner" viewBox="0 0 8 12" shape-rendering="crispEdges">
+        {body.map((c) => <rect x={c.x} y={c.y} width="1" height="1" fill={c.fill} />)}
+        {frames.map((f, i) => <g class={`frame f${i}`}>{f.map((c) => <rect x={c.x} y={c.y} width="1" height="1" fill={c.fill} />)}</g>)}
+      </svg>
+    </div>
+
+    <div class="wrap">
+      <header class="top">
+        <a href="/" class="brand">{site.name}</a>
+        <SiteNav theme="about" current="about" />
+      </header>
+      <section class="hero">
+        <p class="px kicker">{about.kicker}</p>
+        <h1 class="px">{about.headline}</h1>
+      </section>
+    </div>
+    </div>
+
+    <main class="wrap content">
+      <section class="player" aria-label="About me">
+        {about.photo
+          ? <img class="avatar" src={about.photo} alt={site.name} width="200" height="200" />
+          : <svg class="avatar sprite" role="img" aria-label="Pixel-art me" viewBox="-2 -1 12 14" shape-rendering="crispEdges">
+              {body.map((c) => <rect x={c.x} y={c.y} width="1" height="1" fill={c.fill} />)}
+              {frames[0].map((c) => <rect x={c.x} y={c.y} width="1" height="1" fill={c.fill} />)}
+            </svg>}
+        <div class="bio">
+          <p class="intro">{about.intro}</p>
+          <p>{about.bio}</p>
+          <p class="now"><span class="px">Now</span> {site.home.now}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="blocks">
+        <h2 id="blocks" class="px">Hit a block</h2>
+        <div class="blocks">
+          {blocks.map((b) => (
+            <a class={`blk blk--${b.tone}`} href={b.href}>
+              <span class="gem" aria-hidden="true"></span>
+              <span class="ico" aria-hidden="true">{b.icon}</span>
+              <span class="px">{b.label}</span>
+              <span class="meta">{b.meta}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="stages">
+        <h2 id="stages" class="px">Stages</h2>
+        <ol class="stages">
+          {about.stages.map((s, i) => (
+            <li class:list={["stage", { current: s.current }]}>
+              <span class="px">Stage {i + 1}</span>
+              <span class="px name">{s.name}</span>
+              <span class="line">{s.line}</span>
+              <span class="px state">{s.current ? "Playing…" : "Cleared"}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="signs" aria-label="Elsewhere">
+        <p class="px">Signposts →</p>
+        <div class="row">
+          <a class="sign" href={site.github}>→ GitHub</a>
+          <a class="sign" href="/rss.xml">→ RSS</a>
+        </div>
+      </section>
+
+      <footer class="px"><span>© {new Date().getUTCFullYear()} {site.name}</span><span>To be continued…</span></footer>
+    </main>
+  </div>
+</Base>
+
+<style>
+  :global(body) { background: #241734; }
+  .about-page { --ink: #0d0a14; --cream: #ffe9c7; position: relative; min-height: 100vh; background: #241734; color: var(--cream); font: 26px/1.15 "VT323", monospace; overflow-x: hidden; }
+  .px { font-family: "Press Start 2P", monospace; letter-spacing: 0; }
+  .wrap { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 28px; box-sizing: border-box; }
+
+  /* Scene: stepped dusk sky, stars, sun, clouds and three parallax layers */
+  .stage-top { position: relative; min-height: 560px; }
+  .scene { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #241734 0 18%, #4b2a5e 18% 34%, #8a3b6b 34% 50%, #d6546b 50% 64%, #ff8a5b 64% 78%, #ffc078 78% 100%); }
+  .star { position: absolute; width: 4px; height: 4px; background: #fff3d6; animation: twinkle 2.5s steps(2) infinite; }
+  @keyframes twinkle { 50% { opacity: 0.2; } }
+  .sun { position: absolute; left: 62%; bottom: 130px; width: 200px; height: 200px; fill: #ffe066; filter: drop-shadow(0 0 18px rgba(255, 224, 102, 0.45)); }
+  .cloud { position: absolute; height: 16px; background: #ffd6e0; box-shadow: 24px -12px 0 #ffd6e0, 48px 0 0 #ffd6e0; animation: drift 70s linear infinite; }
+  .c1 { top: 110px; width: 96px; }
+  .c2 { top: 190px; width: 64px; animation-duration: 95s; animation-delay: -40s; opacity: 0.8; }
+  @keyframes drift { from { transform: translateX(-160px); } to { transform: translateX(110vw); } }
+  .layer { position: absolute; left: 0; right: 0; background-repeat: repeat-x; animation: par linear infinite; }
+  @keyframes par { to { background-position-x: -640px; } }
+  .far { bottom: 150px; height: 120px; animation-duration: 60s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='120' shape-rendering='crispEdges'%3E%3Cpath d='M0 120V80h40V60h40V40h40V20h40v20h40v30h40V50h40V30h40V10h40v20h40v30h40V40h40v40h40v20h40v20z' fill='%235b3a6e'/%3E%3C/svg%3E"); }
+  .mid { bottom: 70px; height: 110px; animation-duration: 28s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='110' shape-rendering='crispEdges'%3E%3Cpath d='M0 110V70h20V50h20v20h60V40h10V10h20v30h10v30h60V60h40V30h10V0h10v30h10v30h80V50h30V20h20v30h30v20h80V40h20v30h120v40z' fill='%233a2350'/%3E%3C/svg%3E"); }
+  .ground { bottom: 0; height: 72px; animation-duration: 9s; background-color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='72' shape-rendering='crispEdges'%3E%3Crect width='640' height='16' fill='%233d7a6a'/%3E%3Crect y='16' width='640' height='56' fill='%235c3a2a'/%3E%3Cpath d='M0 32h640M0 52h640M40 16v16M120 16v16M200 16v16M280 16v16M360 16v16M440 16v16M520 16v16M600 16v16M80 32v20M160 32v20M240 32v20M320 32v20M400 32v20M480 32v20M560 32v20' stroke='%230d0a14' stroke-width='4'/%3E%3C/svg%3E"); }
+  .runner { position: absolute; left: 14%; bottom: 72px; width: 56px; height: 84px; animation: bob 0.3s steps(2) infinite; }
+  .frame { animation: legs 0.3s steps(1) infinite; }
+  .f1 { animation-delay: -0.15s; }
+  @keyframes legs { 50% { opacity: 0; } }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+  .brand { min-height: 44px; display: inline-flex; align-items: center; font: 13px "Press Start 2P", monospace; color: var(--cream); text-decoration: none; text-shadow: 3px 3px 0 var(--ink); }
+  .hero { padding: 40px 0 0; max-width: 680px; }
+  .kicker { margin: 0 0 16px; font-size: 11px; color: #ffe066; text-shadow: 2px 2px 0 var(--ink); }
+  h1 { margin: 0; font-size: 30px; line-height: 1.5; text-shadow: 4px 4px 0 var(--ink); }
+
+  .content { padding-top: 56px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 52px; }
+  h2 { margin: 0 0 24px; font-size: 12px; color: #ffe066; }
+  .player { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .avatar { flex: 0 0 200px; width: 200px; height: 200px; object-fit: cover; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #4b2a5e; image-rendering: pixelated; }
+  .bio { flex: 1 1 440px; display: flex; flex-direction: column; gap: 12px; }
+  .bio p { margin: 0; }
+  .intro { font-size: 30px; line-height: 1.1; }
+  .bio p:not(.intro) { color: #e6d3f0; }
+  .now { padding: 12px 14px; border: 4px solid var(--ink); background: #3a2350; box-shadow: 4px 4px 0 var(--ink); }
+  .now .px { margin-right: 8px; font-size: 10px; color: #ffe066; }
+
+  .blocks { display: flex; flex-wrap: wrap; gap: 22px; }
+  .blk { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 170px; height: 130px; border: 4px solid var(--ink); box-shadow: inset -6px -6px 0 rgba(0, 0, 0, 0.25), inset 6px 6px 0 rgba(255, 255, 255, 0.25), 6px 6px 0 var(--ink); font-size: 11px; text-decoration: none; transition: transform 0.08s steps(2); }
+  .blk .ico { font-size: 30px; line-height: 1; }
+  .blk .meta { font-size: 22px; }
+  .blk--qa { background: #3d7a6a; color: #e8fff6; }
+  .blk--ex { background: #ff8a5b; color: #241734; }
+  .blk--tt { background: #5b3a8a; color: #f1e8ff; }
+  .gem { position: absolute; top: -10px; left: 50%; width: 14px; height: 14px; margin-left: -7px; background: #ffe066; border: 3px solid var(--ink); opacity: 0; transform: rotate(45deg); }
+  .blk:hover, .blk:focus-visible { transform: translateY(-10px); }
+  .blk:hover .gem, .blk:focus-visible .gem { animation: pop 0.5s steps(5) forwards; }
+  .blk:focus-visible { outline: 4px solid #ffe066; outline-offset: 4px; }
+  @keyframes pop { 0% { opacity: 1; transform: translateY(0) rotate(45deg); } 100% { opacity: 0; transform: translateY(-60px) rotate(45deg); } }
+
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .stage { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+  .stage:nth-child(4n + 1) { background: #4b2a5e; }
+  .stage:nth-child(4n + 2) { background: #7a3360; }
+  .stage:nth-child(4n + 3) { background: #9b3a55; }
+  .stage:nth-child(4n + 4) { background: #a8452f; }
+  .stage .px { font-size: 10px; }
+  .stage .name { font-size: 12px; line-height: 1.5; }
+  .stage .line { font-size: 22px; line-height: 1.05; }
+  .stage .state { font-size: 9px; color: #ffe066; }
+  .stage.current .state { animation: blink 1s steps(1) infinite; }
+
+  .signs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 24px; border: 4px solid var(--ink); background: #3a2350; box-shadow: 6px 6px 0 var(--ink); }
+  .signs p { margin: 0; font-size: 11px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .sign { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; background: #8a5a3b; color: #ffe9c7; border: 4px solid var(--ink); font: 11px "Press Start 2P", monospace; text-decoration: none; box-shadow: 0 8px 0 #4a2f1d; transition: transform 0.08s, box-shadow 0.08s; }
+  .sign:hover { background: #9c6644; }
+  .sign:active { transform: translateY(8px); box-shadow: 0 0 0 #4a2f1d; }
+  .sign:focus-visible { outline: 4px solid #ffe066; outline-offset: 4px; }
+
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 9px; color: #c9b3dd; }
+
+  @media (max-width: 700px) {
+    .stage-top { min-height: 700px; }
+    .far { bottom: 130px; height: 80px; background-size: 640px 80px; }
+    .mid { bottom: 60px; height: 90px; background-size: 640px 90px; }
+    .runner { left: 8%; }
+    .sun { left: 58%; width: 140px; height: 140px; }
+    h1 { font-size: 20px; }
+    .blk { width: calc(50% - 11px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .about-page *, .about-page *::before, .about-page *::after { animation: none !important; transition: none !important; }
+    .f1 { display: none; }
+  }
+</style>

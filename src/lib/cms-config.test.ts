@@ -46,7 +46,10 @@ describe("Site settings form matches the site schema", () => {
     type Nested = { name: string; fields?: Nested[] };
     const fromConfig = (fs: Nested[]): unknown => Object.fromEntries(fs.map((f) => [f.name, f.fields ? fromConfig(f.fields) : true]));
     const fromSchema = (s: { shape?: Record<string, unknown> }): unknown =>
-      Object.fromEntries(Object.entries(s.shape ?? {}).map(([k, v]) => [k, (v as { shape?: unknown }).shape ? fromSchema(v as { shape: Record<string, unknown> }) : true]));
+      Object.fromEntries(Object.entries(s.shape ?? {}).map(([k, v]) => {
+        const inner = (v as { element?: { shape?: unknown } }).element ?? v; // a list of objects compares by its item's fields
+        return [k, (inner as { shape?: unknown }).shape ? fromSchema(inner as { shape: Record<string, unknown> }) : true];
+      }));
     const settings = config.collections.find((c: { name: string }) => c.name === "settings").files[0];
     expect(settings.file).toBe("src/data/site.json");
     expect(fromConfig(settings.fields)).toEqual(fromSchema(siteSchema));
