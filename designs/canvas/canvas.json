@@ -7,9 +7,13 @@
   "title": "Blog page concepts",
   "launch": {
     "view": "canvas",
-    "page": "round6"
+    "page": "round7"
   },
   "pages": [
+    {
+      "id": "round7",
+      "name": "Buttons"
+    },
     {
       "id": "round6",
       "name": "Round 6"
@@ -365,6 +369,26 @@
       "page": "round6",
       "expand": "fill",
       "is_interactive": true
+    },
+    "Buttons.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 2500,
+      "title": "Blocky buttons — four concepts",
+      "page": "round7",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ButtonsByTheme.dc.html": {
+      "x": 0,
+      "y": 2900,
+      "w": 1280,
+      "h": 1420,
+      "title": "Buttons by page theme",
+      "page": "round7",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
@@ -400,7 +424,9 @@
     "TiradeNavyMotion.dc.html",
     "BentoTokyoCubes.dc.html",
     "BentoTokyoFlip.dc.html",
-    "BentoTokyoIso.dc.html"
+    "BentoTokyoIso.dc.html",
+    "Buttons.dc.html",
+    "ButtonsByTheme.dc.html"
   ],
   "notes": {
     "titleA": {
@@ -552,6 +578,22 @@
       "fill": "orange",
       "page": "round6",
       "text": "Motion in Tweaks now has: none · cubes · flip · iso · aurora · grid. Theme still switches the colourway."
+    },
+    "titleR7": {
+      "x": 0,
+      "y": -320,
+      "text": "Buttons — blocky, with icons, pulse and slight motion",
+      "kind": "title1",
+      "maxW": 1280,
+      "page": "round7"
+    },
+    "titleR7b": {
+      "x": 0,
+      "y": 2620,
+      "text": "What fits each page",
+      "kind": "title1",
+      "maxW": 1280,
+      "page": "round7"
     }
   },
   "designSystems": []

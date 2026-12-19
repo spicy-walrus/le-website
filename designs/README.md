@@ -11,6 +11,7 @@ They need the canvas runtime to render, so treat them as a reference for layout,
 | QA post | `canvas/QAPost.dc.html` | Dark test-log layout with falling code |
 | Existence post | `canvas/ExPinsSunset.dc.html` | Travel pins, Sunset palette, moving routes and planes |
 | Titillating tirades post | `canvas/TiradeNavyMotion.dc.html` | Art deco, navy and silver, with motion |
+| Buttons | `canvas/ButtonsByTheme.dc.html` | One behaviour (icon, fill, pulse, motion), a look per page: tile, terminal, stamp, deco. Concepts in `canvas/Buttons.dc.html` |
 
 Everything else in `canvas/` is an earlier round kept for reference.
 

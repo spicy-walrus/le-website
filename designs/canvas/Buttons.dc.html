@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blocky button concepts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Allo;src:url(/_blob/3dad30591ed6e92c32600b26823efb11) format("woff2");font-weight:400}
+@font-face{font-family:Allo;src:url(/_blob/2025f85edf1dc87a291a459247e8205d) format("woff2");font-weight:600}
+@font-face{font-family:Allo;src:url(/_blob/9756424d0cc64c53e7891170ed4162aa) format("woff2");font-weight:700}
+body{margin:0;background:#1a1b26}
+.btn{--c:#7aa2f7;--ink:#1a1b26;position:relative;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;font:600 15px Allo,system-ui,sans-serif;color:#c0caf5;cursor:pointer;transition:background .15s,color .15s,transform .12s,box-shadow .15s}
+.c-all{--c:#7aa2f7}.c-qa{--c:#9ece6a}.c-ex{--c:#ff9e64}.c-tt{--c:#bb9af7}.c-cy{--c:#7dcfff}
+.btn.sm{height:38px;padding:0 14px;font-size:14px;gap:8px}.btn.icon{width:48px;padding:0;justify-content:center}
+.btn::after{content:"";position:absolute;inset:-2px;border:2px solid var(--c);opacity:0;pointer-events:none}
+.btn:not(:disabled):hover::after,.btn.is-hover::after{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.14,1.4)}}
+.ic{flex:none;transition:transform .2s}.btn:not(:disabled):hover .ic,.btn.is-hover .ic{animation:nudge .9s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(3px) rotate(-8deg)}}
+.btn:focus-visible,.btn.is-focus{outline:2px solid #fff;outline-offset:4px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ob{background:transparent;border:2px solid var(--c);border-radius:0;box-shadow:4px 4px 0 var(--c)}
+.ob:not(:disabled):hover,.ob.is-hover,.ob[aria-pressed="true"]{background:var(--c);color:var(--ink);transform:translate(-2px,-2px);box-shadow:6px 6px 0 #c0caf5}
+.ob:not(:disabled):active,.ob.is-press{transform:translate(4px,4px);box-shadow:0 0 0 var(--c)}
+.kc{background:#24283b;border:2px solid #11121a;border-radius:10px;box-shadow:0 6px 0 #11121a}.kc::after{border-radius:12px}
+.kc:not(:disabled):hover,.kc.is-hover,.kc[aria-pressed="true"]{background:var(--c);color:var(--ink);transform:translateY(-2px);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 40%,#000)}
+.kc:not(:disabled):active,.kc.is-press{transform:translateY(5px);box-shadow:0 1px 0 #11121a}
+.tc{padding:0 16px 0 0;background:#1f2335;border:2px solid var(--c);border-radius:4px;gap:14px}.tc.icon{padding:0}.tc .cell{align-self:stretch;width:44px;display:flex;align-items:center;justify-content:center;background:var(--c);color:var(--ink)}.tc.sm .cell{width:34px}
+.tc:not(:disabled):hover,.tc.is-hover,.tc[aria-pressed="true"]{background:var(--c);color:var(--ink)}.tc:not(:disabled):hover .cell,.tc.is-hover .cell,.tc[aria-pressed="true"] .cell{background:var(--ink);color:var(--c)}
+.tc:not(:disabled):active,.tc.is-press{transform:scale(.96)}
+.tb{font-family:"Geist Mono",monospace;font-weight:500;background:#16161e;color:var(--c);border:0;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}.tb::after{display:none}
+.tb .br{opacity:.7}.tb:not(:disabled):hover,.tb.is-hover,.tb[aria-pressed="true"]{background:var(--c);color:var(--ink);animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.18)}}.tb .caret{width:8px;height:15px;background:currentColor;opacity:0}.tb:hover .caret,.tb.is-hover .caret{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:1}}
+.tb:not(:disabled):active,.tb.is-press{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){.btn,.btn *,.btn::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Allo, system-ui, sans-serif; color: #c0caf5; background: #1a1b26; min-height: 100%; padding: 56px 28px 72px; box-sizing: border-box">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #7aa2f7">LE WEBSITE · BUTTONS</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -0.03em">Blocky buttons, four ways</h1>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.6; color: #a9b1d6">Every button gets an icon, fills with full colour on hover, pulses and moves a little, like the Spud shop. Hover or press Play to try them; the States row forces each state so they can be compared side by side. All motion stops under Reduce Motion.</p>
+</div>
+
+<sc-for list="{{concepts}}" as="c" hint-placeholder-count="4">
+<section style="background: #1f2335; border: 1px solid #2f3549; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">{{c.name}}</h2>
+<p style="margin: 0; font-size: 15px; color: #a9b1d6">{{c.blurb}}</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a9b1d6">STATES</span>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 34px; align-items: flex-end">
+<sc-for list="{{c.states}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<button type="button" class="{{s.cls}}" disabled="{{s.disabled}}" tabindex="-1">
+<sc-if value="{{c.cell}}" hint-placeholder-val="{{ false }}"><span class="cell"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></sc-if>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">[</span></sc-if>
+<span>Read the post</span>
+<sc-if value="{{c.plainIcon}}" hint-placeholder-val="{{ true }}"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="caret" aria-hidden="true"></span><span class="br">]</span></sc-if>
+</button>
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #a9b1d6">{{s.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a9b1d6">IN USE</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 18px; align-items: center">
+<div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{c.chips}}" as="ch" hint-placeholder-count="4">
+<button type="button" class="{{ch.cls}}" aria-pressed="{{ch.pressed}}" onClick="{{ch.pick}}">
+<sc-if value="{{c.cell}}" hint-placeholder-val="{{ false }}"><span class="cell"><svg class="ic" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="currentColor"></rect></svg></span></sc-if>
+<sc-if value="{{c.plainIcon}}" hint-placeholder-val="{{ true }}"><svg class="ic" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="currentColor"></rect></svg></sc-if>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">[</span></sc-if>
+<span>{{ch.label}}</span>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">]</span></sc-if>
+</button>
+</sc-for>
+</div>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #2f3549"></span>
+<button type="button" class="{{c.rss}}">
+<sc-if value="{{c.cell}}" hint-placeholder-val="{{ false }}"><span class="cell"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"></path><circle cx="6" cy="18" r="1.5" fill="currentColor"></circle></svg></span></sc-if>
+<sc-if value="{{c.plainIcon}}" hint-placeholder-val="{{ true }}"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"></path><circle cx="6" cy="18" r="1.5" fill="currentColor"></circle></svg></sc-if>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">[</span></sc-if>
+<span>RSS</span>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">]</span></sc-if>
+</button>
+<button type="button" class="{{c.gh}}">
+<sc-if value="{{c.cell}}" hint-placeholder-val="{{ false }}"><span class="cell"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg></span></sc-if>
+<sc-if value="{{c.plainIcon}}" hint-placeholder-val="{{ true }}"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg></sc-if>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">[</span></sc-if>
+<span>GitHub</span>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">]</span></sc-if>
+</button>
+<button type="button" class="{{c.search}}" aria-label="Search posts">
+<sc-if value="{{c.cell}}" hint-placeholder-val="{{ false }}"><span class="cell" style="width: 100%"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span></sc-if>
+<sc-if value="{{c.notCell}}" hint-placeholder-val="{{ true }}"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></sc-if>
+</button>
+<button type="button" class="{{c.vote}}">
+<sc-if value="{{c.cell}}" hint-placeholder-val="{{ false }}"><span class="cell"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 10-3 10-3-10z"></path></svg></span></sc-if>
+<sc-if value="{{c.plainIcon}}" hint-placeholder-val="{{ true }}"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 10-3 10-3-10z"></path></svg></sc-if>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">[</span></sc-if>
+<span>Nowhere: I’m convinced</span>
+<sc-if value="{{c.bracket}}" hint-placeholder-val="{{ false }}"><span class="br">]</span></sc-if>
+</button>
+</div>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2500}}'>
+const CONCEPTS = [
+  { id: 'ob', name: 'A · Offset block', blurb: 'Square edges and a hard drop shadow. Hover lifts it off the shadow; pressing sinks it in.' },
+  { id: 'kc', name: 'B · Keycap', blurb: 'A chunky key with a thick bottom edge. Hover raises it; pressing pushes it down into the edge.' },
+  { id: 'tc', name: 'C · Two-cell tile', blurb: 'The icon gets its own coloured block beside the label. Hover fills the label and inverts the icon cell.' },
+  { id: 'tb', name: 'D · Terminal bracket', blurb: 'Monospace with notched pixel corners and [ brackets ]. Hover fills it, glows and blinks a cursor.' }
+];
+const STATES = [['', 'Default'], ['is-hover', 'Hover'], ['is-focus', 'Focus'], ['is-press', 'Pressed'], ['', 'Disabled']];
+const CHIPS = [['all', 'All', 'c-all'], ['qa', 'QA', 'c-qa'], ['ex', 'Existence', 'c-ex'], ['tt', 'Tirades', 'c-tt']];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ob: 'all', kc: 'qa', tc: 'ex', tb: 'tt' }; }
+  renderVals() {
+    const concepts = CONCEPTS.map((c) => {
+      const base = 'btn ' + c.id;
+      return {
+        ...c,
+        cell: c.id === 'tc', bracket: c.id === 'tb', plainIcon: c.id !== 'tc', notCell: c.id !== 'tc',
+        states: STATES.map(([cls, label], i) => ({ label, cls: (base + ' ' + cls).trim(), disabled: i === 4 })),
+        chips: CHIPS.map(([id, label, color]) => ({ label, cls: base + ' sm ' + color, pressed: this.state[c.id] === id ? 'true' : 'false', pick: () => this.setState({ [c.id]: id }) })),
+        rss: base + ' c-ex', gh: base + ' c-qa', vote: base + ' c-tt', search: base + ' icon c-cy'
+      };
+    });
+    return { concepts };
+  }
+}
+</script>
+</body>
+</html>

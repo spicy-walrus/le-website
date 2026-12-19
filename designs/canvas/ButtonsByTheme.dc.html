@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buttons by page theme</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Josefin+Sans:wght@600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Allo;src:url(/_blob/3dad30591ed6e92c32600b26823efb11) format("woff2");font-weight:400}
+@font-face{font-family:Allo;src:url(/_blob/2025f85edf1dc87a291a459247e8205d) format("woff2");font-weight:600}
+body{margin:0;background:#15161e}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;font:600 15px Allo,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s,transform .12s,box-shadow .15s}.btn.sm{height:38px;padding:0 14px;font-size:14px;gap:8px}.btn.icon{width:46px;padding:0;justify-content:center}
+.btn::after{content:"";position:absolute;inset:-2px;border:2px solid var(--c);opacity:0;pointer-events:none}.btn:hover::after{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.14,1.4)}}.ic{flex:none}.btn:hover .ic{animation:nudge .9s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(3px) rotate(-8deg)}}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.tile{--c:#7aa2f7;color:#c0caf5;padding:0 16px 0 0;background:#1f2335;border:2px solid var(--c);border-radius:4px;gap:14px}.tile.sm{padding:0 14px 0 0}.tile.icon{padding:0}.tile .cell{align-self:stretch;width:42px;display:flex;align-items:center;justify-content:center;background:var(--c);color:#1a1b26;perspective:200px}.tile.sm .cell{width:34px}.tile.icon .cell{width:100%}
+.tile:hover,.tile[aria-pressed="true"]{background:var(--c);color:#1a1b26}.tile:hover .cell,.tile[aria-pressed="true"] .cell{background:#1a1b26;color:var(--c)}.tile:hover .cell{animation:flip .6s ease-in-out}.tile:hover .ic{animation:none}@keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}.tile:active{transform:scale(.96)}
+.term{--c:#b6f35c;color:var(--c);font-family:"Geist Mono",monospace;font-weight:500;background:#13161b;border:0;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}.term::after{display:none}.term .br{opacity:.6}
+.term:hover,.term[aria-pressed="true"]{background:var(--c);color:#0a0c0e}.term:hover{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{filter:brightness(1.15)}}.term .caret{width:8px;height:15px;background:currentColor;display:none}.term:hover .caret{display:block;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.term:active{transform:translateY(2px)}
+.stamp{--c:#ffb347;color:#2a1420;font-weight:700;background:#fff8f2;border:2px solid #2a1420;border-radius:12px;box-shadow:4px 4px 0 #2a1420}.stamp::after{border-radius:14px;border-color:#2a1420}
+.stamp:hover,.stamp[aria-pressed="true"]{background:var(--c);transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 6px 0 #2a1420}.stamp:active{transform:translate(4px,4px);box-shadow:0 0 0 #2a1420}
+.deco{--c:#c7cdd8;color:#e3e7ef;font:600 12px "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:1px solid var(--c);border-radius:0;box-shadow:inset 0 0 0 3px #0c1428,inset 0 0 0 4px rgba(199,205,216,.45);overflow:hidden}.deco::after{display:none}
+.deco .dia{width:8px;height:8px;background:currentColor;transform:rotate(45deg);transition:transform .4s}.deco:hover .dia,.deco[aria-pressed="true"] .dia{transform:rotate(225deg)}
+.deco:hover,.deco[aria-pressed="true"]{background:linear-gradient(110deg,#c7cdd8 35%,#ffffff 50%,#c7cdd8 65%) 0 0/260% 100%;color:#0c1428;box-shadow:inset 0 0 0 3px #c7cdd8,inset 0 0 0 4px #0c1428}.deco:hover{animation:sheen 1.8s ease-in-out infinite,halo 1.8s ease-in-out infinite}@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}@keyframes halo{50%{filter:drop-shadow(0 0 10px rgba(199,205,216,.45))}}.deco:active{transform:translateY(1px)}
+.deco.vote{height:auto;min-height:50px;width:100%;justify-content:flex-start;font:400 17px "EB Garamond",Georgia,serif;letter-spacing:0;text-transform:none}
+.k-blue{--c:#7aa2f7}.k-green{--c:#9ece6a}.k-orange{--c:#ff9e64}.k-cyan{--c:#7dcfff}.k-purple{--c:#bb9af7}.k-qblue{--c:#8ab4ff}.k-qorange{--c:#ffa657}.k-teal{--c:#13a89e}.k-coral{--c:#ff7a6b}.k-lilac{--c:#c9a0ee}
+@media (prefers-reduced-motion:reduce){.btn,.btn *,.btn::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Allo, system-ui, sans-serif; background: #15161e; color: #c0caf5; min-height: 100%; padding: 48px 28px 64px; box-sizing: border-box">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em">One button behaviour, four page themes</h1>
+<p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.6; color: #a9b1d6">Same rules everywhere: icon beside the label, full fill on hover, pulse, slight motion. Each page dresses it in its own theme. Hover the buttons; the chips and tabs are clickable in Play.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+
+<section style="flex: 1 1 560px; min-width: 0; background: #1a1b26; border: 1px solid #2f3549; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div><p style="margin: 0 0 4px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #7aa2f7">HOME · TOKYO NIGHT</p><h2 style="margin: 0; font-size: 24px; font-weight: 600">C · Two-cell tile</h2><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #a9b1d6">The icon square is a mosaic tile, and it flips on hover like the background.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a class="btn tile" href="#home"><span class="cell"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span><span>Read the post</span></a>
+<a class="btn tile k-green" href="#home"><span class="cell"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg></span><span>GitHub</span></a>
+<a class="btn tile k-orange" href="#home"><span class="cell"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"></path><circle cx="6" cy="18" r="1.5" fill="currentColor"></circle></svg></span><span>RSS</span></a>
+<button type="button" class="btn tile icon k-cyan" aria-label="Search posts"><span class="cell"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span></button>
+</div>
+<div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{homeChips}}" as="c" hint-placeholder-count="4">
+<button type="button" class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}"><span class="cell"><svg class="ic" aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1" fill="currentColor"></rect></svg></span><span>{{c.label}}</span></button>
+</sc-for>
+</div>
+</section>
+
+<section style="flex: 1 1 560px; min-width: 0; background: #0a0c0e; border: 1px solid #262b33; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px; color: #e7e9ec">
+<div><p style="margin: 0 0 4px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b6f35c">QA · TEST LOG</p><h2 style="margin: 0; font-size: 24px; font-weight: 600">D · Terminal bracket</h2><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #a1a8b3">Monospace, notched pixel corners, a blinking cursor on hover. The code tabs become terminal tabs.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a class="btn term" href="#qa"><span class="br">[</span><span>view on github</span><svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg><span class="caret" aria-hidden="true"></span><span class="br">]</span></a>
+<button type="button" class="btn term k-qblue"><span class="br">[</span><span>git clone</span><svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="1"></rect><path d="M4 16V4h12"></path></svg><span class="caret" aria-hidden="true"></span><span class="br">]</span></button>
+<a class="btn term icon k-qorange" href="#qa" aria-label="Back home"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
+</div>
+<div role="tablist" aria-label="Code samples" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{qaTabs}}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" class="btn term sm" aria-selected="{{t.selected}}" aria-pressed="{{t.selected}}" onClick="{{t.pick}}"><span class="br">[</span><span>{{t.label}}</span><span class="caret" aria-hidden="true"></span><span class="br">]</span></button>
+</sc-for>
+</div>
+</section>
+
+<section style="flex: 1 1 560px; min-width: 0; background: #ffe4d2; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px; color: #2a1420">
+<div><p style="margin: 0 0 4px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9a2e3a">EXISTENCE · SUNSET TRAVEL LOG</p><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">A · Offset block, as a stamp</h2><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #6a3b3f">The page already uses ink borders and hard shadows (sticker, boarding pass, postcards). Hover tilts it a touch; pressing stamps it flat.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a class="btn stamp" href="#ex"><span>Read the trip</span><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn stamp k-teal" href="#ex"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>On the map</span></a>
+<a class="btn stamp icon k-coral" href="#ex" aria-label="Back home"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
+</div>
+<div role="tablist" aria-label="Day" style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="3">
+<button type="button" role="tab" class="{{d.cls}}" aria-selected="{{d.selected}}" aria-pressed="{{d.selected}}" onClick="{{d.pick}}"><svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg><span>{{d.label}}</span></button>
+</sc-for>
+</div>
+</section>
+
+<section style="flex: 1 1 560px; min-width: 0; background: #0c1428; border: 1px solid #c7cdd8; outline: 1px solid rgba(199,205,216,.45); outline-offset: -6px; border-radius: 2px; padding: 28px; display: flex; flex-direction: column; gap: 20px; color: #e6e9f0">
+<div><p style="margin: 0 0 4px; font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 0.25em; color: #c7cdd8">TITILLATING TIRADES · NAVY &amp; SILVER</p><h2 style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 28px; font-weight: 600">E · Deco plaque (new)</h2><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #aeb6c6">A thin silver double frame and spaced capitals. On hover a silver sheen sweeps across and the diamond turns.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a class="btn deco" href="#tt"><span class="dia" aria-hidden="true"></span><span>Read the tirade</span></a>
+<a class="btn deco" href="#tt"><span class="dia" aria-hidden="true"></span><span>Further reading</span></a>
+<a class="btn deco icon" href="#tt" aria-label="Back home"><svg class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
+</div>
+<div role="group" aria-label="Choose one" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{votes}}" as="v" hint-placeholder-count="3">
+<button type="button" class="btn deco vote" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}"><span class="dia" aria-hidden="true"></span><span>{{v.label}}</span></button>
+</sc-for>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1420}}'>
+const HOME = [['All', 'k-blue'], ['QA', 'k-green'], ['Existence', 'k-orange'], ['Tirades', 'k-purple']];
+const DAYS = [['Day 1', 'k-teal'], ['Day 2', 'k-coral'], ['Day 3', 'k-lilac']];
+const VOTES = ['At I: a bug needs a written requirement', 'At II: unspoken expectations don’t count', 'Nowhere: I’m convinced'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { chip: 0, tab: 0, day: 0, vote: 2 }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      homeChips: HOME.map(([label, c], i) => ({ label, cls: 'btn tile sm ' + c, pressed: s.chip === i ? 'true' : 'false', pick: () => this.setState({ chip: i }) })),
+      qaTabs: ['faults.toml', 'terminal'].map((label, i) => ({ label, selected: s.tab === i ? 'true' : 'false', pick: () => this.setState({ tab: i }) })),
+      days: DAYS.map(([label, c], i) => ({ label, cls: 'btn stamp sm ' + c, selected: s.day === i ? 'true' : 'false', pick: () => this.setState({ day: i }) })),
+      votes: VOTES.map((label, i) => ({ label, pressed: s.vote === i ? 'true' : 'false', pick: () => this.setState({ vote: s.vote === i ? null : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
