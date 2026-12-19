@@ -49,7 +49,7 @@ collections:
             label: About page
             widget: object
             fields:
-              - { name: kicker, label: Small heading, widget: string }
+              - { name: kicker, label: Small heading, widget: string, hint: "Write {time} where Dawn, Day, Dusk or Night should go — it follows the visitor's clock, like the sky." }
               - { name: headline, label: Headline, widget: string }
               - { name: intro, label: Intro, widget: text }
               - { name: bio, label: Bio, widget: text }

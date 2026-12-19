@@ -77,9 +77,34 @@ test.describe("with motion allowed", () => {
     await expect.poll(() => anim(back)).toBe("btn-sheen, btn-halo");
   });
 
-  test("About: the scene scrolls, blocks bump and pop a gem, tabs hop", async ({ page }) => {
+  test("About: the runner follows the hills, and a gust slows him down and pushes him back", async ({ page }) => {
+    const ground = page.locator(".scene .ground");
+    const runner = page.locator(".scene .runner");
+    const travelled = async (ms: number) => {
+      const at = () => ground.evaluate((g) => -parseFloat((g as HTMLElement).style.backgroundPositionX || "0"));
+      const start = await at();
+      const heights = new Set<string>();
+      for (let t = 0; t < ms; t += 100) {
+        heights.add(await runner.evaluate((r) => (r as SVGElement).style.bottom));
+        await page.waitForTimeout(100);
+      }
+      return { px: (await at()) - start, heights };
+    };
+    await page.goto("/about/?sky=dusk");
+    const calm = await travelled(1500); // the first random gust can't start before 2.5 s
+    expect(calm.px).toBeGreaterThan(40);
+    expect(calm.heights.size).toBeGreaterThan(1);
+
+    await page.goto("/about/?sky=dusk&gust");
+    await page.waitForTimeout(1500);
+    await expect(page.locator(".scene")).toHaveClass(/gusting/);
+    const gusty = await travelled(1500);
+    expect(gusty.px).toBeLessThan(calm.px / 2);
+    expect(await runner.evaluate((r) => (r as SVGElement).style.translate)).toMatch(/^-2\d/);
+  });
+
+  test("About: blocks bump and pop a gem, tabs hop", async ({ page }) => {
     await page.goto("/about/");
-    expect(await anim(page.locator(".scene .ground"))).toBe("par");
     const blk = page.locator("a.blk").first();
     const before = await blk.boundingBox();
     await blk.hover();
@@ -107,7 +132,9 @@ test.describe("with reduced motion", () => {
 
   test("the About scene stands still", async ({ page }) => {
     await page.goto("/about/");
-    for (const sel of [".scene .ground", ".scene .far", ".runner", ".star"]) expect(await anim(page.locator(sel).first())).toBe("none");
+    for (const sel of [".scene .ground", ".scene .far", ".runner", ".star", ".streak", ".leaf"]) expect(await anim(page.locator(sel).first())).toBe("none");
     await expect(page.locator(".runner .f1")).toBeHidden();
+    await expect(page.locator(".about-page")).not.toHaveClass(/js-scene/); // the wind-and-hills script stays off
+    expect(await page.locator(".scene .ground").evaluate((g) => (g as HTMLElement).style.backgroundPositionX)).toBe("");
   });
 });
