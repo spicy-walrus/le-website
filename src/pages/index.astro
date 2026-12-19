@@ -83,9 +83,8 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
         </div>
 
         <div class="tile visits">
-          <span class="label">VISITS</span>
-          <span class="count" data-visits>—</span>
-          <span>Now: reading about Karahan Tepe and rewriting a flaky test.</span>
+          <span class="label">NOW</span>
+          <span class="now">Reading about Karahan Tepe and rewriting a flaky test.</span>
         </div>
       </div>
 
@@ -150,8 +149,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
 
   .visits { flex: 1 1 240px; min-height: 320px; background: var(--accent); color: var(--on-accent); justify-content: space-between; gap: 20px; }
   .label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
-  .count { font-size: 56px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .visits span:last-child { font-size: 15px; line-height: 1.5; }
+  .now { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
 
   .latest { margin-top: 64px; display: flex; flex-direction: column; gap: 18px; }
   h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
