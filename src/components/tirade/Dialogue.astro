@@ -1,0 +1,15 @@
+---
+interface Props { lines: [speaker: string, line: string][] }
+const { lines } = Astro.props;
+const first = lines[0]?.[0];
+---
+<dl>
+  {lines.map(([who, line]) => <><dt class:list={{ lead: who === first }}>{who}</dt><dd>{line}</dd></>)}
+</dl>
+
+<style>
+  dl { margin: 0; max-width: 680px; display: grid; grid-template-columns: auto 1fr; gap: 14px 22px; font-size: 20px; line-height: 1.6; }
+  dt { font-family: var(--font-label); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; padding-top: 6px; color: var(--t-muted); text-transform: uppercase; }
+  dt.lead { color: var(--t-metal); }
+  dd { margin: 0; }
+</style>

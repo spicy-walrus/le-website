@@ -1,9 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
-import Base from "../../layouts/Base.astro";
 import QaPost from "../../layouts/QaPost.astro";
 import ExistencePost from "../../layouts/ExistencePost.astro";
-import { KINDS, formatDate, readingMinutes } from "../../lib/posts";
+import TiradePost from "../../layouts/TiradePost.astro";
+import { readingMinutes } from "../../lib/posts";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -19,18 +19,6 @@ const minutes = readingMinutes(post.body ?? "");
 ) : post.data.kind === "existence" ? (
   <ExistencePost post={post} minutes={minutes}><Content /></ExistencePost>
 ) : (
-  <Base title={post.data.title} description={post.data.description}>
-    <main>
-      <a href="/">← home</a>
-      <p class="kind">{KINDS[post.data.kind].label} · {formatDate(post.data.date)}</p>
-      <h1>{post.data.title}</h1>
-      <Content />
-    </main>
-  </Base>
+  <TiradePost post={post} minutes={minutes}><Content /></TiradePost>
 )}
 
-<style>
-  main { max-width: 720px; margin: 0 auto; padding: 48px 28px; font-size: 19px; line-height: 1.7; }
-  .kind { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
-  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 24px; }
-</style>

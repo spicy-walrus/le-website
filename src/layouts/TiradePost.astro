@@ -1,0 +1,109 @@
+---
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/playfair-display/500-italic.css";
+import "@fontsource/eb-garamond/400.css";
+import "@fontsource/eb-garamond/400-italic.css";
+import "@fontsource/eb-garamond/500.css";
+import "@fontsource/josefin-sans/500.css";
+import "@fontsource/josefin-sans/600.css";
+import type { CollectionEntry } from "astro:content";
+import Base from "./Base.astro";
+import { formatDate } from "../lib/posts";
+
+interface Props { post: CollectionEntry<"blog">; minutes: number }
+const { post, minutes } = Astro.props;
+const { title, description, date } = post.data;
+
+const stars = [
+  { pos: "left:6%;top:420px", size: 22, delay: "0s" }, { pos: "right:7%;top:300px", size: 28, delay: "1.2s" },
+  { pos: "left:9%;top:980px", size: 16, delay: "2.1s" }, { pos: "right:5%;top:1250px", size: 20, delay: "0.6s" },
+  { pos: "left:4%;top:1750px", size: 26, delay: "1.8s" }, { pos: "right:9%;top:2150px", size: 16, delay: "2.8s" },
+];
+---
+<Base title={title} description={description}>
+  <div class="t-page">
+    <div class="frame-outer">
+      <div class="frame-inner">
+        <div class="sunburst" aria-hidden="true"></div>
+        <div class="ring" aria-hidden="true"></div>
+        {stars.map((s) => (
+          <svg class="star" aria-hidden="true" width={s.size} height={s.size} viewBox="0 0 24 24" style={`${s.pos};animation-delay:${s.delay}`}>
+            <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+          </svg>
+        ))}
+
+        <div class="content">
+          <header class="top">
+            <a href="/" class="brand">[Your name]</a>
+            <nav aria-label="Main"><a href="/?topic=qa#latest">QA</a><a href="/?topic=existence#latest">Existence</a><a href="/?topic=tirade#latest" class="here">Tirades</a></nav>
+          </header>
+
+          <section class="hero">
+            <p class="kicker">Titillating tirades</p>
+            <h1 class="sheen">{title}</h1>
+            <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
+            <p class="dek">{description}</p>
+            <p class="meta">{formatDate(date)} · {minutes} min</p>
+          </section>
+
+          <article class="prose"><slot /></article>
+
+          <slot name="after" />
+
+          <footer><span>© {date.getUTCFullYear()} [Your name] · Astro &amp; Netlify</span><a href="/">← Back home</a></footer>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .t-page { --t-ground: #0c1428; --t-panel: #121c36; --t-metal: #c7cdd8; --t-line: rgba(199, 205, 216, 0.45); --t-fill: rgba(199, 205, 216, 0.22);
+    --t-light: #e3e7ef; --t-head: #f3f5f9; --t-body: #e6e9f0; --t-dek: #c9cfdb; --t-muted: #aeb6c6;
+    --font-display-t: "Playfair Display", Georgia, serif; --font-body-t: "EB Garamond", Georgia, serif; --font-label: "Josefin Sans", var(--font-sans);
+    min-height: 100vh; padding: 24px; color: var(--t-body); font-family: var(--font-body-t);
+    background-color: var(--t-ground);
+    background-image: radial-gradient(circle at 50% 100%, transparent 17px, rgba(199, 205, 216, 0.22) 18px, transparent 19.5px, transparent 27px, rgba(199, 205, 216, 0.22) 28px, transparent 29.5px, transparent 37px, rgba(199, 205, 216, 0.22) 38px, transparent 39.5px);
+    background-size: 80px 40px; animation: drift 40s linear infinite; }
+  .t-page a { color: var(--t-light); text-decoration: none; }
+  .t-page a:hover, .top nav a.here { color: #fff; }
+
+  .frame-outer { border: 1px solid var(--t-metal); padding: 6px; max-width: 1180px; margin: 0 auto; }
+  .frame-inner { border: 3px double var(--t-metal); background: var(--t-ground); position: relative; overflow: hidden; }
+  .sunburst { position: absolute; left: calc(50% - 650px); top: -620px; width: 1300px; height: 1300px; border-radius: 50%; background: repeating-conic-gradient(rgba(199, 205, 216, 0.16) 0deg 1.5deg, transparent 1.5deg 9deg); animation: spin 160s linear infinite; }
+  .ring { position: absolute; left: calc(50% - 280px); top: -260px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid var(--t-line); box-shadow: 0 0 0 18px var(--t-ground), 0 0 0 19px rgba(199, 205, 216, 0.35); animation: breathe 7s ease-in-out infinite; }
+  .star { position: absolute; fill: var(--t-metal); animation: twinkle 4s ease-in-out infinite; }
+
+  .content { position: relative; padding: 0 40px; display: flex; flex-direction: column; align-items: center; }
+  .top { width: 100%; max-width: 1000px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; font-family: var(--font-label); font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+  .brand { letter-spacing: 0.22em; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 26px; }
+
+  .hero { padding: 120px 0 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 860px; }
+  .kicker { margin: 0; font-family: var(--font-label); font-size: 14px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--t-metal); }
+  h1 { margin: 0; font-family: var(--font-display-t); font-style: italic; font-weight: 600; font-size: clamp(48px, 7vw, 88px); line-height: 1.02; color: var(--t-head); }
+  .sheen { background: linear-gradient(110deg, #dce1ea 35%, #ffffff 48%, #9fb0cf 52%, #dce1ea 65%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
+  .ornament { display: flex; align-items: center; gap: 14px; }
+  .rule { width: 120px; border-top: 1px solid var(--t-metal); }
+  .diamond { width: 10px; height: 10px; transform: rotate(45deg); background: var(--t-metal); }
+  .dek { margin: 0; font-size: 23px; line-height: 1.5; font-style: italic; color: var(--t-dek); max-width: 680px; }
+  .meta { margin: 0; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-muted); }
+
+  .prose { width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 28px; font-size: 21px; line-height: 1.7; }
+  .prose > :global(p) { margin: 0; max-width: 680px; }
+  .prose > :global(div:first-child p)::first-letter, .prose > :global(p:first-child)::first-letter { float: left; font-family: var(--font-display-t); font-weight: 600; font-size: 82px; line-height: 0.82; padding: 8px 12px 0 0; color: var(--t-metal); }
+  .prose > :global(h2) { margin: 20px 0 0; font-family: var(--font-display-t); font-style: italic; font-weight: 500; font-size: 40px; color: var(--t-head); }
+  .prose :global(blockquote) { margin: 0; padding: 36px 0; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+  .prose :global(blockquote)::before { content: "◇ ◆ ◇"; letter-spacing: 0.6em; color: var(--t-metal); font-size: 12px; }
+  .prose :global(blockquote p) { margin: 0; max-width: 760px; font-family: var(--font-display-t); font-style: italic; font-weight: 500; font-size: 40px; line-height: 1.2; color: var(--t-light); }
+
+  footer { width: 100%; max-width: 1000px; margin-top: 72px; padding: 30px 0 44px; border-top: 1px solid var(--t-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--font-label); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-muted); }
+
+  @keyframes drift { to { background-position: 80px 40px; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes breathe { 50% { transform: scale(1.05); opacity: 0.7; } }
+  @keyframes sheen { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+  @keyframes twinkle { 50% { opacity: 0.2; transform: scale(0.7) rotate(20deg); } }
+  @media (prefers-reduced-motion: reduce) { .t-page, .sunburst, .ring, .sheen, .star { animation: none; } }
+  @media (max-width: 640px) { .t-page { padding: 10px; } .content { padding: 0 20px; } .hero { padding-top: 72px; } }
+</style>

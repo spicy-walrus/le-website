@@ -1,0 +1,24 @@
+---
+interface Props { premises: string[]; conclusion: string }
+const { premises, conclusion } = Astro.props;
+const roman = ["I.", "II.", "III.", "IV.", "V."];
+---
+<section aria-label="The argument" class="outer">
+  <div class="inner">
+    <h2>The argument</h2>
+    <ol>
+      {premises.map((p, i) => <li><span class="mark">{roman[i]}</span><span>{p}</span></li>)}
+      <li class="therefore"><span class="mark">∴</span><span>{conclusion}</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .outer { max-width: 680px; padding: 6px; border: 1px solid var(--t-metal); }
+  .inner { border: 1px solid var(--t-line); padding: 30px 34px; display: flex; flex-direction: column; gap: 16px; background: var(--t-panel); }
+  h2 { margin: 0; text-align: center; font-family: var(--font-label); font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--t-metal); }
+  ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 20px; line-height: 1.5; }
+  li { display: flex; gap: 18px; }
+  .mark { flex: 0 0 34px; font-family: var(--font-display-t); font-style: italic; color: var(--t-metal); }
+  .therefore { padding-top: 14px; border-top: 1px solid var(--t-line); font-style: italic; color: var(--t-head); }
+</style>
