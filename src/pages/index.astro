@@ -5,12 +5,12 @@ import FlipMosaic from "../components/FlipMosaic.astro";
 import PostFinder from "../components/PostFinder.svelte";
 import Icon from "../components/Icon.astro";
 import SiteNav from "../components/SiteNav.astro";
-import { formatDate, newestFirst, readingMinutes } from "../lib/posts";
+import { formatDate, newestFirst, postText, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst(await getCollection("blog"));
 const latest = (kind: string) => posts.find((p) => p.data.kind === kind)!;
 const qa = latest("qa"), ex = latest("existence"), tt = latest("tirade");
-const mins = (p: (typeof posts)[number]) => readingMinutes(p.body ?? "");
+const mins = (p: (typeof posts)[number]) => readingMinutes(postText(p));
 const list = posts.map((p) => ({ url: `/blog/${p.id}/`, title: p.data.title, description: p.data.description, kind: p.data.kind, date: formatDate(p.data.date) }));
 
 // Columns of test tokens for the QA tile's code rain (static; decorative).

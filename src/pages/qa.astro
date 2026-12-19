@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import QaPost from "../layouts/QaPost.astro";
 import Icon from "../components/Icon.astro";
-import { formatDate, newestFirst, readingMinutes } from "../lib/posts";
+import { formatDate, newestFirst, postText, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kind === "qa"));
 ---
@@ -16,7 +16,7 @@ const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kin
             <span class="title">{p.data.title}</span>
             <span class="desc">{p.data.description}</span>
           </span>
-          <span class="meta">{formatDate(p.data.date)} · {readingMinutes(p.body ?? "")}m</span>
+          <span class="meta">{formatDate(p.data.date)} · {readingMinutes(postText(p))}m</span>
           <Icon name="arrow" size={16} />
         </a>
       </li>

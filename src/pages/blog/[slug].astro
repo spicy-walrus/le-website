@@ -3,7 +3,9 @@ import { getCollection, render } from "astro:content";
 import QaPost from "../../layouts/QaPost.astro";
 import ExistencePost from "../../layouts/ExistencePost.astro";
 import TiradePost from "../../layouts/TiradePost.astro";
-import { readingMinutes } from "../../lib/posts";
+import Blocks from "../../components/Blocks.astro";
+import { postText, readingMinutes } from "../../lib/posts";
+import { slugify } from "../../lib/blocks";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -11,14 +13,19 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
-const minutes = readingMinutes(post.body ?? "");
+const { Content, headings: bodyHeadings } = await render(post);
+const { blocks, kind } = post.data;
+// Contents list and reading time cover the Markdown body and the text blocks.
+const headings = [
+  ...bodyHeadings,
+  ...blocks.flatMap((b) => (b.type === "text" && b.heading ? [{ depth: 2, slug: slugify(b.heading), text: b.heading }] : [])),
+];
+const minutes = readingMinutes(postText(post));
 ---
-{post.data.kind === "qa" ? (
-  <QaPost post={post} headings={headings} minutes={minutes}><Content /></QaPost>
-) : post.data.kind === "existence" ? (
-  <ExistencePost post={post} minutes={minutes}><Content /></ExistencePost>
+{kind === "qa" ? (
+  <QaPost post={post} headings={headings} minutes={minutes}><Content /><Blocks blocks={blocks} kind={kind} slug={post.id} /></QaPost>
+) : kind === "existence" ? (
+  <ExistencePost post={post} minutes={minutes}><Content /><Blocks blocks={blocks} kind={kind} slug={post.id} /></ExistencePost>
 ) : (
-  <TiradePost post={post} minutes={minutes}><Content /></TiradePost>
+  <TiradePost post={post} minutes={minutes}><Content /><Blocks blocks={blocks} kind={kind} slug={post.id} /></TiradePost>
 )}
-

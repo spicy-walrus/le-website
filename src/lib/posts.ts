@@ -17,3 +17,7 @@ export const formatDate = (d: Date) =>
 /** Minutes to read at 220 words a minute, at least 1. */
 export const readingMinutes = (text: string) =>
   Math.max(1, Math.round(text.trim().split(/\s+/).filter(Boolean).length / 220));
+
+/** A post's readable text: the Markdown body plus its text blocks (for reading time). */
+export const postText = (p: { body?: string; data: { blocks?: { type: string; md?: string; note?: string }[] } }) =>
+  [p.body ?? "", ...(p.data.blocks ?? []).map((b) => (b.type === "text" ? `${b.md ?? ""} ${b.note ?? ""}` : ""))].join(" ");

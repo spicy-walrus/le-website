@@ -1,13 +1,17 @@
 ---
-// Each fenced code block inside becomes a tab. Without JS every block shows, one after another.
-interface Props { labels: string[] }
-const { labels } = Astro.props;
+// Code samples as terminal tabs. Without JS every sample shows, one after another.
+import { Code } from "astro:components";
+import { readableComments } from "../../lib/shiki.mjs";
+interface Props { tabs: { label: string; lang: string; code: string }[] }
+const { tabs } = Astro.props;
 ---
-<div class="tabs" data-codetabs>
+<div class="codetabs" data-codetabs>
   <div role="tablist" aria-label="Code samples" class="tablist">
-    {labels.map((l, i) => <button type="button" role="tab" class="btn btn--term btn--sm" aria-selected={i === 0 ? "true" : "false"} data-tab={i}><span>{l}</span></button>)}
+    {tabs.map((t, i) => <button type="button" role="tab" class="btn btn--term btn--sm" aria-selected={i === 0 ? "true" : "false"} data-tab={i}><span>{t.label}</span></button>)}
   </div>
-  <div class="panels"><slot /></div>
+  <div class="panels">
+    {tabs.map((t) => <Code code={t.code.replace(/\n$/, "")} lang={t.lang as any} theme="tokyo-night" transformers={[readableComments as any]} />)}
+  </div>
 </div>
 
 <script>
@@ -24,7 +28,7 @@ const { labels } = Astro.props;
 </script>
 
 <style>
-  .tabs { border: 1px solid #262b33; border-radius: 12px; overflow: hidden; background: #07080a; }
+  .codetabs { border: 1px solid #262b33; border-radius: 12px; overflow: hidden; background: #07080a; }
   .tablist { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; border-bottom: 1px solid #262b33; }
-  .panels :global(pre) { border: 0 !important; border-radius: 0 !important; }
+  .panels :global(pre) { margin: 0; padding: 20px 24px; border: 0 !important; border-radius: 0 !important; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
 </style>

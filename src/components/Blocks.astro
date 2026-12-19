@@ -1,0 +1,71 @@
+---
+// Renders a post's blocks (frontmatter `blocks`, edited as forms in /admin) with the theme's components.
+import { marked } from "marked";
+import type { Block } from "../lib/blocks";
+import { slugify } from "../lib/blocks";
+import { smartQuotes } from "../lib/typography";
+import type { Kind } from "../lib/posts";
+import FlowDiagram from "./qa/FlowDiagram.astro";
+import CodeTabs from "./qa/CodeTabs.astro";
+import TestBar from "./qa/TestBar.astro";
+import LayerPicker from "./existence/LayerPicker.svelte";
+import Polaroids from "./existence/Polaroids.astro";
+import Para from "./tirade/Para.astro";
+import Argument from "./tirade/Argument.astro";
+import Dialogue from "./tirade/Dialogue.astro";
+import Vote from "./tirade/Vote.svelte";
+
+interface Props { blocks: Block[]; kind: Kind; slug: string }
+const { blocks, kind, slug } = Astro.props;
+
+const md = (s: string) => marked.parse(smartQuotes(s), { async: false });
+/** Adds the margin-note number at the end of the last paragraph. */
+const withMarker = (html: string, n: number) => html.replace(/<\/p>\s*$/, `<sup>${n}</sup></p>`);
+const LAYER_TONES = [["#ffe8a3", "#1b1a17"], ["#ffb547", "#1b1a17"], ["#ff7a59", "#1b1a17"], ["#3a3f8f", "#ffffff"]];
+const LAYER_HEIGHT = { small: 56, medium: 80, large: 120 };
+const TINTS = ["#cff3ee", "#dde3ff", "#ffe8a3"];
+let note = 0;
+---
+{blocks.map((b) => {
+  switch (b.type) {
+    case "text":
+      return (
+        <>
+          {b.heading && <h2 id={slugify(b.heading)}>{b.heading}</h2>}
+          {b.note && kind === "tirade"
+            ? <Para n={++note} note={md(b.note)}><Fragment set:html={withMarker(md(b.md), note)} /></Para>
+            : <Fragment set:html={md(b.md)} />}
+        </>
+      );
+    case "quote":
+      return <blockquote><p>{smartQuotes(b.text)}</p></blockquote>;
+    case "table":
+      return (
+        <table>
+          <thead><tr>{b.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{b.rows.map((r) => <tr>{r.cells.map((c) => <td>{smartQuotes(c)}</td>)}</tr>)}</tbody>
+        </table>
+      );
+    case "flow":
+      return <FlowDiagram steps={b.steps} highlight={b.highlight} />;
+    case "codetabs":
+      return <CodeTabs tabs={b.tabs} />;
+    case "testbar":
+      return <TestBar passed={b.passed} failed={b.failed} flaky={b.flaky} note={b.note} />;
+    case "layers":
+      return (
+        <LayerPicker client:visible start={Math.max(0, (b.start ?? 1) - 1)} layers={b.layers.map((l, i) => {
+          const [bg, fg] = LAYER_TONES[Math.min(i, LAYER_TONES.length - 1)];
+          return { name: l.name, date: l.date, title: l.title, text: l.text, height: LAYER_HEIGHT[l.size], bg, fg };
+        })} />
+      );
+    case "photos":
+      return <Polaroids photos={b.photos.map((p, i) => ({ src: p.image, alt: p.alt, caption: p.caption, tint: TINTS[i % TINTS.length] }))} />;
+    case "argument":
+      return <Argument premises={b.premises} conclusion={b.conclusion} />;
+    case "dialogue":
+      return <Dialogue lines={b.lines.map((l) => [l.speaker, l.line] as [string, string])} />;
+    case "vote":
+      return <Vote client:visible id={slug} options={b.options} />;
+  }
+})}

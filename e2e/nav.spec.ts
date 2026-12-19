@@ -26,3 +26,11 @@ for (const t of TOPICS) {
     await expect(page).toHaveURL(href!);
   });
 }
+
+test("the editor page and its config are served", async ({ page, request }) => {
+  const config = await request.get("/admin/config.yml");
+  expect(config.ok()).toBe(true);
+  expect(await config.text()).toContain("repo: spicy-walrus/le-website");
+  await page.goto("/admin/");
+  await expect(page.locator('script[src*="@sveltia/cms@"]')).toHaveCount(1);
+});

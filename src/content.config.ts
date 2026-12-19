@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { block } from "./lib/blocks";
 
 const repo = z.object({
   name: z.string(),
@@ -24,7 +25,7 @@ const trip = z.object({
 });
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -33,6 +34,7 @@ const blog = defineCollection({
     repo: repo.optional(),
     commits: z.array(z.object({ sha: z.string(), message: z.string() })).optional(),
     trip: trip.optional(),
+    blocks: z.array(block).default([]),
   }),
 });
 

@@ -1,0 +1,186 @@
+# Sveltia CMS for le website. Blocks mirror src/lib/blocks.ts (src/lib/cms-config.test.ts keeps them in step).
+backend:
+  name: github
+  repo: spicy-walrus/le-website
+  branch: main
+  auth_methods: [token]
+site_url: https://spicy-walrus-le-website.netlify.app
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{kind}} · {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Description, widget: text, hint: "One line for the home page, topic page and search results." }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - name: kind
+        label: Topic (picks the page design)
+        widget: select
+        options:
+          - { label: QA, value: qa }
+          - { label: Existence, value: existence }
+          - { label: Titillating tirades, value: tirade }
+      - { name: body, label: Body, widget: markdown, required: false, hint: "Plain posts can just use this. Shown before the blocks." }
+      - name: blocks
+        label: Blocks
+        label_singular: Block
+        widget: list
+        required: false
+        hint: "Build the post from blocks. Add, drag to reorder, collapse."
+        types:
+          - name: text
+            label: Text
+            fields:
+              - { name: heading, label: Heading, widget: string, required: false }
+              - { name: md, label: Text, widget: markdown, required: false }
+              - { name: note, label: Margin note (tirades), widget: markdown, required: false }
+          - name: quote
+            label: Pull quote
+            fields:
+              - { name: text, label: Quote, widget: text }
+          - name: table
+            label: Table
+            fields:
+              - { name: columns, label: Column headings, widget: list, field: { name: column, label: Column, widget: string } }
+              - name: rows
+                label: Rows
+                widget: list
+                fields:
+                  - { name: cells, label: Cells (left to right), widget: list, field: { name: cell, label: Cell, widget: string } }
+          - name: flow
+            label: Flow diagram (QA)
+            fields:
+              - { name: steps, label: Steps, widget: list, field: { name: step, label: Step, widget: string } }
+              - { name: highlight, label: Highlighted step, widget: string, required: false }
+          - name: codetabs
+            label: Code tabs (QA)
+            fields:
+              - name: tabs
+                label: Tabs
+                widget: list
+                fields:
+                  - { name: label, label: Tab label, widget: string }
+                  - { name: lang, label: Language, widget: select, options: [text, toml, ts, js, json, yaml, bash, rust, python, html, css] }
+                  - { name: code, label: Code, widget: text }
+          - name: testbar
+            label: Test run bar (QA)
+            fields:
+              - { name: passed, label: Passed, widget: number, value_type: int }
+              - { name: failed, label: Failed, widget: number, value_type: int }
+              - { name: flaky, label: Flaky, widget: number, value_type: int }
+              - { name: note, label: Note, widget: string, required: false }
+          - name: layers
+            label: Layer picker (Existence)
+            fields:
+              - { name: start, label: Layer shown first (1 = top), widget: number, value_type: int, required: false }
+              - name: layers
+                label: Layers, top to bottom
+                widget: list
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: date, label: Date, widget: string }
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+                  - { name: size, label: Size, widget: select, options: [small, medium, large], default: medium }
+          - name: photos
+            label: Polaroid photos
+            fields:
+              - name: photos
+                label: Photos
+                widget: list
+                fields:
+                  - { name: image, label: Image, widget: image, required: false }
+                  - { name: alt, label: Alt text, widget: string, required: false }
+                  - { name: caption, label: Handwritten caption, widget: string }
+          - name: argument
+            label: Argument box (tirades)
+            fields:
+              - { name: premises, label: Premises, widget: list, field: { name: premise, label: Premise, widget: text } }
+              - { name: conclusion, label: Conclusion, widget: text }
+          - name: dialogue
+            label: Dialogue (tirades)
+            fields:
+              - name: lines
+                label: Lines
+                widget: list
+                fields:
+                  - { name: speaker, label: Speaker, widget: string }
+                  - { name: line, label: Line, widget: text }
+          - name: vote
+            label: Vote (tirades)
+            fields:
+              - { name: options, label: Options, widget: list, field: { name: option, label: Option, widget: string } }
+      - name: repo
+        label: Repo card (QA posts)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: name, label: owner/repo, widget: string }
+          - { name: url, label: URL, widget: string }
+          - { name: summary, label: Summary, widget: string }
+          - name: badges
+            label: Badges
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: tone, label: Colour, widget: select, options: [green, orange, blue, grey] }
+          - { name: stats, label: Stats line, widget: string, required: false }
+      - name: commits
+        label: Recent commits (QA posts)
+        widget: list
+        required: false
+        fields:
+          - { name: sha, label: Short SHA, widget: string }
+          - { name: message, label: Message, widget: string }
+      - name: trip
+        label: Trip details (Existence posts)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: from, label: From (boarding pass), widget: string }
+          - { name: to, label: To (airport code), widget: string }
+          - { name: passenger, label: Passenger, widget: string }
+          - { name: when, label: Date on the pass, widget: string }
+          - { name: stops, label: Stops (also the map pins), widget: list, field: { name: stop, label: Stop, widget: string } }
+          - name: stats
+            label: Stat tiles
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Value, widget: string }
+          - name: site
+            label: Passport stamp
+            widget: object
+            fields:
+              - { name: name, label: Site, widget: string }
+              - { name: lines, label: Lines, widget: list, field: { name: line, label: Line, widget: string } }
+          - name: days
+            label: Day-by-day tabs
+            widget: list
+            fields:
+              - { name: tab, label: Tab, widget: string }
+              - { name: place, label: Place, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: tip, label: Tip, widget: string }
+          - { name: packing, label: Packing list, widget: list, field: { name: item, label: Item, widget: string } }
+          - name: next
+            label: Postcards (pinned for next time)
+            widget: list
+            fields:
+              - { name: name, label: Place, widget: string }
+              - { name: where, label: Country, widget: string }
+              - { name: note, label: Note, widget: string }

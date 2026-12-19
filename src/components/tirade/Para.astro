@@ -1,19 +1,19 @@
 ---
-// A paragraph with an optional sidenote in the margin (stacks under it on narrow screens).
+// Text with an optional sidenote in the margin (stacks under it on narrow screens). `note` is HTML.
 interface Props { n?: number; note?: string }
 const { n, note } = Astro.props;
 ---
 <div class="row">
-  <p>
-    <slot />{n && <sup>{n}</sup>}
-  </p>
+  <div class="body"><slot /></div>
   {note && <aside><span class="num">{n}.</span> <Fragment set:html={note} /></aside>}
 </div>
 
 <style>
   .row { display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: flex-start; }
-  p { margin: 0; flex: 999 1 540px; max-width: 680px; }
-  sup { font-family: var(--font-label); font-size: 12px; color: var(--t-metal); }
+  .body { flex: 999 1 540px; max-width: 680px; display: flex; flex-direction: column; gap: 28px; }
+  .body :global(p) { margin: 0; }
+  .body :global(sup) { font-family: var(--font-label); font-size: 12px; color: var(--t-metal); }
   aside { flex: 1 1 220px; padding-left: 16px; border-left: 1px solid var(--t-line); font-size: 16px; line-height: 1.55; font-style: italic; color: var(--t-muted); }
+  aside :global(p) { display: inline; margin: 0; }
   .num { font-style: normal; color: var(--t-metal); }
 </style>
