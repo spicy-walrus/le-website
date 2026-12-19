@@ -23,14 +23,15 @@
     }
   },
   "about": {
-    "kicker": "Stage 4 · Dusk run",
-    "headline": "Still running. Still testing.",
-    "intro": "I’m The Jacob Reynolds. I break software for a living and wander around old ruins when I can.",
-    "bio": "Four stages so far, from Suffolk to the bottom of the world. Hit a block to jump into a topic.",
+    "kicker": "Stage 4 · Gale Force Laser-Kiwi.",
+    "headline": "Still walking. Still testing.",
+    "intro": "Bonjour I am Jacob, this is an about page congratulations on making it this far.",
+    "bio": "TBD",
+    "photo": "",
     "stages": [
       {
         "name": "Bury St Edmunds",
-        "line": "Abbey gate. Brewery smell. Start here.",
+        "line": "Cold, rain and old buildings. Start here.",
         "current": false
       },
       {
@@ -45,7 +46,7 @@
       },
       {
         "name": "Wellington",
-        "line": "Wind physics on. Coffee power-ups.",
+        "line": "Wind physics. Coffee power-ups.",
         "current": true
       }
     ]
