@@ -9,11 +9,16 @@ import "@fontsource/josefin-sans/600.css";
 import type { CollectionEntry } from "astro:content";
 import Base from "./Base.astro";
 import Icon from "../components/Icon.astro";
+import SiteNav from "../components/SiteNav.astro";
 import { formatDate } from "../lib/posts";
 
-interface Props { post: CollectionEntry<"blog">; minutes: number }
-const { post, minutes } = Astro.props;
-const { title, description, date } = post.data;
+// A post, or the Tirades index (title and description passed in).
+interface Props { post?: CollectionEntry<"blog">; minutes?: number; title?: string; description?: string }
+const { post, minutes = 0 } = Astro.props;
+const title = post?.data.title ?? Astro.props.title ?? "";
+const description = post?.data.description ?? Astro.props.description ?? "";
+const date = post?.data.date;
+const index = post ? "" : undefined; // data-pagefind-body on posts only
 
 const stars = [
   { pos: "left:6%;top:420px", size: 22, delay: "0s" }, { pos: "right:7%;top:300px", size: 28, delay: "1.2s" },
@@ -36,22 +41,22 @@ const stars = [
         <div class="content">
           <header class="top">
             <a href="/" class="brand">[Your name]</a>
-            <nav aria-label="Main"><a href="/?topic=qa#latest">QA</a><a href="/?topic=existence#latest">Existence</a><a href="/?topic=tirade#latest" class="here">Tirades</a></nav>
+            <SiteNav theme="tirade" current="tirade" />
           </header>
 
           <section class="hero">
             <p class="kicker">Titillating tirades</p>
-            <h1 class="sheen" data-pagefind-body>{title}</h1>
+            <h1 class="sheen" data-pagefind-body={index}>{title}</h1>
             <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
             <p class="dek">{description}</p>
-            <p class="meta">{formatDate(date)} · {minutes} min</p>
+            {date && <p class="meta">{formatDate(date)} · {minutes} min</p>}
           </section>
 
-          <article class="prose" data-pagefind-body><slot /></article>
+          <article class="prose" data-pagefind-body={index}><slot /></article>
 
           <slot name="after" />
 
-          <footer><span>© {date.getUTCFullYear()} [Your name] · Astro &amp; Netlify</span><a class="btn btn--deco btn--sm" href="/"><Icon name="back" size={16} /><span>Back home</span></a></footer>
+          <footer><span>© {new Date().getUTCFullYear()} [Your name] · Astro &amp; Netlify</span><a class="btn btn--deco btn--sm" href="/"><Icon name="back" size={16} /><span>Back home</span></a></footer>
         </div>
       </div>
     </div>
@@ -66,8 +71,8 @@ const stars = [
     background-color: var(--t-ground);
     background-image: radial-gradient(circle at 50% 100%, transparent 17px, rgba(199, 205, 216, 0.22) 18px, transparent 19.5px, transparent 27px, rgba(199, 205, 216, 0.22) 28px, transparent 29.5px, transparent 37px, rgba(199, 205, 216, 0.22) 38px, transparent 39.5px);
     background-size: 80px 40px; animation: drift 40s linear infinite; }
-  .t-page a:not(.btn) { color: var(--t-light); text-decoration: none; }
-  .t-page a:not(.btn):hover, .top nav a.here { color: #fff; }
+  .t-page a:not(.btn):not(.tab) { color: var(--t-light); text-decoration: none; }
+  .t-page a:not(.btn):not(.tab):hover { color: #fff; }
 
   .frame-outer { border: 1px solid var(--t-metal); padding: 6px; max-width: 1180px; margin: 0 auto; }
   .frame-inner { border: 3px double var(--t-metal); background: var(--t-ground); position: relative; overflow: hidden; }
@@ -78,7 +83,6 @@ const stars = [
   .content { position: relative; padding: 0 40px; display: flex; flex-direction: column; align-items: center; }
   .top { width: 100%; max-width: 1000px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; font-family: var(--font-label); font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
   .brand { letter-spacing: 0.22em; }
-  .top nav { display: flex; flex-wrap: wrap; gap: 26px; }
 
   .hero { padding: 120px 0 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 860px; }
   .kicker { margin: 0; font-family: var(--font-label); font-size: 14px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--t-metal); }

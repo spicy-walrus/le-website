@@ -3,11 +3,16 @@ import type { CollectionEntry } from "astro:content";
 import type { MarkdownHeading } from "astro";
 import Base from "./Base.astro";
 import Icon from "../components/Icon.astro";
+import SiteNav from "../components/SiteNav.astro";
 import { formatDate } from "../lib/posts";
 
-interface Props { post: CollectionEntry<"blog">; headings: MarkdownHeading[]; minutes: number }
-const { post, headings, minutes } = Astro.props;
-const { title, description, date, repo, commits } = post.data;
+// A post, or a listing page (QA index) that passes title and description instead.
+interface Props { post?: CollectionEntry<"blog">; headings?: MarkdownHeading[]; minutes?: number; title?: string; description?: string }
+const { post, headings = [], minutes = 0 } = Astro.props;
+const title = post?.data.title ?? Astro.props.title ?? "";
+const description = post?.data.description ?? Astro.props.description ?? "";
+const { date, repo, commits } = post?.data ?? {};
+const index = post ? "" : undefined; // data-pagefind-body on posts only
 const toc = headings.filter((h) => h.depth === 2);
 
 // Falling test tokens behind the page; decorative, stops under reduced motion.
@@ -27,11 +32,11 @@ const rain = Array.from({ length: 26 }, (_, i) => {
     <div class="wrap">
       <header class="top">
         <a href="/" class="brand">~/<span>[your-name]</span></a>
-        <nav aria-label="Main"><a href="/">home</a><a href="/?topic=qa#latest">qa</a><a href="/?topic=existence#latest">existence</a><a href="/?topic=tirade#latest">tirades</a></nav>
+        <SiteNav theme="qa" current="qa" />
       </header>
 
-      <p class="crumb"><a href="/">posts</a> / <span class="lime">QA</span> / {post.id}</p>
-      <h1 data-pagefind-body>{title}</h1>
+      <p class="crumb"><a href="/">home</a> / {post ? <><a href="/qa/" class="lime">qa</a> / {post.id}</> : <span class="lime">qa</span>}</p>
+      <h1 data-pagefind-body={index}>{title}</h1>
       <p class="dek">{description}</p>
 
       {repo && (
@@ -54,13 +59,13 @@ const rain = Array.from({ length: 26 }, (_, i) => {
       )}
 
       <div class="layout">
-        <article class="prose" data-pagefind-body>
+        <article class="prose" data-pagefind-body={index}>
           <slot />
         </article>
 
-        <aside>
+        {post && date && <aside>
           <dl class="meta">
-            <dt>published</dt><dd>{formatDate(date)}</dd>
+            <dt>published</dt><dd>{formatDate(date!)}</dd>
             <dt>read</dt><dd>{minutes} min</dd>
           </dl>
           {toc.length > 0 && (
@@ -75,12 +80,12 @@ const rain = Array.from({ length: 26 }, (_, i) => {
               {commits.map((c) => <span class="commit"><span class="sha">{c.sha}</span><span>{c.message}</span></span>)}
             </div>
           )}
-        </aside>
+        </aside>}
       </div>
 
       <slot name="after" />
 
-      <footer><span>© {date.getUTCFullYear()} [your-name] · built with astro</span><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
+      <footer><span>© {new Date().getUTCFullYear()} [your-name] · built with astro</span><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
     </div>
   </div>
 </Base>
@@ -98,7 +103,6 @@ const rain = Array.from({ length: 26 }, (_, i) => {
   .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--q-line); font-family: var(--font-mono); }
   .brand { font-size: 18px; font-weight: 700; }
   .brand span, .lime { color: var(--q-lime); }
-  .top nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
   .top a:hover, .crumb a:hover { color: var(--q-lime); }
 
   .crumb { margin: 40px 0 0; font-family: var(--font-mono); font-size: 14px; color: var(--q-muted); }

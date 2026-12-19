@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import ExistencePost from "../layouts/ExistencePost.astro";
+import Icon from "../components/Icon.astro";
+import { formatDate, newestFirst } from "../lib/posts";
+
+const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kind === "existence"));
+const stops = posts.find((p) => p.data.trip)?.data.trip?.stops;
+const tints = ["#ffd84d", "#ff7a59", "#14b8a6"];
+const tilts = ["-1.5deg", "1deg", "-0.5deg"];
+---
+<ExistencePost title="Existence" description="Trips, dig sites, and the big questions on the way. Postcards from wherever I wandered off to." stops={stops}>
+  <div class="cards">
+    {posts.map((p, i) => (
+      <article class="postcard" style={`transform:rotate(${tilts[i % 3]})`}>
+        <span class="postage" aria-hidden="true" style={`background:${tints[i % 3]}`}></span>
+        <span class="when">POSTCARD · {formatDate(p.data.date).toUpperCase()}</span>
+        <h2><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+        <p>{p.data.description}</p>
+        <a class="btn btn--stamp btn--sm" style="--c: #13a89e" href={`/blog/${p.id}/`} aria-label={`Read the trip: ${p.data.title}`}>Read the trip<Icon name="arrow" size={16} /></a>
+      </article>
+    ))}
+  </div>
+</ExistencePost>
+
+<style>
+  .cards { display: flex; flex-wrap: wrap; gap: 28px; }
+  .postcard { flex: 1 1 320px; padding: 26px; border-radius: 10px; background: #fff; color: #1b1a17; border: 2px solid #1b1a17; box-shadow: 6px 6px 0 #2a1420; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; position: relative; }
+  .postage { position: absolute; right: 18px; top: 18px; width: 56px; height: 64px; border: 2px dashed #1b1a17; border-radius: 4px; }
+  .when { font-family: var(--font-mono); font-size: 12px; color: #4f4b40; }
+  h2 { margin: 0; padding-right: 72px; font-family: "Bricolage Grotesque Variable", var(--font-sans); font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  p { margin: 0 0 6px; font-size: 16px; line-height: 1.55; color: #3e3a31; }
+</style>

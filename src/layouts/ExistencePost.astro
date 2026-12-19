@@ -5,18 +5,23 @@ import type { CollectionEntry } from "astro:content";
 import Base from "./Base.astro";
 import DayTabs from "../components/existence/DayTabs.svelte";
 import Icon from "../components/Icon.astro";
+import SiteNav from "../components/SiteNav.astro";
 import { formatDate } from "../lib/posts";
 
-interface Props { post: CollectionEntry<"blog">; minutes: number }
-const { post, minutes } = Astro.props;
-const { title, description, date, trip } = post.data;
+// A post, or the Existence index (title, description and map stops passed in).
+interface Props { post?: CollectionEntry<"blog">; minutes?: number; title?: string; description?: string; stops?: string[] }
+const { post, minutes = 0 } = Astro.props;
+const title = post?.data.title ?? Astro.props.title ?? "";
+const description = post?.data.description ?? Astro.props.description ?? "";
+const { date, trip } = post?.data ?? {};
+const index = post ? "" : undefined; // data-pagefind-body on posts only
 
 // Sunset palette, from designs/canvas/ExPinsSunset.dc.html
 const PINS = ["#ffb347", "#13a89e", "#e8505b", "#7a2e8e"];
 const DAY_COLORS = ["#13a89e", "#ff7a6b", "#c9a0ee"]; // fills that dark ink stays readable on
 const ROUTES = ["M1080 300 C800 420 300 900 90 1220", "M90 1280 C400 1500 900 1900 1180 2270", "M1180 2330 C900 2700 400 3100 110 3370"];
 const pinSpots = [{ x: 1080, y: 300, lx: 1110 }, { x: 90, y: 1250, lx: 124 }, { x: 1180, y: 2300, lx: 1000 }, { x: 110, y: 3400, lx: 144 }];
-const pins = ["HOME", ...(trip?.stops ?? [])].slice(0, 4).map((label, i) => ({ label, ...pinSpots[i], color: PINS[i], delay: `${i * 0.6}s` }));
+const pins = ["HOME", ...(trip?.stops ?? Astro.props.stops ?? [])].slice(0, 4).map((label, i) => ({ label, ...pinSpots[i], color: PINS[i], delay: `${i * 0.6}s` }));
 const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
 ---
 <Base title={title} description={description}>
@@ -58,16 +63,12 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
     <div class="wrap">
       <header class="top">
         <a href="/" class="brand">[your name]</a>
-        <nav aria-label="Main">
-          <a href="/?topic=qa#latest">QA</a>
-          <a href="/?topic=existence#latest" class="here">Existence</a>
-          <a href="/?topic=tirade#latest">Titillating tirades</a>
-        </nav>
+        <SiteNav theme="existence" current="existence" />
       </header>
 
       <section class="hero">
-        <span class="sticker">EXISTENCE · TRAVEL LOG</span>
-        <h1 data-pagefind-body>{title}</h1>
+        <span class="sticker">{post ? "EXISTENCE · TRAVEL LOG" : "EXISTENCE · ALL TRIPS"}</span>
+        <h1 data-pagefind-body={index}>{title}</h1>
         <p>{description}</p>
       </section>
 
@@ -105,7 +106,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
       )}
 
       <div class="layout">
-        <article class="card prose" data-pagefind-body><slot /></article>
+        {post ? <article class="card prose" data-pagefind-body><slot /></article> : <div class="listing"><slot /></div>}
         {trip && (
           <aside>
             <div class="stamp">
@@ -139,7 +140,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
 
       <slot name="after" />
 
-      <footer><span>© {date.getUTCFullYear()} [your name] · {formatDate(date)} · {minutes} min read</span><a class="btn btn--stamp btn--sm" style="--c: #ff7a6b" href="/"><Icon name="back" size={16} />Back home</a></footer>
+      <footer><span>© {new Date().getUTCFullYear()} [your name]{date && ` · ${formatDate(date)} · ${minutes} min read`}</span><a class="btn btn--stamp btn--sm" style="--c: #ff7a6b" href="/"><Icon name="back" size={16} />Back home</a></footer>
     </div>
   </div>
 </Base>
@@ -166,9 +167,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
   .wrap { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
   .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; }
   .brand { font-family: var(--font-display-x); font-size: 24px; font-weight: 800; }
-  .top nav { display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; font-weight: 600; }
-  .top nav a { padding: 10px 14px; border-radius: 999px; }
-  .top nav a.here, .top nav a:hover { background: var(--x-ink); color: var(--x-bg); }
+  .listing { flex: 1 1 100%; min-width: 0; }
 
   .hero { padding: 48px 0 32px; display: flex; flex-direction: column; gap: 22px; max-width: 920px; }
   .sticker { align-self: flex-start; transform: rotate(-3deg); padding: 8px 16px; border-radius: 12px; background: var(--x-accent); color: #1b1a17; border: 2px solid var(--x-shadow); font-family: var(--font-mono); font-size: 14px; font-weight: 500; box-shadow: 4px 4px 0 var(--x-shadow); }

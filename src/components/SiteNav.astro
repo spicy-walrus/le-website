@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import { NAV, TAB_COLORS, type Dest, type Theme } from "../lib/nav";
+interface Props { theme: Theme; current?: Dest }
+const { theme, current } = Astro.props;
+const label = (n: (typeof NAV)[number]) => (theme === "qa" ? n.short : n.label);
+---
+<nav aria-label="Main" class={`tabs tabs--${theme}`}>
+  {NAV.map((n, i) => (
+    <a href={n.href} class={`tab tab--${theme}`} style={`--c:${TAB_COLORS[theme][n.dest]};--tilt:${i % 2 ? 1.5 : -2}deg`} aria-current={current === n.dest ? "page" : undefined}>
+      {theme === "home" ? <span class="tab__cell"><Icon name={n.icon} size={15} /></span> : <Icon name={n.icon} size={15} />}
+      <span>{label(n)}</span>
+    </a>
+  ))}
+</nav>

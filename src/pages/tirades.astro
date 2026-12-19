@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import TiradePost from "../layouts/TiradePost.astro";
+import Icon from "../components/Icon.astro";
+import { formatDate, newestFirst } from "../lib/posts";
+
+const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kind === "tirade"));
+const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+---
+<TiradePost title="Titillating tirades" description="Opinions, delivered with feeling. Arguments in numbered steps, footnotes in the margin, and a vote at the end.">
+  <ol class="entries">
+    {posts.map((p, i) => (
+      <li>
+        <span class="num" aria-hidden="true">{roman[i] ?? i + 1}</span>
+        <div class="entry">
+          <h2><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+          <p class="dek">{p.data.description}</p>
+          <div class="row">
+            <span class="date">{formatDate(p.data.date)}</span>
+            <a class="btn btn--deco btn--sm" href={`/blog/${p.id}/`} aria-label={`Read the tirade: ${p.data.title}`}><span class="btn__diamond" aria-hidden="true"></span><span>Read the tirade</span></a>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</TiradePost>
+
+<style>
+  .entries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; max-width: 760px; }
+  li { display: flex; gap: 24px; padding: 6px; border: 1px solid #c7cdd8; }
+  li > * { min-width: 0; }
+  .num { flex: 0 0 64px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(199, 205, 216, 0.45); font-family: "Playfair Display", serif; font-style: italic; font-size: 26px; color: #c7cdd8; }
+  .entry { flex: 1; border: 1px solid rgba(199, 205, 216, 0.45); padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; background: #121c36; }
+  h2 { margin: 0; font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 30px; line-height: 1.15; }
+  h2 a { color: #f3f5f9; text-decoration: none; }
+  h2 a:hover { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .dek { margin: 0; font-size: 18px; line-height: 1.5; font-style: italic; color: #c9cfdb; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+  .date { font-family: "Josefin Sans", var(--font-sans); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #aeb6c6; }
+</style>

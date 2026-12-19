@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import FlipMosaic from "../components/FlipMosaic.astro";
 import PostFinder from "../components/PostFinder.svelte";
 import Icon from "../components/Icon.astro";
+import SiteNav from "../components/SiteNav.astro";
 import { formatDate, newestFirst, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst(await getCollection("blog"));
@@ -25,12 +26,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
     <div class="wrap">
       <header class="top">
         <a href="/" class="brand">[your name]<span>.</span></a>
-        <nav aria-label="Main">
-          <a href="/?topic=qa#latest">QA</a>
-          <a href="/?topic=existence#latest">Existence</a>
-          <a href="/?topic=tirade#latest">Titillating tirades</a>
-          <a href="#about">About</a>
-        </nav>
+        <SiteNav theme="home" current="home" />
       </header>
 
       <section class="hero">
@@ -40,6 +36,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
 
       <div class="bento">
         <a class="tile qa" href={`/blog/${qa.id}/`}>
+          <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
           <div class="rain" aria-hidden="true">
             {rain.map((c) => <span style={`margin-top:${c.offset}`}>{c.text}</span>)}
           </div>
@@ -52,6 +49,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
         </a>
 
         <a class="tile ex" href={`/blog/${ex.id}/`}>
+          <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
           <svg aria-hidden="true" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
             <path d="M-20 90 C60 40 120 140 200 90 S340 40 420 100" class="contour" />
             <path d="M-20 140 C60 90 120 190 200 140 S340 90 420 150" class="contour" />
@@ -67,6 +65,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
         </a>
 
         <a class="tile tt" href={`/blog/${tt.id}/`}>
+          <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
           <div class="rays" aria-hidden="true"></div>
           <div class="frame" aria-hidden="true"></div>
           <div class="tile-body">
@@ -106,8 +105,6 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
   .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
   .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
   .brand span { color: var(--accent); }
-  nav { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; color: var(--muted); }
-  nav a:hover { color: var(--fg); }
 
   .hero { padding: 56px 0 40px; display: flex; flex-direction: column; gap: 16px; }
   h1 { margin: 0; font-size: clamp(44px, 6.5vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; max-width: 900px; }
@@ -154,11 +151,22 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
 
   footer { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
 
+  /* Hover: a bright segment races round the tile's edge */
+  .trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+  .trace rect { x: 1.5px; y: 1.5px; width: calc(100% - 3px); height: calc(100% - 3px); rx: 23px; fill: none; stroke: var(--trace); stroke-width: 3; stroke-linecap: round; opacity: 0; filter: drop-shadow(0 0 6px var(--trace)); }
+  a.tile:hover .trace rect, a.tile:focus-visible .trace rect { opacity: 1; stroke-dasharray: 16 84; animation: trace 1.8s linear infinite; }
+  @keyframes trace { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+  .qa { --trace: var(--qa); }
+  .ex { --trace: var(--ex-route); }
+  .tt { --trace: var(--tt-metal); }
   @media (max-width: 640px) {
     .qa, .ex { min-height: 340px; }
     .qa .title { font-size: 30px; }
     .tt { min-height: 280px; }
     .about, .visits { min-height: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .tile { transition: none; } a.tile:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tile { transition: none; } a.tile:hover { transform: none; }
+    a.tile:hover .trace rect, a.tile:focus-visible .trace rect { animation: none; stroke-dasharray: none; }
+  }
 </style>

@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import QaPost from "../layouts/QaPost.astro";
+import Icon from "../components/Icon.astro";
+import { formatDate, newestFirst, readingMinutes } from "../lib/posts";
+
+const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kind === "qa"));
+---
+<QaPost title="QA" description="Tests, tools, and the things they caught. Every post here is a run; every bug is a finding.">
+  <ul class="runs">
+    {posts.map((p) => (
+      <li>
+        <a href={`/blog/${p.id}/`}>
+          <span class="status">PASS</span>
+          <span class="body">
+            <span class="title">{p.data.title}</span>
+            <span class="desc">{p.data.description}</span>
+          </span>
+          <span class="meta">{formatDate(p.data.date)} · {readingMinutes(p.body ?? "")}m</span>
+          <Icon name="arrow" size={16} />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="summary">{posts.length} {posts.length === 1 ? "run" : "runs"}, 0 failures (so far).</p>
+</QaPost>
+
+<style>
+  .runs { list-style: none; margin: 0; padding: 0; border: 1px solid #262b33; border-radius: 12px; overflow: hidden; background: #0a0c0e; }
+  li + li { border-top: 1px solid #262b33; }
+  /* .runs li > a outranks the article's lime underlined link style */
+  .runs li > a { display: flex; align-items: center; gap: 12px 20px; padding: 20px 22px; flex-wrap: wrap; color: inherit; text-decoration: none; }
+  a:hover { background: #13161b; }
+  a:hover .title { color: #b6f35c; }
+  .status { font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: #1e3a1a; color: #b6f35c; }
+  .body { flex: 999 1 360px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .title { font-size: 20px; font-weight: 600; color: #e7e9ec; }
+  .desc { font-size: 15px; line-height: 1.5; color: #a1a8b3; }
+  .meta { font-family: var(--font-mono); font-size: 13px; color: #a1a8b3; }
+  a :global(.btn__icon) { color: #b6f35c; }
+  .summary { font-family: var(--font-mono); font-size: 13px; color: #a1a8b3; }
+</style>
