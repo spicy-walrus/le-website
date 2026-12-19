@@ -30,7 +30,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
       </header>
 
       <p class="crumb"><a href="/">posts</a> / <span class="lime">QA</span> / {post.id}</p>
-      <h1>{title}</h1>
+      <h1 data-pagefind-body>{title}</h1>
       <p class="dek">{description}</p>
 
       {repo && (
@@ -53,7 +53,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
       )}
 
       <div class="layout">
-        <article class="prose">
+        <article class="prose" data-pagefind-body>
           <slot />
         </article>
 

@@ -2,12 +2,14 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import FlipMosaic from "../components/FlipMosaic.astro";
-import { KINDS, formatDate, newestFirst, readingMinutes } from "../lib/posts";
+import PostFinder from "../components/PostFinder.svelte";
+import { formatDate, newestFirst, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst(await getCollection("blog"));
 const latest = (kind: string) => posts.find((p) => p.data.kind === kind)!;
 const qa = latest("qa"), ex = latest("existence"), tt = latest("tirade");
 const mins = (p: (typeof posts)[number]) => readingMinutes(p.body ?? "");
+const list = posts.map((p) => ({ url: `/blog/${p.id}/`, title: p.data.title, description: p.data.description, kind: p.data.kind, date: formatDate(p.data.date) }));
 
 // Columns of test tokens for the QA tile's code rain (static; decorative).
 const TOKENS = ["assert", "200", "0", "1", "expect(", "404", "retry", "{}", "503", "ok", "fail", "=>", "null", "1", "0"];
@@ -89,17 +91,7 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
 
       <section id="latest" class="latest">
         <h2>Everything</h2>
-        <ul>
-          {posts.map((p) => (
-            <li data-kind={p.data.kind}>
-              <a href={`/blog/${p.id}/`}>
-                <span class="kind"><span class="dot" style={`background:${KINDS[p.data.kind].dot}`}></span>{KINDS[p.data.kind].label}</span>
-                <span class="post-title">{p.data.title}</span>
-                <span class="date">{formatDate(p.data.date)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <PostFinder client:visible posts={list} />
       </section>
 
       <footer><span>© {new Date().getFullYear()} [your name]</span><span>Built with Astro · hosted on Netlify</span></footer>
@@ -163,14 +155,6 @@ const rain = Array.from({ length: 12 }, (_, i) => ({
 
   .latest { margin-top: 64px; display: flex; flex-direction: column; gap: 18px; }
   h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); }
-  li a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 18px 4px; }
-  li a:hover .post-title { color: var(--accent); }
-  .kind { flex: 0 0 170px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .post-title { flex: 999 1 360px; font-size: 18px; font-weight: 500; }
-  .date { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
 
   footer { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
 

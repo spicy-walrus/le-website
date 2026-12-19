@@ -40,13 +40,13 @@ const stars = [
 
           <section class="hero">
             <p class="kicker">Titillating tirades</p>
-            <h1 class="sheen">{title}</h1>
+            <h1 class="sheen" data-pagefind-body>{title}</h1>
             <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
             <p class="dek">{description}</p>
             <p class="meta">{formatDate(date)} · {minutes} min</p>
           </section>
 
-          <article class="prose"><slot /></article>
+          <article class="prose" data-pagefind-body><slot /></article>
 
           <slot name="after" />
 
