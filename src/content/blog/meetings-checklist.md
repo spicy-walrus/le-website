@@ -1,8 +1,12 @@
 ---
-title: "Every meeting could have been a checklist"
-description: "Not every meeting. But more of them than we admit, and here is how to tell."
-date: 2026-11-15
+title: Wellington Walking Etiquette.
+description: TBD
+date: 2026-12-20
 kind: tirade
+blocks: []
+repo: null
+commits: []
+trip: null
 ---
 
-Not every meeting. But more of them than we admit, and here is how to tell.
+TBD
