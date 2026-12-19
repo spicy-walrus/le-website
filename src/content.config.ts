@@ -25,7 +25,8 @@ const trip = z.object({
 });
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  // Test builds (LE_FIXTURES=1, see build:test) use fixed sample posts so tests never depend on real content.
+  loader: glob({ pattern: "**/*.md", base: process.env.LE_FIXTURES ? "./e2e/fixtures/blog" : "./src/content/blog" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

@@ -5,11 +5,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
+    "build:test": "LE_FIXTURES=1 astro build --outDir dist-test && pagefind --site dist-test",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run --passWithNoTests",
     "e2e": "playwright test",
-    "e2e:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.1-noble bash -lc 'npm i -g pnpm@12.29.0 >/dev/null && CI=true pnpm install --frozen-lockfile && pnpm build && pnpm exec playwright test e2e/visual.spec.ts --update-snapshots=all'"
+    "e2e:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.1-noble bash -lc 'npm i -g pnpm@12.29.0 >/dev/null && CI=true pnpm install --frozen-lockfile && pnpm build:test && pnpm exec playwright test e2e/visual.spec.ts --update-snapshots=all'"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

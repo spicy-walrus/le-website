@@ -1,0 +1,26 @@
+---
+// GitHub and LinkedIn buttons for every footer, in the page theme's own button style.
+// LinkedIn only shows once it is set in Site settings.
+import Icon from "./Icon.astro";
+import { site } from "../lib/site";
+
+interface Props { variant: "tile" | "term" | "stamp" | "deco"; color?: string }
+const { variant, color } = Astro.props;
+const links = [
+  { label: "GitHub", href: site.github, icon: "github" as const },
+  ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin, icon: "linkedin" as const }] : []),
+];
+const text = (label: string) => (variant === "term" ? label.toLowerCase() : label);
+---
+<span class="footer-links">
+  {links.map((l) => (
+    <a class={`btn btn--${variant} btn--sm`} style={color ? `--c: ${color}` : undefined} href={l.href} rel="me noopener" target="_blank">
+      {variant === "tile" ? <span class="btn__cell"><Icon name={l.icon} size={16} /></span> : <Icon name={l.icon} size={16} />}
+      <span>{text(l.label)}</span>
+    </a>
+  ))}
+</span>
+
+<style>
+  .footer-links { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+</style>
