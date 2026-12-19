@@ -117,6 +117,14 @@
 .tab--tirade:hover::before, .tab--tirade[aria-current="page"]::before { transform: rotate(45deg) scale(1); }
 .tab--tirade:hover, .tab--tirade[aria-current="page"] { color: #fff; }
 
+/* About (8-bit dusk): square pixel chips that hop up and fill on hover */
+.tab--about { height: 40px; padding: 0 12px; font: 10px "Press Start 2P", monospace; color: #ffe9c7; border: 3px solid transparent; border-radius: 0; text-shadow: 2px 2px 0 #0d0a14; }
+.tab--about .btn__icon { color: var(--c); }
+.tab--about:hover, .tab--about[aria-current="page"] { background: var(--c); color: #0d0a14; border-color: #0d0a14; box-shadow: 4px 4px 0 #0d0a14; text-shadow: none; transform: translate(-2px, -2px); }
+.tab--about:hover .btn__icon, .tab--about[aria-current="page"] .btn__icon { color: #0d0a14; }
+.tab--about:hover .btn__icon { animation: px-hop 0.4s steps(2) infinite; }
+@keyframes px-hop { 50% { transform: translateY(-3px); } }
+
 @media (prefers-reduced-motion: reduce) {
   .tab, .tab *, .tab::before, .tab::after { animation: none !important; transition: none !important; }
 }

@@ -10,6 +10,14 @@ export const siteSchema = z.object({
   github: z.string(),
   home: z.object({ headline: z.string(), intro: z.string(), about: z.string(), now: z.string() }),
   topics: z.object({ qa: topic, existence: topic, tirade: topic }),
+  about: z.object({
+    kicker: z.string(),
+    headline: z.string(),
+    intro: z.string(),
+    bio: z.string(),
+    photo: z.string().optional(),
+    stages: z.array(z.object({ name: z.string(), line: z.string(), current: z.boolean().default(false) })),
+  }),
 });
 
 export const site = siteSchema.parse(dropNulls(raw));

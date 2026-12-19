@@ -34,7 +34,7 @@ Open `/admin` on the live site and sign in with a GitHub token (fine-grained, th
 
 - **Posts:** a title, description, date and topic, plus **blocks** you add and reorder: text, pull quote, table, and each
   design's pieces (code tabs, test bar, layer picker, photos, argument, dialogue, vote).
-- **Site settings:** your name, the home page headline, intro, About and Now tiles, GitHub link, and each topic page's title and intro.
+- **Site settings:** your name, the home page headline, intro, About and Now tiles, GitHub link, each topic page's title and intro, and the About page (headline, bio, optional photo, and the list of places).
 
 Saves go to the **`content` branch** as drafts: no build, nothing goes live. To publish a batch, merge `content` into `main`
 (a pull request `content → main` on GitHub, or `git merge origin/content` locally and push). That is one deploy.

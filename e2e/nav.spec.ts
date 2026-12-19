@@ -1,3 +1,4 @@
+import site from "../src/data/site.json" with { type: "json" };
 import { expect, test } from "@playwright/test";
 
 const TOPICS = [
@@ -26,6 +27,19 @@ for (const t of TOPICS) {
     await expect(page).toHaveURL(href!);
   });
 }
+
+test("the About tab opens the about page, which shows the Site settings text", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About", exact: true }).click();
+  await expect(page).toHaveURL("/about/");
+  await expect(page.getByRole("navigation", { name: "Main" }).locator('[aria-current="page"]')).toContainText("About");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(site.about.headline);
+  const stages = page.locator(".stage");
+  await expect(stages).toHaveCount(site.about.stages.length);
+  await expect(stages.filter({ hasText: "Playing" })).toHaveCount(site.about.stages.filter((s) => s.current).length);
+  await page.getByRole("link", { name: /Existence/ }).filter({ hasText: /trip/ }).click();
+  await expect(page).toHaveURL("/existence/");
+});
 
 test("the editor page and its config are served", async ({ page, request }) => {
   const config = await request.get("/admin/config.yml");

@@ -44,6 +44,23 @@ collections:
                 label: Titillating tirades page
                 widget: object
                 fields: [{ name: title, label: Title, widget: string }, { name: intro, label: Intro, widget: text }]
+          - name: about
+            label: About page
+            widget: object
+            fields:
+              - { name: kicker, label: Small heading, widget: string }
+              - { name: headline, label: Headline, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: bio, label: Bio, widget: text }
+              - { name: photo, label: Photo, widget: image, required: false, hint: "Leave empty to show the pixel runner instead." }
+              - name: stages
+                label: Stages (places)
+                label_singular: Stage
+                widget: list
+                fields:
+                  - { name: name, label: Place, widget: string }
+                  - { name: line, label: One line about it, widget: string }
+                  - { name: current, label: Living here now, widget: boolean, default: false }
   - name: posts
     label: Posts
     label_singular: Post

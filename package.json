@@ -21,6 +21,8 @@
     "@fontsource/eb-garamond": "^5.3.1",
     "@fontsource/josefin-sans": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
     "astro": "^7.5.2",
     "marked": "^18.4.2",
     "svelte": "^5.61.1"

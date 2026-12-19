@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // Baselines come from the Playwright Linux image (pnpm e2e:update); fonts render differently elsewhere.
 test.skip(process.platform !== "linux", "screenshot baselines are Linux-only");
 
-const PAGES = { home: "/", qa: "/blog/fault-proxy/", existence: "/blog/eleven-thousand-years/", tirade: "/blog/bug-nobody-files/" };
+const PAGES = { home: "/", about: "/about/", qa: "/blog/fault-proxy/", existence: "/blog/eleven-thousand-years/", tirade: "/blog/bug-nobody-files/" };
 
 for (const [name, path] of Object.entries(PAGES)) {
   test(`${name} looks the same`, async ({ page }) => {

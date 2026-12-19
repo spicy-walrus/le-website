@@ -9,8 +9,45 @@
     "now": "Reading about Karahan Tepe and rewriting a flaky test."
   },
   "topics": {
-    "qa": { "title": "QA", "intro": "Tests, tools, and the things they caught. Every post here is a run; every bug is a finding." },
-    "existence": { "title": "Existence", "intro": "Trips, dig sites, and the big questions on the way. Postcards from wherever I wandered off to." },
-    "tirade": { "title": "Titillating tirades", "intro": "Opinions, delivered with feeling. Arguments in numbered steps, footnotes in the margin, and a vote at the end." }
+    "qa": {
+      "title": "QA",
+      "intro": "Tests, tools, and the things they caught. Every post here is a run; every bug is a finding."
+    },
+    "existence": {
+      "title": "Existence",
+      "intro": "Trips, dig sites, and the big questions on the way. Postcards from wherever I wandered off to."
+    },
+    "tirade": {
+      "title": "Titillating tirades",
+      "intro": "Opinions, delivered with feeling. Arguments in numbered steps, footnotes in the margin, and a vote at the end."
+    }
+  },
+  "about": {
+    "kicker": "Stage 4 · Dusk run",
+    "headline": "Still running. Still testing.",
+    "intro": "I’m The Jacob Reynolds. I break software for a living and wander around old ruins when I can.",
+    "bio": "Four stages so far, from Suffolk to the bottom of the world. Hit a block to jump into a topic.",
+    "stages": [
+      {
+        "name": "Bury St Edmunds",
+        "line": "Abbey gate. Brewery smell. Start here.",
+        "current": false
+      },
+      {
+        "name": "Adelaide",
+        "line": "Heat haze level. Watch the magpies.",
+        "current": false
+      },
+      {
+        "name": "Dunedin",
+        "line": "Vertical stage. One very steep street.",
+        "current": false
+      },
+      {
+        "name": "Wellington",
+        "line": "Wind physics on. Coffee power-ups.",
+        "current": true
+      }
+    ]
   }
 }
