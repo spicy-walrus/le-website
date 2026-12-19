@@ -27,7 +27,7 @@
 .btn__cell { align-self: stretch; width: 42px; display: flex; align-items: center; justify-content: center; background: var(--c); color: var(--bg); }
 .btn--sm .btn__cell { width: 34px; }
 .btn--icon .btn__cell { width: 100%; }
-.btn--tile:hover, .btn--tile[aria-pressed="true"], .btn--tile[aria-selected="true"] { background: var(--c); color: var(--bg); }
+.btn--tile:hover, .btn--tile[aria-pressed="true"], .btn--tile[aria-selected="true"] { background: var(--c); color: #0b0c12; }
 .btn--tile:hover .btn__cell, .btn--tile[aria-pressed="true"] .btn__cell { background: var(--bg); color: var(--c); }
 .btn--tile:hover .btn__cell { animation: btn-flip 0.6s ease-in-out; }
 .btn--tile:hover .btn__icon { animation: none; }
@@ -107,7 +107,7 @@
 /* Existence: tilted sticker pills */
 .tab--existence { color: #2a1420; font-weight: 700; border: 2px solid transparent; border-radius: 999px; transform: rotate(0); }
 .tab--existence .btn__icon { color: #2a1420; }
-.tab--existence:hover, .tab--existence[aria-current="page"] { background: var(--c); border-color: #2a1420; box-shadow: 3px 3px 0 #2a1420; transform: rotate(var(--tilt)) translate(-1px, -1px); }
+.tab--existence:hover, .tab--existence[aria-current="page"] { background: var(--c); color: #140810; border-color: #2a1420; box-shadow: 3px 3px 0 #2a1420; transform: rotate(var(--tilt)) translate(-1px, -1px); }
 
 /* Tirades: spaced capitals with a ◆ underline that grows in */
 .tab--tirade { font: 600 12px "Josefin Sans", var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: #e3e7ef; padding-bottom: 6px; }
@@ -118,7 +118,7 @@
 .tab--tirade:hover, .tab--tirade[aria-current="page"] { color: #fff; }
 
 /* About (8-bit dusk): square pixel chips that hop up and fill on hover */
-.tab--about { height: 40px; padding: 0 12px; font: 10px "Press Start 2P", monospace; color: #ffe9c7; border: 3px solid transparent; border-radius: 0; text-shadow: 2px 2px 0 #0d0a14; }
+.tab--about { height: 40px; padding: 0 12px; font: 10px "Press Start 2P", monospace; color: #ffe9c7; border: 3px solid transparent; border-radius: 0; text-shadow: 2px 0 0 #0d0a14, -2px 0 0 #0d0a14, 0 2px 0 #0d0a14, 0 -2px 0 #0d0a14, 3px 3px 0 #0d0a14; }
 .tab--about .btn__icon { color: var(--c); }
 .tab--about:hover, .tab--about[aria-current="page"] { background: var(--c); color: #0d0a14; border-color: #0d0a14; box-shadow: 4px 4px 0 #0d0a14; text-shadow: none; transform: translate(-2px, -2px); }
 .tab--about:hover .btn__icon, .tab--about[aria-current="page"] .btn__icon { color: #0d0a14; }

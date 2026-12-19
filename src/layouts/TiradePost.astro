@@ -1,4 +1,5 @@
 ---
+import { paragraphs } from "../lib/typography";
 import "@fontsource/playfair-display/600.css";
 import "@fontsource/playfair-display/500-italic.css";
 import "@fontsource/eb-garamond/400.css";
@@ -50,7 +51,7 @@ const stars = [
             <p class="kicker">Titillating tirades</p>
             <h1 class="sheen" data-pagefind-body={index}>{title}</h1>
             <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
-            <p class="dek">{description}</p>
+            {paragraphs(description).map((p) => <p class="dek">{p}</p>)}
             {date && <p class="meta">{formatDate(date)} · {minutes} min</p>}
           </section>
 
@@ -78,7 +79,8 @@ const stars = [
 
   .frame-outer { border: 1px solid var(--t-metal); padding: 6px; max-width: 1180px; margin: 0 auto; }
   .frame-inner { border: 3px double var(--t-metal); background: var(--t-ground); position: relative; overflow: hidden; }
-  .sunburst { position: absolute; left: calc(50% - 650px); top: -620px; width: 1300px; height: 1300px; border-radius: 50%; background: repeating-conic-gradient(rgba(199, 205, 216, 0.16) 0deg 1.5deg, transparent 1.5deg 9deg); animation: spin 160s linear infinite; }
+  .sunburst { position: absolute; left: calc(50% - 650px); top: -620px; width: 1300px; height: 1300px; border-radius: 50%; background: repeating-conic-gradient(rgba(199, 205, 216, 0.14) 0deg 1.5deg, transparent 1.5deg 9deg); animation: spin 160s linear infinite;
+    mask-image: radial-gradient(closest-side, transparent 0 74%, #000 96%); /* rays stay clear of the heading and dek */ }
   .ring { position: absolute; left: calc(50% - 280px); top: -260px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid var(--t-line); box-shadow: 0 0 0 18px var(--t-ground), 0 0 0 19px rgba(199, 205, 216, 0.35); animation: breathe 7s ease-in-out infinite; }
   .star { position: absolute; fill: var(--t-metal); animation: twinkle 4s ease-in-out infinite; }
 

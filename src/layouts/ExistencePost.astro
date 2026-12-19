@@ -1,4 +1,5 @@
 ---
+import { paragraphs } from "../lib/typography";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource/caveat/600.css";
 import type { CollectionEntry } from "astro:content";
@@ -71,7 +72,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
       <section class="hero">
         <span class="sticker">{post ? "EXISTENCE · TRAVEL LOG" : "EXISTENCE · ALL TRIPS"}</span>
         <h1 data-pagefind-body={index}>{title}</h1>
-        <p>{description}</p>
+        {paragraphs(description).map((p) => <p>{p}</p>)}
       </section>
 
       {trip && (

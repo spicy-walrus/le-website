@@ -15,3 +15,7 @@ export const smartQuotes = (text: string) =>
             .replace(/'/g, "\u2019"),
     )
     .join("");
+
+/** Paragraphs of a text field: a blank line starts a new one. */
+export const paragraphs = (text: string): string[] =>
+  text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);

@@ -1,4 +1,5 @@
 ---
+import { paragraphs } from "../lib/typography";
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import FlipMosaic from "../components/FlipMosaic.astro";
@@ -34,7 +35,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
 
       <section class="hero">
         <h1>{site.home.headline}</h1>
-        <p>{site.home.intro}</p>
+        {paragraphs(site.home.intro).map((p) => <p>{p}</p>)}
       </section>
 
       <div class="bento">
@@ -78,7 +79,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
         </a>
 
         <div id="about" class="tile about">
-          <p>{site.home.about}</p>
+          {paragraphs(site.home.about).map((p) => <p>{p}</p>)}
           <div class="links">
             <a class="btn btn--tile" style="--c: var(--qa)" href={site.github}><span class="btn__cell"><Icon name="code" /></span>GitHub</a>
             <a class="btn btn--tile" style="--c: var(--ex)" href="/rss.xml"><span class="btn__cell"><Icon name="rss" /></span>RSS</a>
@@ -111,7 +112,8 @@ const rain = Array.from({ length: 12 }, (_, i) => {
 
   .hero { padding: 56px 0 40px; display: flex; flex-direction: column; gap: 16px; }
   h1 { margin: 0; font-size: clamp(44px, 6.5vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; max-width: 900px; }
-  .hero p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 560px; }
+  .hero p { margin: 0; font-size: 18px; line-height: 1.6; color: #c8d0f0; max-width: 560px; }
+  .hero p + p { margin-top: 12px; }
 
   .bento { display: flex; flex-wrap: wrap; gap: 16px; }
   .tile { position: relative; overflow: hidden; border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; transition: transform 0.2s ease; }
@@ -125,7 +127,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
   .qa .title { font-size: 36px; }
   .qa .chip { background: var(--qa); color: var(--qa-bg); }
   .qa .meta { color: #b4bac2; }
-  .rain { position: absolute; inset: 0; display: flex; gap: 18px; padding: 16px; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: var(--qa); opacity: 0.3; overflow: hidden; }
+  .rain { position: absolute; inset: 0; display: flex; gap: 18px; padding: 16px; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: var(--qa); opacity: 0.3; overflow: hidden; mask-image: linear-gradient(180deg, #000 0 30%, transparent 72%); }
   .rain span { flex: 1; white-space: pre; }
   .fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, var(--qa-bg) 85%); }
 
