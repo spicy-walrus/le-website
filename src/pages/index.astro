@@ -6,6 +6,7 @@ import PostFinder from "../components/PostFinder.svelte";
 import Icon from "../components/Icon.astro";
 import SiteNav from "../components/SiteNav.astro";
 import { site } from "../lib/site";
+import FooterLinks from "../components/FooterLinks.astro";
 import { formatDate, newestFirst, postText, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst(await getCollection("blog"));
@@ -95,7 +96,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
         <PostFinder client:visible posts={list} />
       </section>
 
-      <footer><span>© {new Date().getFullYear()} {site.name}</span><span>Built with Astro · hosted on Netlify</span></footer>
+      <footer><span>© {new Date().getFullYear()} {site.name} · Built with Astro · hosted on Netlify</span><FooterLinks variant="tile" color="var(--qa)" /></footer>
     </div>
   </div>
 </Base>
@@ -151,7 +152,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
   .latest { margin-top: 64px; display: flex; flex-direction: column; gap: 18px; }
   h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
 
-  footer { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
 
   /* Hover: motion inside each card */
   .qa:hover .rain span { animation: fall var(--d) linear infinite; }

@@ -10,6 +10,7 @@ import type { CollectionEntry } from "astro:content";
 import Base from "./Base.astro";
 import Icon from "../components/Icon.astro";
 import SiteNav from "../components/SiteNav.astro";
+import FooterLinks from "../components/FooterLinks.astro";
 import { site } from "../lib/site";
 import { formatDate } from "../lib/posts";
 
@@ -57,7 +58,7 @@ const stars = [
 
           <slot name="after" />
 
-          <footer><span>© {new Date().getUTCFullYear()} {site.name} · Astro &amp; Netlify</span><a class="btn btn--deco btn--sm" href="/"><Icon name="back" size={16} /><span>Back home</span></a></footer>
+          <footer><span>© {new Date().getUTCFullYear()} {site.name} · Astro &amp; Netlify</span><FooterLinks variant="deco" /><a class="btn btn--deco btn--sm" href="/"><Icon name="back" size={16} /><span>Back home</span></a></footer>
         </div>
       </div>
     </div>

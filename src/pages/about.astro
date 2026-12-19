@@ -110,15 +110,15 @@ const stars = Array.from({ length: 22 }, (_, i) => ({ x: (i * 37 + 11) % 100, y:
         </ol>
       </section>
 
-      <section class="signs" aria-label="Elsewhere">
+      <footer class="signs">
         <p class="px">Signposts →</p>
         <div class="row">
-          <a class="sign" href={site.github}>→ GitHub</a>
+          <a class="sign" href={site.github} rel="me noopener" target="_blank">→ GitHub</a>
+          {site.linkedin && <a class="sign" href={site.linkedin} rel="me noopener" target="_blank">→ LinkedIn</a>}
           <a class="sign" href="/rss.xml">→ RSS</a>
         </div>
-      </section>
-
-      <footer class="px"><span>© {new Date().getUTCFullYear()} {site.name}</span><span>To be continued…</span></footer>
+        <p class="px small">© {new Date().getUTCFullYear()} {site.name} · To be continued…</p>
+      </footer>
     </main>
   </div>
 </Base>
@@ -200,7 +200,7 @@ const stars = Array.from({ length: 22 }, (_, i) => ({ x: (i * 37 + 11) % 100, y:
   .sign:active { transform: translateY(8px); box-shadow: 0 0 0 #4a2f1d; }
   .sign:focus-visible { outline: 4px solid #ffe066; outline-offset: 4px; }
 
-  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 9px; color: #c9b3dd; }
+  .signs .small { flex-basis: 100%; font-size: 9px; color: #c9b3dd; }
 
   @media (max-width: 700px) {
     .stage-top { min-height: 700px; }

@@ -64,7 +64,7 @@ test.describe("with motion allowed", () => {
 
   test("Existence: stamp buttons tilt on hover", async ({ page }) => {
     await page.goto("/blog/eleven-thousand-years/");
-    const back = page.locator("footer a.btn--stamp");
+    const back = page.locator("footer a.btn--stamp", { hasText: "Back home" });
     expect(await style(back, "transform")).toBe("none");
     await back.hover();
     await expect.poll(() => style(back, "transform")).not.toBe("none");
@@ -72,7 +72,7 @@ test.describe("with motion allowed", () => {
 
   test("Tirades: deco buttons get the silver sheen on hover", async ({ page }) => {
     await page.goto("/blog/bug-nobody-files/");
-    const back = page.locator("footer a.btn--deco");
+    const back = page.locator("footer a.btn--deco", { hasText: "Back home" });
     await back.hover();
     await expect.poll(() => anim(back)).toBe("btn-sheen, btn-halo");
   });

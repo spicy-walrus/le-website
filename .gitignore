@@ -19,6 +19,7 @@ id_rsa*
 # Dependencies and build output
 node_modules
 dist
+dist-test
 .astro
 target
 .netlify

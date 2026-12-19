@@ -20,6 +20,7 @@ collections:
           - { name: name, label: Your name, widget: string, hint: "Shown in every header and footer. QA pages show it as a shell handle." }
           - { name: description, label: Site description, widget: text, hint: "For search engines and link previews." }
           - { name: github, label: GitHub link, widget: string }
+          - { name: linkedin, label: LinkedIn link, widget: string, required: false, hint: "Full profile address. The LinkedIn button appears in every footer once this is set." }
           - name: home
             label: Home page
             widget: object

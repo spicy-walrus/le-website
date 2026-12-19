@@ -17,5 +17,6 @@ export default defineConfig({
     { name: "phone", use: { ...devices["Pixel 7"] } },
   ],
   // Tiny static server over dist/, like Netlify (astro preview backgrounds itself when not in a terminal).
-  webServer: { command: "node e2e/serve.mjs 4321", url: "http://localhost:4321", reuseExistingServer: !process.env.CI },
+  // Builds the site from the test fixtures (not the real content) into dist-test, then serves it.
+  webServer: { command: "pnpm build:test && node e2e/serve.mjs 4321 dist-test", url: "http://localhost:4321", reuseExistingServer: !process.env.CI, timeout: 180_000 },
 });

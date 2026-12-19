@@ -1,4 +1,4 @@
-import site from "../src/data/site.json" with { type: "json" };
+import site from "./fixtures/site.json" with { type: "json" };
 import { expect, test } from "@playwright/test";
 
 const TOPICS = [
@@ -48,3 +48,12 @@ test("the editor page and its config are served", async ({ page, request }) => {
   await page.goto("/admin/");
   await expect(page.locator('script[src*="@sveltia/cms@"]')).toHaveCount(1);
 });
+
+for (const path of ["/", "/about/", "/qa/", "/existence/", "/tirades/", "/blog/fault-proxy/", "/blog/eleven-thousand-years/", "/blog/bug-nobody-files/"]) {
+  test(`the footer on ${path} links to GitHub and LinkedIn from Site settings`, async ({ page }) => {
+    await page.goto(path);
+    const footer = page.locator("footer");
+    await expect(footer.getByRole("link", { name: /github/i })).toHaveAttribute("href", site.github);
+    await expect(footer.getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", site.linkedin);
+  });
+}
