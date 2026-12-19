@@ -200,12 +200,12 @@ importers:
       '@astrojs/svelte':
         specifier: ^9.1.7
         version: 9.1.7(astro@7.5.2(@netlify/blobs@11.1.14(supports-color@7.2.0))(@typescript-eslint/types@8.76.0)(esbuild@0.28.1)(yaml@2.9.1))(esbuild@0.28.1)(svelte@5.61.1(@typescript-eslint/types@8.76.0))(typescript@6.0.3)(yaml@2.9.1)
-      '@fontsource-variable/geist':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@fontsource-variable/geist-mono':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/allo':
+        specifier: ^5.2.2
+        version: 5.2.2
       '@fontsource/playfair-display':
         specifier: ^5.3.1
         version: 5.3.1
@@ -688,8 +688,8 @@ packages:
   '@fontsource-variable/geist-mono@5.3.1':
     resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
 
-  '@fontsource-variable/geist@5.3.1':
-    resolution: {integrity: sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w==}
+  '@fontsource/allo@5.2.2':
+    resolution: {integrity: sha512-3eL+tUMoKwSiTuPyZ66MykcEoZfN87iDczIUOBuBVML2Zfh6phD95SUqXQ4pr2VAVtRXkqA7uCY+FMykIklYfQ==}
 
   '@fontsource/playfair-display@5.3.1':
     resolution: {integrity: sha512-PiMKXAJBm2zIICOFnOMVF/RR4i3ebwyrS/YSMq6w1qLEkQchKAJjHuDG73ikB0VPQ5yZk/h2K6tUxX+oFrubiQ==}
@@ -4693,7 +4693,7 @@ snapshots:
 
   '@fontsource-variable/geist-mono@5.3.1': {}
 
-  '@fontsource-variable/geist@5.3.1': {}
+  '@fontsource/allo@5.2.2': {}
 
   '@fontsource/playfair-display@5.3.1': {}
 
