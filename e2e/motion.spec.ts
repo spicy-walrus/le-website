@@ -1,0 +1,94 @@
+import { expect, test, type Locator } from "@playwright/test";
+
+// Hover motion is a mouse thing; phones don't hover.
+test.skip(({ isMobile }) => isMobile, "hover only");
+
+const anim = (el: Locator, pseudo?: string) => el.evaluate((e, p) => getComputedStyle(e, p).animationName, pseudo ?? null);
+const style = (el: Locator, prop: string) => el.evaluate((e, p) => getComputedStyle(e).getPropertyValue(p), prop);
+const away = (page: import("@playwright/test").Page) => page.mouse.move(0, 0);
+
+test.describe("with motion allowed", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("the mosaic background runs", async ({ page }) => {
+    await page.goto("/");
+    expect(await anim(page.locator(".mosaic .tile").first())).toBe("flip");
+  });
+
+  const CARDS = [
+    { card: "a.tile.qa", inner: ".rain span", name: "fall" },
+    { card: "a.tile.ex", inner: ".route", name: "march" },
+    { card: "a.tile.ex", inner: "circle", name: "bob" },
+    { card: "a.tile.tt", inner: ".rays", name: "spin" },
+    { card: ".tile.visits", inner: ".live", name: "live" },
+  ];
+  for (const c of CARDS) {
+    test(`hovering ${c.card} starts its ${c.name} motion, leaving stops it`, async ({ page }) => {
+      await page.goto("/");
+      const inner = page.locator(c.card).locator(c.inner).first();
+      expect(await anim(inner)).toBe("none");
+      await page.locator(c.card).hover();
+      await expect.poll(() => anim(inner)).toBe(c.name);
+      await away(page);
+      await expect.poll(() => anim(inner)).toBe("none");
+    });
+  }
+
+  test("a post card's edge gets a running trace line on hover", async ({ page }) => {
+    await page.goto("/");
+    const rect = page.locator("a.tile.qa .trace rect");
+    expect(await style(rect, "opacity")).toBe("0");
+    await page.locator("a.tile.qa").hover();
+    await expect.poll(() => style(rect, "opacity")).toBe("1");
+    expect(await anim(rect)).toBe("trace");
+  });
+
+  test("home buttons and tabs: tile cell flips and the pulse ring runs", async ({ page }) => {
+    await page.goto("/");
+    const github = page.locator("#about a.btn--tile").first();
+    await github.hover();
+    await expect.poll(() => anim(github, "::after")).toBe("btn-ring");
+    expect(await anim(github.locator(".btn__cell"))).toBe("btn-flip");
+    const tab = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "QA", exact: true });
+    await tab.hover();
+    await expect.poll(() => anim(tab.locator(".tab__cell"))).toBe("btn-flip");
+  });
+
+  test("QA: terminal buttons glow and the current tab's cursor blinks", async ({ page }) => {
+    await page.goto("/blog/fault-proxy/");
+    const btn = page.locator(".repo a.btn--term");
+    await btn.hover();
+    await expect.poll(() => anim(btn)).toBe("btn-glow");
+    expect(await anim(page.locator('.tab--qa[aria-current="page"]'), "::after")).toBe("blink");
+  });
+
+  test("Existence: stamp buttons tilt on hover", async ({ page }) => {
+    await page.goto("/blog/eleven-thousand-years/");
+    const back = page.locator("footer a.btn--stamp");
+    expect(await style(back, "transform")).toBe("none");
+    await back.hover();
+    await expect.poll(() => style(back, "transform")).not.toBe("none");
+  });
+
+  test("Tirades: deco buttons get the silver sheen on hover", async ({ page }) => {
+    await page.goto("/blog/bug-nobody-files/");
+    const back = page.locator("footer a.btn--deco");
+    await back.hover();
+    await expect.poll(() => anim(back)).toBe("btn-sheen, btn-halo");
+  });
+});
+
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("the background and hover motion stay still", async ({ page }) => {
+    await page.goto("/");
+    expect(await anim(page.locator(".mosaic .tile").first())).toBe("none");
+    await page.locator("a.tile.qa").hover();
+    expect(await anim(page.locator("a.tile.qa .rain span").first())).toBe("none");
+    expect(await anim(page.locator("a.tile.qa .trace rect"))).toBe("none");
+    const github = page.locator("#about a.btn--tile").first();
+    await github.hover();
+    expect(await anim(github, "::after")).toBe("none");
+  });
+});

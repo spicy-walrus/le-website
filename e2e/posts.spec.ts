@@ -5,6 +5,10 @@ test("QA code tabs switch between the rules file and the terminal", async ({ pag
   await page.goto("/blog/fault-proxy/");
   const tabs = page.getByRole("tablist", { name: "Code samples" });
   await expect(page.getByText("[[rule]]").first()).toBeVisible();
+  // Layout guard: the tabs sit above the code (a global .tabs rule once laid them side by side).
+  const tabsBox = (await tabs.boundingBox())!;
+  const codeBox = (await page.locator("[data-codetabs] pre").first().boundingBox())!;
+  expect(tabsBox.y + tabsBox.height).toBeLessThanOrEqual(codeBox.y + 1);
   await tabs.getByRole("tab", { name: "terminal" }).click();
   await expect(tabs.getByRole("tab", { name: "terminal" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("listening on 127.0.0.1:9091")).toBeVisible();

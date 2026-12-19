@@ -8,7 +8,8 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: "http://localhost:4321", reducedMotion: "reduce", trace: "retain-on-failure" },
-  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
+  // A small absolute budget: a percentage of a full page let a whole name change through.
+  expect: { toHaveScreenshot: { maxDiffPixels: 50 } },
   // Screenshot baselines are made in the Playwright Linux image (pnpm e2e:update), so they are only compared on Linux.
   snapshotPathTemplate: "{testDir}/__screenshots__/{projectName}/{arg}{ext}",
   projects: [
