@@ -24,7 +24,7 @@
     }
   },
   "about": {
-    "kicker": "Stage 4 · Dusk run",
+    "kicker": "Stage 4 · {time} run",
     "headline": "Still running. Still testing.",
     "intro": "I’m The Jacob Reynolds. I break software for a living and wander around old ruins when I can.",
     "bio": "Four stages so far, from Suffolk to the bottom of the world. Hit a block to jump into a topic.",

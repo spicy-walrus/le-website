@@ -5,6 +5,7 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import SiteNav from "../components/SiteNav.astro";
 import { site } from "../lib/site";
+import { heightAt, pickSky, skyCss } from "../lib/scene";
 
 const about = site.about;
 const posts = await getCollection("blog");
@@ -34,22 +35,43 @@ const sun = Array.from({ length: R * 2 }, (_, i) => {
   return { y: i, x: R - half, w: half * 2 };
 }).filter((row) => !(row.y > R && row.y % 3 === 0));
 
-// Fixed star positions so builds are stable.
+// A pixel crescent moon for the night sky: a disc minus an offset disc.
+const moon = Array.from({ length: 16 }, (_, y) => Array.from({ length: 16 }, (_, x) => ({ x, y })))
+  .flat()
+  .filter(({ x, y }) => (x - 7.5) ** 2 + (y - 7.5) ** 2 < 64 && (x - 11) ** 2 + (y - 5.5) ** 2 >= 49);
+
+// Fixed positions so builds are stable: stars, wind streaks (steady and gust-only) and leaves.
 const stars = Array.from({ length: 22 }, (_, i) => ({ x: (i * 37 + 11) % 100, y: (i * 53 + 7) % 34, d: ((i * 7) % 10) / 4 }));
+const streaks = Array.from({ length: 36 }, (_, i) => ({
+  y: 18 + ((i * 29) % 64), x: (i * 47) % 100, w: 18 + ((i * 13) % 5) * 10, h: i % 4 === 0 ? 4 : 2,
+  dur: 0.7 + ((i * 7) % 9) / 10, delay: ((i * 11) % 17) / 10, gust: i % 3 === 0,
+}));
+const leaves = Array.from({ length: 7 }, (_, i) => ({ y: 30 + ((i * 17) % 50), dur: 2.4 + (i % 3) * 0.7, delay: i * 0.9, c: ["#e07a3a", "#c9a33a", "#7fb04a"][i % 3] }));
+
+// Inlined so the sky is chosen before the first paint; without JavaScript the page stays at dusk.
+const skyScript = `document.currentScript.parentElement.dataset.sky=(${pickSky.toString()})(new Date().getHours(),new URLSearchParams(location.search).get("sky"));`;
+const kicker = about.kicker.split("{time}");
 ---
 <Base title="About" description={`${about.intro} ${about.bio}`}>
-  <div class="about-page">
+  <style is:inline set:html={skyCss()}></style>
+  <div class="about-page" data-sky="dusk">
+    <script is:inline set:html={skyScript}></script>
     <div class="stage-top">
     <div class="scene" aria-hidden="true">
       {stars.map((s) => <span class="star" style={`left:${s.x}%;top:${s.y}%;animation-delay:-${s.d}s`}></span>)}
       <svg class="sun" viewBox={`0 0 ${R * 2} ${R * 2}`} shape-rendering="crispEdges">
         {sun.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" />)}
       </svg>
+      <svg class="moon" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        {moon.map((c) => <rect x={c.x} y={c.y} width="1" height="1" />)}
+      </svg>
       <span class="cloud c1"></span><span class="cloud c2"></span>
       <div class="layer far"></div>
       <div class="layer mid"></div>
+      {streaks.map((s) => <span class:list={["streak", { gusty: s.gust }]} style={`top:${s.y}%;left:${s.x}%;width:${s.w}px;height:${s.h}px;animation-duration:${s.dur}s;animation-delay:-${s.delay}s`}></span>)}
+      {leaves.map((l) => <span class="leaf" style={`top:${l.y}%;background:${l.c};animation-duration:${l.dur}s;animation-delay:-${l.delay}s`}></span>)}
       <div class="layer ground"></div>
-      <svg class="runner" viewBox="0 0 8 12" shape-rendering="crispEdges">
+      <svg class="runner" style={`bottom:${heightAt(180)}px`} viewBox="0 0 8 12" shape-rendering="crispEdges">
         {body.map((c) => <rect x={c.x} y={c.y} width="1" height="1" fill={c.fill} />)}
         {frames.map((f, i) => <g class={`frame f${i}`}>{f.map((c) => <rect x={c.x} y={c.y} width="1" height="1" fill={c.fill} />)}</g>)}
       </svg>
@@ -61,7 +83,7 @@ const stars = Array.from({ length: 22 }, (_, i) => ({ x: (i * 37 + 11) % 100, y:
         <SiteNav theme="about" current="about" />
       </header>
       <section class="hero">
-        <p class="px kicker">{about.kicker}</p>
+        <p class="px kicker">{kicker.map((part, i) => <>{i > 0 && <span class="sky-word"></span>}{part}</>)}</p>
         <h1 class="px">{about.headline}</h1>
       </section>
     </div>
@@ -123,6 +145,58 @@ const stars = Array.from({ length: 22 }, (_, i) => ({ x: (i * 37 + 11) % 100, y:
   </div>
 </Base>
 
+<script>
+  import { COL, heightAt } from "../lib/scene";
+
+  // Drives the scene: the world scrolls past the runner, he follows the hills, and gusts of wind slow
+  // everything down and push him back. Reduced motion keeps the still CSS scene.
+  const page = document.querySelector<HTMLElement>(".about-page");
+  const scene = page?.querySelector<HTMLElement>(".scene");
+  if (page && scene && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const [far, mid, ground] = [".far", ".mid", ".ground"].map((s) => scene.querySelector<HTMLElement>(s)!);
+    const runner = scene.querySelector<SVGElement>(".runner")!;
+    const [f0, f1] = [".f0", ".f1"].map((s) => runner.querySelector<SVGGElement>(s)!);
+    const holdGust = new URLSearchParams(location.search).has("gust"); // ?gust: a gust that never ends (tests, demos)
+    page.classList.add("js-scene");
+
+    const BASE_SPEED = 80; // px per second on flat ground with no wind
+    let x = 0, gust = 0, target = 0, last = performance.now();
+    let nextGust = last + 2500 + Math.random() * 3000, gustEnds = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (holdGust) target = 1;
+      else if (now > nextGust) {
+        target = 1;
+        gustEnds = now + 1200 + Math.random() * 1500;
+        nextGust = gustEnds + 4000 + Math.random() * 5000;
+      } else if (now > gustEnds) target = 0;
+      gust += (target - gust) * Math.min(1, dt * (target > gust ? 2.5 : 1.2)); // gusts build fast, die off slowly
+      scene.classList.toggle("gusting", gust > 0.3);
+
+      const at = x + runner.getBoundingClientRect().left - scene.getBoundingClientRect().left + runner.clientWidth / 2;
+      const h = heightAt(at);
+      const slope = (heightAt(at + COL) - h) / COL; // > 0 means uphill
+      const speed = BASE_SPEED * (1 - 0.8 * gust) * Math.min(1.4, Math.max(0.45, 1 - slope * 1.5));
+      x += speed * dt;
+
+      ground.style.backgroundPositionX = `${-x}px`;
+      mid.style.backgroundPositionX = `${-x * 0.29}px`;
+      far.style.backgroundPositionX = `${-x * 0.13}px`;
+
+      const step = Math.floor(x / 14) % 2; // legs move with distance, so they slow down with him
+      f0.style.opacity = step ? "0" : "1";
+      f1.style.opacity = step ? "1" : "0";
+      runner.style.bottom = `${h}px`;
+      runner.style.translate = `${-30 * gust}px ${step ? -4 : 0}px`;
+      runner.style.rotate = `${6 + 12 * gust}deg`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>
+
 <style>
   :global(body) { background: #241734; }
   .about-page { --ink: #0d0a14; --cream: #ffe9c7; position: relative; min-height: 100vh; background: #241734; color: var(--cream); font: 26px/1.15 "VT323", monospace; overflow-x: hidden; }
@@ -131,20 +205,38 @@ const stars = Array.from({ length: 22 }, (_, i) => ({ x: (i * 37 + 11) % 100, y:
 
   /* Scene: stepped dusk sky, stars, sun, clouds and three parallax layers */
   .stage-top { position: relative; min-height: 560px; }
-  .scene { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #241734 0 18%, #4b2a5e 18% 34%, #8a3b6b 34% 50%, #d6546b 50% 64%, #ff8a5b 64% 78%, #ffc078 78% 100%); }
-  .star { position: absolute; width: 4px; height: 4px; background: #fff3d6; animation: twinkle 2.5s steps(2) infinite; }
-  @keyframes twinkle { 50% { opacity: 0.2; } }
-  .sun { position: absolute; left: 62%; bottom: 130px; width: 200px; height: 200px; fill: #ffe066; filter: drop-shadow(0 0 18px rgba(255, 224, 102, 0.45)); }
-  .cloud { position: absolute; height: 16px; background: #ffd6e0; box-shadow: 24px -12px 0 #ffd6e0, 48px 0 0 #ffd6e0; animation: drift 70s linear infinite; }
+  .scene { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, var(--b1) 0 18%, var(--b2) 18% 34%, var(--b3) 34% 50%, var(--b4) 50% 64%, var(--b5) 64% 78%, var(--b6) 78% 100%); }
+  .sky-word::after { content: "Dusk"; }
+  [data-sky="dawn"] .sky-word::after { content: "Dawn"; }
+  [data-sky="day"] .sky-word::after { content: "Day"; }
+  [data-sky="night"] .sky-word::after { content: "Night"; }
+  .star { position: absolute; width: 4px; height: 4px; background: #fff3d6; opacity: var(--stars); animation: twinkle 2.5s steps(2) infinite; }
+  @keyframes twinkle { 50% { opacity: calc(var(--stars) * 0.2); } }
+  .sun { position: absolute; left: 62%; bottom: 130px; width: 200px; height: 200px; fill: var(--sun); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--sun) 45%, transparent)); }
+  [data-sky="dawn"] .sun { left: 16%; bottom: 120px; }
+  [data-sky="day"] .sun { left: 70%; bottom: 300px; width: 150px; height: 150px; }
+  .moon { display: none; position: absolute; left: 70%; bottom: 330px; width: 112px; height: 112px; fill: var(--sun); filter: drop-shadow(0 0 14px rgba(232, 236, 255, 0.35)); }
+  [data-sky="night"] .moon { display: block; }
+  [data-sky="night"] .sun { display: none; }
+  .cloud { position: absolute; height: 16px; background: var(--cloud); box-shadow: 24px -12px 0 var(--cloud), 48px 0 0 var(--cloud); animation: drift 70s linear infinite; }
   .c1 { top: 110px; width: 96px; }
   .c2 { top: 190px; width: 64px; animation-duration: 95s; animation-delay: -40s; opacity: 0.8; }
   @keyframes drift { from { transform: translateX(-160px); } to { transform: translateX(110vw); } }
   .layer { position: absolute; left: 0; right: 0; background-repeat: repeat-x; animation: par linear infinite; }
   @keyframes par { to { background-position-x: -640px; } }
-  .far { bottom: 150px; height: 120px; animation-duration: 60s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='120' shape-rendering='crispEdges'%3E%3Cpath d='M0 120V80h40V60h40V40h40V20h40v20h40v30h40V50h40V30h40V10h40v20h40v30h40V40h40v40h40v20h40v20z' fill='%235b3a6e'/%3E%3C/svg%3E"); }
-  .mid { bottom: 70px; height: 110px; animation-duration: 28s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='110' shape-rendering='crispEdges'%3E%3Cpath d='M0 110V70h20V50h20v20h60V40h10V10h20v30h10v30h60V60h40V30h10V0h10v30h10v30h80V50h30V20h20v30h30v20h80V40h20v30h120v40z' fill='%233a2350'/%3E%3C/svg%3E"); }
-  .ground { bottom: 0; height: 72px; animation-duration: 9s; background-color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='72' shape-rendering='crispEdges'%3E%3Crect width='640' height='16' fill='%233d7a6a'/%3E%3Crect y='16' width='640' height='56' fill='%235c3a2a'/%3E%3Cpath d='M0 32h640M0 52h640M40 16v16M120 16v16M200 16v16M280 16v16M360 16v16M440 16v16M520 16v16M600 16v16M80 32v20M160 32v20M240 32v20M320 32v20M400 32v20M480 32v20M560 32v20' stroke='%230d0a14' stroke-width='4'/%3E%3C/svg%3E"); }
-  .runner { position: absolute; left: 14%; bottom: 72px; width: 56px; height: 84px; animation: bob 0.3s steps(2) infinite; }
+  .far { bottom: 150px; height: 120px; animation-duration: 60s; background-image: var(--far); }
+  .mid { bottom: 70px; height: 110px; animation-duration: 28s; background-image: var(--mid); }
+  .ground { bottom: 0; height: 120px; animation-duration: 9s; background-image: var(--ground); }
+  .runner { position: absolute; left: 14%; width: 56px; height: 84px; transform-origin: 50% 100%; rotate: 6deg; animation: bob 0.3s steps(2) infinite; }
+  /* A constant headwind (streaks and leaves blow right to left); gust-only streaks fade in during gusts. */
+  .streak { position: absolute; background: var(--wind); animation: blow 1s linear infinite; }
+  .gusty { opacity: 0; transition: opacity 0.4s; }
+  .gusting .gusty { opacity: 1; }
+  @keyframes blow { from { transform: translateX(60vw); } to { transform: translateX(-80vw); } }
+  .leaf { position: absolute; left: 100%; width: 8px; height: 8px; animation: tumble 3s steps(24) infinite; }
+  @keyframes tumble { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-60vw, 40px) rotate(360deg); } 100% { transform: translate(-115vw, -10px) rotate(720deg); } }
+  /* With the script running, it drives the ground, layers and runner itself. */
+  .js-scene .layer, .js-scene .runner, .js-scene .frame { animation: none; }
   .frame { animation: legs 0.3s steps(1) infinite; }
   .f1 { animation-delay: -0.15s; }
   @keyframes legs { 50% { opacity: 0; } }
@@ -207,6 +299,8 @@ const stars = Array.from({ length: 22 }, (_, i) => ({ x: (i * 37 + 11) % 100, y:
     .far { bottom: 130px; height: 80px; background-size: 640px 80px; }
     .mid { bottom: 60px; height: 90px; background-size: 640px 90px; }
     .runner { left: 8%; }
+    [data-sky="day"] .sun { bottom: 210px; width: 110px; height: 110px; }
+    .moon { bottom: 210px; width: 80px; height: 80px; }
     .sun { left: 58%; width: 140px; height: 140px; }
     h1 { font-size: 20px; }
     .blk { width: calc(50% - 11px); }
