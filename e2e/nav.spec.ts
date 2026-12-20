@@ -46,7 +46,9 @@ test("the editor page and its config are served", async ({ page, request }) => {
   expect(config.ok()).toBe(true);
   expect(await config.text()).toContain("repo: spicy-walrus/le-website");
   await page.goto("/admin/");
-  await expect(page.locator('script[src*="@sveltia/cms@"]')).toHaveCount(1);
+  await expect(page.locator('script[src*="@sveltia/cms@"]')).toHaveAttribute("integrity", /^sha384-/);
+  // The hash matches the pinned file, so the browser runs it (a wrong hash blocks it). Needs the network.
+  await page.waitForFunction(() => "CMS" in window, null, { timeout: 20_000 });
 });
 
 for (const path of ["/", "/about/", "/qa/", "/existence/", "/tirades/", "/blog/fault-proxy/", "/blog/eleven-thousand-years/", "/blog/bug-nobody-files/"]) {

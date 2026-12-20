@@ -139,6 +139,7 @@ collections:
               - name: layers
                 label: Layers, top to bottom
                 widget: list
+                min: 1
                 fields:
                   - { name: name, label: Name, widget: string }
                   - { name: date, label: Date, widget: string }
@@ -153,7 +154,7 @@ collections:
                 widget: list
                 fields:
                   - { name: image, label: Image, widget: image, required: false }
-                  - { name: alt, label: Alt text, widget: string, required: false }
+                  - { name: alt, label: Alt text, widget: string, required: false, hint: "Needed when there is an image: what it shows, for screen readers." }
                   - { name: caption, label: Handwritten caption, widget: string }
           - name: argument
             label: Argument box (tirades)
@@ -223,6 +224,7 @@ collections:
           - name: days
             label: Day-by-day tabs
             widget: list
+            min: 1
             fields:
               - { name: tab, label: Tab, widget: string }
               - { name: place, label: Place, widget: string }

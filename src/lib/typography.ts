@@ -1,10 +1,13 @@
 /**
  * Straight quotes to curly ones, like Astro's Markdown (smartypants) does for post bodies.
- * Leaves `inline code` alone.
+ * Runs on Markdown source, so it leaves alone what isn't prose: `inline code`, a link's `](address "title")`
+ * (one level of brackets inside, as in Wikipedia addresses) and HTML tags or <autolinks>.
  */
+const NOT_PROSE = /(`[^`]*`|\]\((?:[^()]|\([^()]*\))*\)|<[^>\s][^>]*>)/;
+
 export const smartQuotes = (text: string) =>
   text
-    .split(/(`[^`]*`)/)
+    .split(NOT_PROSE)
     .map((part, i) =>
       i % 2
         ? part

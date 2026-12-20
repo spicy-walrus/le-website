@@ -19,7 +19,7 @@ const trip = z.object({
   stops: z.array(z.string()),
   stats: z.array(z.object({ label: z.string(), value: z.string() })),
   site: z.object({ name: z.string(), lines: z.array(z.string()) }),
-  days: z.array(z.object({ tab: z.string(), place: z.string(), title: z.string(), text: z.string(), tip: z.string() })),
+  days: z.array(z.object({ tab: z.string(), place: z.string(), title: z.string(), text: z.string(), tip: z.string() })).min(1),
   packing: z.array(z.string()),
   next: z.array(z.object({ name: z.string(), where: z.string(), note: z.string() })),
 });

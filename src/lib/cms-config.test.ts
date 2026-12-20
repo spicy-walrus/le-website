@@ -40,6 +40,18 @@ describe("what the CMS saves", () => {
   });
 });
 
+describe("blocks the site can't render are refused at build time", () => {
+  it("needs at least one layer, and alt text for a photo that has an image", async () => {
+    const { block } = await import("./blocks");
+    expect(block.safeParse({ type: "layers", layers: [] }).success).toBe(false);
+    const photo = (p: object) => block.safeParse({ type: "photos", photos: [{ caption: "c", ...p }] }).success;
+    expect(photo({ image: "/images/uploads/a.jpg" })).toBe(false);
+    expect(photo({ image: "/images/uploads/a.jpg", alt: "  " })).toBe(false);
+    expect(photo({ image: "/images/uploads/a.jpg", alt: "A stone pillar" })).toBe(true);
+    expect(photo({})).toBe(true); // no image yet: the "photo to come" slot
+  });
+});
+
 describe("Site settings form matches the site schema", () => {
   it("edits src/data/site.json with exactly the schema's fields, at every level", async () => {
     const { siteSchema } = await import("./site");

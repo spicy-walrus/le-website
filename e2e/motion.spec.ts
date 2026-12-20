@@ -103,6 +103,21 @@ test.describe("with motion allowed", () => {
     expect(await runner.evaluate((r) => (r as SVGElement).style.translate)).toMatch(/^-2\d/);
   });
 
+  test("About: the scene stops while it is scrolled out of view, and carries on when it is back", async ({ page }) => {
+    const ground = page.locator(".scene .ground");
+    const at = () => ground.evaluate((g) => parseFloat((g as HTMLElement).style.backgroundPositionX || "0"));
+    await page.goto("/about/?sky=dusk");
+    await page.waitForTimeout(300);
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    await expect(page.locator(".scene")).not.toBeInViewport();
+    await page.waitForTimeout(200);
+    const parked = await at();
+    await page.waitForTimeout(500);
+    expect(await at()).toBe(parked);
+    await page.locator(".scene").scrollIntoViewIfNeeded();
+    await expect.poll(at).not.toBe(parked);
+  });
+
   test("About: blocks bump and pop a gem, tabs hop", async ({ page }) => {
     await page.goto("/about/");
     const blk = page.locator("a.blk").first();

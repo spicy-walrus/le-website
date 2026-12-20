@@ -7,7 +7,9 @@
     <title>le website · editor</title>
   </head>
   <body>
-    <!-- Sveltia CMS: edits posts in GitHub; reads ./config.yml. Pinned version. -->
-    <script src="https://unpkg.com/@sveltia/cms@5.11.0/dist/sveltia-cms.js"></script>
+    <!-- Sveltia CMS: edits posts in GitHub; reads ./config.yml. Pinned version, and its hash: this page holds a GitHub
+         token that can write to the repo, so a changed file on the CDN must not run. New version = new hash:
+         curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A -->
+    <script src="https://unpkg.com/@sveltia/cms@5.11.0/dist/sveltia-cms.js" integrity="sha384-lvueH2Qq3wYqRnw9MGtyYNjfsp52NaQJvOnizAHQimrdy2gAzha5ATSRIKya9u8f" crossorigin="anonymous"></script>
   </body>
 </html>

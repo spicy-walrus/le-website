@@ -25,6 +25,7 @@ const LAYER_TONES = [["#ffe8a3", "#1b1a17"], ["#ffb547", "#1b1a17"], ["#ff7a59",
 const LAYER_HEIGHT = { small: 56, medium: 80, large: 120 };
 const TINTS = ["#cff3ee", "#dde3ff", "#ffe8a3"];
 let note = 0;
+let votes = 0;
 ---
 {blocks.map((b) => {
   switch (b.type) {
@@ -54,7 +55,7 @@ let note = 0;
       return <TestBar passed={b.passed} failed={b.failed} flaky={b.flaky} note={b.note} />;
     case "layers":
       return (
-        <LayerPicker client:visible start={Math.max(0, (b.start ?? 1) - 1)} layers={b.layers.map((l, i) => {
+        <LayerPicker client:visible start={Math.min(Math.max(0, (b.start ?? 1) - 1), b.layers.length - 1)} layers={b.layers.map((l, i) => {
           const [bg, fg] = LAYER_TONES[Math.min(i, LAYER_TONES.length - 1)];
           return { name: l.name, date: l.date, title: l.title, text: l.text, height: LAYER_HEIGHT[l.size], bg, fg };
         })} />
@@ -66,6 +67,7 @@ let note = 0;
     case "dialogue":
       return <Dialogue lines={b.lines.map((l) => [l.speaker, l.line] as [string, string])} />;
     case "vote":
-      return <Vote client:visible id={slug} options={b.options} />;
+      // The first poll keeps the post's own key, so picks saved before a post had two polls still show.
+      return <Vote client:visible id={votes++ === 0 ? slug : `${slug}-${votes}`} options={b.options} />;
   }
 })}

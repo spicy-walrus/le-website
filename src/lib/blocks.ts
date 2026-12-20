@@ -11,9 +11,14 @@ export const BLOCKS = {
   testbar: z.object({ passed: z.number(), failed: z.number(), flaky: z.number(), note: z.string().optional() }),
   layers: z.object({
     start: z.number().optional(),
-    layers: z.array(z.object({ name: z.string(), date: z.string(), title: z.string(), text: z.string(), size: z.enum(["small", "medium", "large"]).default("medium") })),
+    layers: z.array(z.object({ name: z.string(), date: z.string(), title: z.string(), text: z.string(), size: z.enum(["small", "medium", "large"]).default("medium") })).min(1),
   }),
-  photos: z.object({ photos: z.array(z.object({ image: z.string().optional(), alt: z.string().optional(), caption: z.string() })) }),
+  photos: z.object({
+    photos: z.array(
+      z.object({ image: z.string().optional(), alt: z.string().optional(), caption: z.string() })
+        .refine((p) => !p.image || p.alt?.trim(), { message: "a photo with an image needs alt text", path: ["alt"] }),
+    ),
+  }),
   argument: z.object({ premises: z.array(z.string()), conclusion: z.string() }),
   dialogue: z.object({ lines: z.array(z.object({ speaker: z.string(), line: z.string() })) }),
   vote: z.object({ options: z.array(z.string()) }),

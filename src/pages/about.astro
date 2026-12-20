@@ -164,7 +164,9 @@ const kicker = about.kicker.split("{time}");
     let x = 0, gust = 0, target = 0, last = performance.now();
     let nextGust = last + 2500 + Math.random() * 3000, gustEnds = 0;
 
+    let running = false; // only while the scene is on screen: each frame measures the layout
     const tick = (now: number) => {
+      if (!running) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (holdGust) target = 1;
@@ -194,7 +196,14 @@ const kicker = about.kicker.split("{time}");
       runner.style.rotate = `${6 + 12 * gust}deg`;
       requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === running) return;
+      running = entry.isIntersecting;
+      if (running) {
+        last = performance.now(); // no jump after a pause
+        requestAnimationFrame(tick);
+      }
+    }).observe(scene);
   }
 </script>
 

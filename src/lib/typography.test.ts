@@ -7,6 +7,14 @@ describe("smartQuotes", () => {
   it("curls apostrophes and single quotes", () => expect(smartQuotes("don't say 'never'")).toBe("don\u2019t say \u2018never\u2019"));
   it("opens a quote at the start of the text", () => expect(smartQuotes('"Filing a bug"')).toBe("\u201cFiling a bug\u201d"));
   it("leaves inline code alone", () => expect(smartQuotes("use `x = \"y\"` here")).toBe("use `x = \"y\"` here"));
+  it("leaves link addresses and titles alone, but curls the link text", () => {
+    expect(smartQuotes(`see ["the docs"](https://example.com/a "Docs page")`)).toBe(`see [\u201cthe docs\u201d](https://example.com/a "Docs page")`);
+    expect(smartQuotes("[O'Brien](https://en.wikipedia.org/wiki/Flann_O'Brien_(writer))")).toBe("[O\u2019Brien](https://en.wikipedia.org/wiki/Flann_O'Brien_(writer))");
+  });
+  it("leaves HTML tags and autolinks alone", () => {
+    expect(smartQuotes(`<a href="https://x.com">it's</a>`)).toBe(`<a href="https://x.com">it\u2019s</a>`);
+    expect(smartQuotes("<https://x.com/it's>")).toBe("<https://x.com/it's>");
+  });
 });
 
 describe("paragraphs", () => {
