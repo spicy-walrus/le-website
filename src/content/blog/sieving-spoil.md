@@ -9,9 +9,9 @@ commits: []
 trip: null
 ---
 
-Motorised line dog toy - was given one some months back after mentioning the beast has more energy than an 8 year old after snorting sugar.
+Motorised line dog toy - was given one some months back after mentioning the beast has more energy than an 8-year-old after snorting sugar.
 
-You setup the lines like a hunter setting a trap for a bear, finding the heaviest objects around to weigh down the anchors for each line: Chairs/Fans/Other beasts
+You set up the lines like a hunter setting a trap for a bear, finding the heaviest objects around to weigh down the anchors for each line: Chairs/Fans/Other beasts
 
 Once the motor is charged, you hook the line around each anchor, remembering to attach some sort of bait to alert the demon.
 
