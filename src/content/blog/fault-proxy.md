@@ -9,14 +9,15 @@ repo:
   summary: "Programmable HTTPS fault proxy for mobile and web tests. Rules in YAML, a control API, a CLI, an MCP server for AI agents."
   badges:
     - { label: "ci · passing", tone: green }
+    - { label: "v0.2.0", tone: blue }
     - { label: "rust", tone: orange }
-    - { label: "v0.1.0", tone: blue }
     - { label: "MIT / Apache-2.0", tone: grey }
-  stats: "early · 39 tests · public"
+  stats: "early · 69 tests · public"
+  live: true
 commits:
-  - { sha: "0f551d1", message: "Sessions per device: route by WireGuard peer, source IP or header" }
-  - { sha: "12c7f5c", message: "doctor: pre-flight checks for proxies, firewall, CA and peers" }
-  - { sha: "74b0e10", message: "Adapters: TypeScript client and a Maestro runScript" }
+  - { sha: "210a4a2", message: "Fix the audit findings: wait, memory, upstream errors, redact, locking, roaming" }
+  - { sha: "f6b5ef3", message: "Release 0.2.0: body capture, respond delay_ms, path-free upstream error log" }
+  - { sha: "aaa92a4", message: "test: mutation testing with cargo-mutants, and the tests it asked for" }
 blocks:
   - type: text
     heading: "why break things on purpose"
@@ -28,7 +29,7 @@ blocks:
     steps: ["phone, emulator or cloud device", "WireGuard or proxy", "fault-proxy", "real API"]
     highlight: "fault-proxy"
   - type: text
-    md: "Real phones join over WireGuard, so even apps that ignore the Wi-Fi proxy go through it. Emulators, browsers and cloud devices use it as a plain proxy. Only the hosts I name as targets are decrypted, with its own CA trusted on the device; everything else is tunnelled unread. Writes to those hosts are blocked unless a rule answers them, so a fault test can't change real data on a shared test account."
+    md: "Real phones join over WireGuard, so even apps that ignore the Wi-Fi proxy go through it. Emulators, browsers and cloud devices use it as a plain proxy. Only the hosts I name as targets are decrypted, with its own CA trusted on the device; everything else is tunnelled unread. Writes to those hosts are blocked by default (`allow_writes` opens the ones a test needs), so a fault test can't quietly change real data on a shared test account."
   - type: text
     heading: "rules and a run"
     md: ""
@@ -57,6 +58,14 @@ blocks:
           $ fault-proxy --session iphone wait --path "/v1/accounts/{id}/bills"
           { "matched": 1 }
           $ fault-proxy session end iphone    # exits 1 if an expectation failed
+      - label: "real data"
+        lang: "text"
+        code: |
+          # keep redacted copies of what the real API answered (tokens, emails, phones masked)
+          $ fault-proxy session new bills --port 0 --capture-bodies
+          $ fault-proxy --session bills flows
+          # turn one of them into a fixture, and get the rule that serves it
+          $ fault-proxy --session bills fixture from-flow 3 --out bills.json
       - label: "test.ts"
         lang: "ts"
         code: |
@@ -69,13 +78,16 @@ blocks:
     heading: "one session per device"
     md: "Every device gets its own session: its own rules, counters and log. A phone is claimed by its WireGuard peer; emulators and cloud devices, which all look like the same address, each get a proxy port of their own. That's what lets two phones, two emulators or two cloud devices run side by side with different faults and never see each other's."
   - type: text
+    heading: "getting it onto a device"
+    md: "Releases ship a binary for Apple-silicon Macs and x86_64 Linux, each with a SHA-256 sum. `fault-proxy doctor` checks the things that actually broke runs: a phone or emulator still pointing at an old proxy, the Mac's firewall, the CA, WireGuard peers aimed at a stale address. On Android, `device attach` sets the proxy (and on an emulator installs the CA) and writes down what it changed first, so `device detach` or `restore` puts it back even after a crash."
+  - type: text
     heading: "what it showed"
     md: ""
   - type: testbar
-    passed: 39
+    passed: 69
     failed: 0
     flaky: 0
-    note: "36 Rust + 3 npm tests, run in CI on every push"
+    note: "66 Rust + 3 npm tests at v0.2.0, run in CI on every push; the rule engine is mutation-tested too"
   - type: table
     columns: ["where", "fault", "what happened", "verdict"]
     rows:
@@ -89,5 +101,8 @@ blocks:
     md: "The cloud run had a twist: sign-in failed in both lanes, and in a run without the proxy too. The log showed the test environment's navigation call returning 500 from upstream, passed through untouched. A fault proxy that can show you the faults you didn't inject is doing its job."
   - type: text
     heading: "for agents too"
-    md: "It ships an MCP server (25 tools, including doctor and one-line shortcuts like fault_status) and a skill that teaches an agent the loop: check, one session per device, arm one fault, drive the app, wait, look, verify, clean up. It's early, it's Rust on Rama, and it's [on GitHub](https://github.com/spicy-walrus/zesty-fault-proxy) under MIT or Apache-2.0."
+    md: "It ships an MCP server (sessions, rules, flows, waits, doctor, and one-line shortcuts like `fault_status`) and a skill that teaches an agent the loop: check, one session per device, arm one fault, drive the app, wait, look, verify, clean up. It's early, it's Rust on Rama, and it's [on GitHub](https://github.com/spicy-walrus/zesty-fault-proxy) under MIT or Apache-2.0."
+  - type: text
+    heading: "following along"
+    md: "The repo card at the top and the panel beside this post read GitHub as you load the page: whether CI passes on main, the latest release, the newest commits, and any pull request in review. The words above describe v0.2.0; the panel says what has happened since."
 ---

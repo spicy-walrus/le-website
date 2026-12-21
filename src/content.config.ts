@@ -9,6 +9,9 @@ const repo = z.object({
   summary: z.string(),
   badges: z.array(z.object({ label: z.string(), tone: z.enum(["green", "orange", "blue", "grey"]) })).default([]),
   stats: z.string().optional(),
+  // Show CI, the latest release, recent commits and open pull requests from GitHub, read in the browser;
+  // the badges, stats and commits written in the post stay as the fallback.
+  live: z.boolean().default(false),
 });
 
 const trip = z.object({

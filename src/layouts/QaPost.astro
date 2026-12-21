@@ -8,6 +8,7 @@ import SiteNav from "../components/SiteNav.astro";
 import FooterLinks from "../components/FooterLinks.astro";
 import { handle } from "../lib/site";
 import { formatDate } from "../lib/posts";
+import { githubRepo } from "../lib/repo-live";
 
 // A post, or a listing page (QA index) that passes title and description instead.
 interface Props { post?: CollectionEntry<"blog">; headings?: MarkdownHeading[]; minutes?: number; title?: string; description?: string }
@@ -17,6 +18,8 @@ const description = post?.data.description ?? Astro.props.description ?? "";
 const { date, repo, commits } = post?.data ?? {};
 const index = post ? "" : undefined; // data-pagefind-body on posts only
 const toc = headings.filter((h) => h.depth === 2);
+// A repo marked live gets its facts from GitHub in the browser; what the post says stays as the fallback.
+const live = repo?.live ? githubRepo(repo.url) : null;
 
 // Falling test tokens behind the page; decorative, stops under reduced motion.
 const TOK = ["assert", "200", "0", "1", "expect(", "404", "retry", "{}", "503", "ok", "fail", "=>", "null", "✓", "✗", "await"];
@@ -43,7 +46,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
       {paragraphs(description).map((p) => <p class="dek">{p}</p>)}
 
       {repo && (
-        <section class="repo" aria-label="Repository">
+        <section class="repo" aria-label="Repository" data-live-repo={live ?? undefined}>
           <div class="repo-main">
             <span class="repo-name">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"></path><path d="M4 18a2 2 0 0 1 2-2h12"></path></svg>
@@ -51,8 +54,11 @@ const rain = Array.from({ length: 26 }, (_, i) => {
             </span>
             <span class="repo-summary">{repo.summary}</span>
             <span class="badges">
-              {repo.badges.map((b) => <span class={`badge ${b.tone}`}>{b.label}</span>)}
+              {live && <span class="badge" data-live="ci" hidden></span>}
+              {live && <span class="badge" data-live="release" hidden></span>}
+              {repo.badges.map((b) => <span class={`badge ${b.tone}`} data-badge>{b.label}</span>)}
               {repo.stats && <span class="stats">{repo.stats}</span>}
+              {live && <span class="stats" data-live="pushed" hidden></span>}
             </span>
           </div>
           <div class="repo-actions">
@@ -77,10 +83,15 @@ const rain = Array.from({ length: 26 }, (_, i) => {
               {toc.map((h, i) => <a href={`#${h.slug}`}>{String(i + 1).padStart(2, "0")} · {h.text}</a>)}
             </nav>
           )}
-          {commits && (
-            <div class="commits">
-              <span class="aside-label">recent commits</span>
-              {commits.map((c) => <span class="commit"><span class="sha">{c.sha}</span><span>{c.message}</span></span>)}
+          {live && (
+            <div class="commits" data-live="pulls" hidden>
+              <span class="aside-label">in progress</span>
+            </div>
+          )}
+          {(commits || live) && (
+            <div class="commits" data-live="commits">
+              <span class="aside-label">recent commits{live && <span class="live-tag" data-live="tag" hidden> · live</span>}</span>
+              {commits?.map((c) => <span class="commit"><span class="sha">{c.sha}</span><span class="msg">{c.message}</span></span>)}
             </div>
           )}
         </aside>}
@@ -92,6 +103,88 @@ const rain = Array.from({ length: 26 }, (_, i) => {
     </div>
   </div>
 </Base>
+
+<script>
+  // Live repo facts (see src/lib/repo-live.ts). One read of GitHub's public API per page view, cached for ten
+  // minutes in this tab; on any failure (offline, rate limited) the post's own values stay.
+  import { ciBadge, commits, pulls, pushed, releaseBadge, replaces, type Badge, type LiveCommit, type LivePull } from "../lib/repo-live";
+
+  const card = document.querySelector<HTMLElement>("[data-live-repo]");
+  const name = card?.dataset.liveRepo;
+  const slot = (key: string) => document.querySelector<HTMLElement>(`[data-live="${key}"]`);
+
+  async function get(path: string): Promise<unknown> {
+    const key = `repo-live:${path}`;
+    const hit = sessionStorage.getItem(key);
+    if (hit) {
+      const { at, body } = JSON.parse(hit) as { at: number; body: unknown };
+      if (Date.now() - at < 10 * 60_000) return body;
+    }
+    const res = await fetch(`https://api.github.com/${path}`, { headers: { Accept: "application/vnd.github+json" } });
+    const body: unknown = await res.json().catch(() => null);
+    if (res.ok || res.status === 404) sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), body }));
+    return body;
+  }
+
+  function badge(key: "ci" | "release", b: Badge | null) {
+    const el = slot(key);
+    if (!el || !b) return;
+    el.textContent = b.label;
+    el.className = `badge ${b.tone}`;
+    el.hidden = false;
+    for (const old of document.querySelectorAll<HTMLElement>("[data-badge]")) if (replaces(old.textContent ?? "") === key) old.hidden = true;
+  }
+
+  function line(href: string, first: string, second: string, third?: string) {
+    const a = document.createElement("a");
+    a.className = "commit";
+    a.href = href;
+    for (const [cls, text] of [["sha", first], ["msg", second], ...(third ? [["when", third]] : [])]) {
+      const s = document.createElement("span");
+      s.className = cls;
+      s.textContent = text;
+      a.append(s);
+    }
+    return a;
+  }
+
+  function paint(list: LiveCommit[] | null, open: LivePull[] | null) {
+    const box = slot("commits");
+    if (box && list) {
+      box.querySelectorAll(".commit").forEach((c) => c.remove());
+      for (const c of list) box.append(line(c.url, c.sha, c.message, c.when));
+      slot("tag")?.removeAttribute("hidden");
+    }
+    const prs = slot("pulls");
+    if (prs && open?.length) {
+      for (const p of open) prs.append(line(p.url, `#${p.number}${p.draft ? " · draft" : ""}`, p.title));
+      prs.hidden = false;
+    }
+  }
+
+  if (name) {
+    (async () => {
+      const now = new Date();
+      const repo = await get(`repos/${name}`);
+      const branch = typeof repo === "object" && repo && "default_branch" in repo ? String(repo.default_branch) : "main";
+      const [release, list, runs, open] = await Promise.all([
+        get(`repos/${name}/releases/latest`),
+        get(`repos/${name}/commits?sha=${encodeURIComponent(branch)}&per_page=4`),
+        get(`repos/${name}/actions/runs?branch=${encodeURIComponent(branch)}&per_page=1`),
+        get(`repos/${name}/pulls?state=open&per_page=3`),
+      ]);
+      badge("ci", ciBadge(runs));
+      badge("release", releaseBadge(release));
+      const p = slot("pushed");
+      const when = pushed(repo, now);
+      if (p && when) {
+        p.textContent = when;
+        p.hidden = false;
+      }
+      paint(commits(list, now), pulls(open));
+    })().catch(() => {});
+  }
+</script>
 
 <style>
   .qa-page { --q-bg: #0a0c0e; --q-panel: #13161b; --q-line: #262b33; --q-line2: #3a414c; --q-fg: #e7e9ec; --q-soft: #d5d9df; --q-muted: #a1a8b3; --q-lime: #b6f35c; --q-blue: #8ab4ff; --q-orange: #ffa657;
@@ -136,9 +229,15 @@ const rain = Array.from({ length: 26 }, (_, i) => {
   .aside-label { color: var(--q-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
   .toc, .commits { display: flex; flex-direction: column; gap: 12px; }
   .toc a:hover { color: var(--q-lime); }
-  .commit { display: flex; flex-direction: column; gap: 2px; }
-  .commit span:last-child { font-family: var(--font-sans); font-size: 14px; }
-  .sha { color: var(--q-blue); }
+  /* :global — the live script adds these rows after render, without Astro's scope attribute. */
+  .commits :global(.commit) { display: flex; flex-direction: column; gap: 2px; }
+  .commits :global(.msg) { font-family: var(--font-sans); font-size: 14px; }
+  .commits :global(.sha) { color: var(--q-blue); }
+  .commits :global(.when) { color: var(--q-muted); font-size: 12px; }
+  .commits :global(a.commit:hover .msg), .commits :global(a.commit:focus-visible .msg) { color: var(--q-lime); }
+  .live-tag { color: var(--q-lime); text-transform: none; letter-spacing: 0; }
+  /* display rules above would otherwise show a hidden live slot before it has anything in it */
+  .commits[hidden], .badge[hidden], .stats[hidden], .live-tag[hidden] { display: none; }
 
   .prose { flex: 999 1 620px; min-width: 0; font-size: 18px; line-height: 1.75; color: var(--q-soft); display: flex; flex-direction: column; gap: 22px; }
   .prose :global(p) { margin: 0; }

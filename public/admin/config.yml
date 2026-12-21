@@ -191,6 +191,7 @@ collections:
               - { name: label, label: Label, widget: string }
               - { name: tone, label: Colour, widget: select, options: [green, orange, blue, grey] }
           - { name: stats, label: Stats line, widget: string, required: false }
+          - { name: live, label: "Live from GitHub (CI, release, commits, open PRs)", widget: boolean, required: false, default: false }
       - name: commits
         label: Recent commits (QA posts)
         widget: list
