@@ -12,12 +12,12 @@ repo:
     - { label: "v0.2.0", tone: blue }
     - { label: "rust", tone: orange }
     - { label: "MIT / Apache-2.0", tone: grey }
-  stats: "early · 69 tests · public"
+  stats: "early · 176 tests · public"
   live: true
 commits:
+  - { sha: "5d58034", message: "Throttle pacing, CA identity, retry proofs and control-API hardening (#2)" }
   - { sha: "210a4a2", message: "Fix the audit findings: wait, memory, upstream errors, redact, locking, roaming" }
   - { sha: "f6b5ef3", message: "Release 0.2.0: body capture, respond delay_ms, path-free upstream error log" }
-  - { sha: "aaa92a4", message: "test: mutation testing with cargo-mutants, and the tests it asked for" }
 blocks:
   - type: text
     heading: "why break things on purpose"
@@ -54,9 +54,14 @@ blocks:
         code: |
           $ fault-proxy lint bills.yaml
           bills.yaml: valid, 1 rules, 1 expectations
+          $ fault-proxy rules explain bills.yaml GET https://api.example.com/v1/accounts/42/bills
+          # which rule would handle it, and why the others wouldn't
           $ fault-proxy session new iphone --peer iphone --rules bills.yaml
-          $ fault-proxy --session iphone wait --path "/v1/accounts/{id}/bills"
-          { "matched": 1 }
+          $ fault-proxy --session iphone wait-flow --rule bills-503-once    # the 503 was served
+          $ fault-proxy --session iphone mark                               # right before tapping Try again
+          { "mark": 41893000000 }
+          $ fault-proxy --session iphone wait-flow --after 41893000000 \
+              --path "/v1/accounts/{id}/bills" --outcome forwarded --status 200
           $ fault-proxy session end iphone    # exits 1 if an expectation failed
       - label: "real data"
         lang: "text"
@@ -71,23 +76,28 @@ blocks:
         code: |
           const fp = await FaultProxy.connect();
           const s = await fp.createSession("bills-error", { port: 0 });
-          await s.arm({ match: { path: "/v2/bills" }, respond: { status: 503 }, limits: { times: 1 } });
-          await s.wait({ path: "/v2/bills" });   // the fault was really served
+          await s.arm({ id: "bills-503", match: { path: "/v2/bills" }, respond: { status: 503 }, limits: { times: 1 } });
+          await s.waitForFlow({ rule: "bills-503", status: 503 });   // the fault was really served
+          const mark = await s.mark();                               // then tap Try again
+          await s.waitForFlow({ after: mark, path: "/v2/bills", outcome: "forwarded", status: 200 });
           expect((await s.verify()).passed).toBe(true);
   - type: text
+    heading: "proving the retry, not just the error"
+    md: "Seeing the error screen is half a test. The other half is that Try again really went back to the network and got through. A request arriving isn't proof: apps refresh in the background, and one already on its way can land just after the tap. So a test takes a mark (the proxy's own clock) right before the tap, then waits for a flow that *started* after it, forwarded with a 200. A request already in flight doesn't count, however late it finishes. It still shows ordering, not cause, so the test checks the screen recovered as well. When a rule doesn't fire, `rules explain` says which rule would handle a URL and why each of the others wouldn't."
+  - type: text
     heading: "one session per device"
-    md: "Every device gets its own session: its own rules, counters and log. A phone is claimed by its WireGuard peer; emulators and cloud devices, which all look like the same address, each get a proxy port of their own. That's what lets two phones, two emulators or two cloud devices run side by side with different faults and never see each other's."
+    md: "Every device gets its own session: its own rules, counters and log. A phone is claimed by its WireGuard peer; emulators and cloud devices, which all look like the same address, each get a proxy port of their own. That's what lets two phones, two emulators or two cloud devices run side by side with different faults and never see each other's. Tests sharing one session (a lane) remove only their own rules: each arming gets a token, and cleanup removes that arming, never a rule someone else re-armed under the same name."
   - type: text
     heading: "getting it onto a device"
-    md: "Releases ship a binary for Apple-silicon Macs and x86_64 Linux, each with a SHA-256 sum. `fault-proxy doctor` checks the things that actually broke runs: a phone or emulator still pointing at an old proxy, the Mac's firewall, the CA, WireGuard peers aimed at a stale address. On Android, `device attach` sets the proxy (and on an emulator installs the CA) and writes down what it changed first, so `device detach` or `restore` puts it back even after a crash."
+    md: "Releases ship a binary for Apple-silicon Macs and x86_64 Linux, each with a SHA-256 sum. `fault-proxy doctor` checks the things that actually broke runs: a phone or emulator still pointing at an old proxy, the Mac's firewall, the CA, WireGuard peers aimed at a stale address. On Android, `device attach` sets the proxy (and on an emulator installs the CA) and writes down what it changed first, so `device detach` or `restore` puts it back even after a crash. Two people on one Mac can't fight over a device, and a CA it can't prove it removed is reported, with detach exiting 1 rather than quietly leaving the device trusting it."
   - type: text
     heading: "what it showed"
     md: ""
   - type: testbar
-    passed: 69
+    passed: 176
     failed: 0
     flaky: 0
-    note: "66 Rust + 3 npm tests at v0.2.0, run in CI on every push; the rule engine is mutation-tested too"
+    note: "170 Rust + 6 npm tests on main, run in CI on every push; every pull request is mutation-tested on the lines it changes"
   - type: table
     columns: ["where", "fault", "what happened", "verdict"]
     rows:
@@ -101,8 +111,8 @@ blocks:
     md: "The cloud run had a twist: sign-in failed in both lanes, and in a run without the proxy too. The log showed the test environment's navigation call returning 500 from upstream, passed through untouched. A fault proxy that can show you the faults you didn't inject is doing its job."
   - type: text
     heading: "for agents too"
-    md: "It ships an MCP server (sessions, rules, flows, waits, doctor, and one-line shortcuts like `fault_status`) and a skill that teaches an agent the loop: check, one session per device, arm one fault, drive the app, wait, look, verify, clean up. It's early, it's Rust on Rama, and it's [on GitHub](https://github.com/spicy-walrus/zesty-fault-proxy) under MIT or Apache-2.0."
+    md: "It ships an MCP server (sessions, rules, flows, waits, `flow_mark` and `wait_for_flow` for retry proofs, `rules_explain`, doctor, and one-line shortcuts like `fault_status`) and a skill that teaches an agent the loop: check, one session per device, arm one fault, drive the app, wait, look, verify, clean up. It's early, it's Rust on Rama, and it's [on GitHub](https://github.com/spicy-walrus/zesty-fault-proxy) under MIT or Apache-2.0."
   - type: text
     heading: "following along"
-    md: "The repo card at the top and the panel beside this post read GitHub as you load the page: whether CI passes on main, the latest release, the newest commits, and any pull request in review. The words above describe v0.2.0; the panel says what has happened since."
+    md: "The repo card at the top and the panel beside this post read GitHub as you load the page: whether CI passes on main, the latest release, the newest commits, and any pull request in review. The words above describe main after pull request #2 (throttle pacing, retry proofs, rules explain, safer device and lane cleanup); v0.2.0 is still the latest release, and the panel says what has happened since."
 ---
