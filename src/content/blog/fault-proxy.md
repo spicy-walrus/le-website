@@ -9,15 +9,15 @@ repo:
   summary: "Programmable HTTPS fault proxy for mobile and web tests. Rules in YAML, a control API, a CLI, an MCP server for AI agents."
   badges:
     - { label: "ci · passing", tone: green }
-    - { label: "v0.2.0", tone: blue }
+    - { label: "v0.3.0", tone: blue }
     - { label: "rust", tone: orange }
     - { label: "MIT / Apache-2.0", tone: grey }
   stats: "early · 176 tests · public"
   live: true
 commits:
+  - { sha: "680b9f3", message: "Release 0.3.0: throttle pacing, retry proofs, rules explain, safer device and lane cleanup" }
   - { sha: "5d58034", message: "Throttle pacing, CA identity, retry proofs and control-API hardening (#2)" }
   - { sha: "210a4a2", message: "Fix the audit findings: wait, memory, upstream errors, redact, locking, roaming" }
-  - { sha: "f6b5ef3", message: "Release 0.2.0: body capture, respond delay_ms, path-free upstream error log" }
 blocks:
   - type: text
     heading: "why break things on purpose"
@@ -97,7 +97,7 @@ blocks:
     passed: 176
     failed: 0
     flaky: 0
-    note: "170 Rust + 6 npm tests on main, run in CI on every push; every pull request is mutation-tested on the lines it changes"
+    note: "170 Rust + 6 npm tests at v0.3.0, run in CI on every push; every pull request is mutation-tested on the lines it changes"
   - type: table
     columns: ["where", "fault", "what happened", "verdict"]
     rows:
@@ -114,5 +114,5 @@ blocks:
     md: "It ships an MCP server (sessions, rules, flows, waits, `flow_mark` and `wait_for_flow` for retry proofs, `rules_explain`, doctor, and one-line shortcuts like `fault_status`) and a skill that teaches an agent the loop: check, one session per device, arm one fault, drive the app, wait, look, verify, clean up. It's early, it's Rust on Rama, and it's [on GitHub](https://github.com/spicy-walrus/zesty-fault-proxy) under MIT or Apache-2.0."
   - type: text
     heading: "following along"
-    md: "The repo card at the top and the panel beside this post read GitHub as you load the page: whether CI passes on main, the latest release, the newest commits, and any pull request in review. The words above describe main after pull request #2 (throttle pacing, retry proofs, rules explain, safer device and lane cleanup); v0.2.0 is still the latest release, and the panel says what has happened since."
+    md: "The repo card at the top and the panel beside this post read GitHub as you load the page: whether CI passes on main, the latest release, the newest commits, and any pull request in review. The words above describe v0.3.0 (throttle pacing, retry proofs, rules explain, safer device and lane cleanup); the panel says what has happened since."
 ---
