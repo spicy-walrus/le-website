@@ -22,7 +22,7 @@ export const siteSchema = z.object({
   }),
 });
 
-// Test builds (LE_FIXTURES=1) use fixed sample text so screenshots don't change when the real text does.
-export const site = siteSchema.parse(dropNulls(process.env.LE_FIXTURES ? fixture : real));
+// Test builds (--mode fixtures) use fixed sample text so screenshots don't change when the real text does.
+export const site = siteSchema.parse(dropNulls(import.meta.env.MODE === "fixtures" ? fixture : real));
 /** The name in the QA pages' shell style: "The Jacob Reynolds" → "the-jacob-reynolds". */
 export const handle = slugify(site.name);

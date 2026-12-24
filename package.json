@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
-    "build:test": "LE_FIXTURES=1 astro build --outDir dist-test && pagefind --site dist-test",
+    "build:test": "astro build --mode fixtures --outDir dist-test && pagefind --site dist-test",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run --passWithNoTests",
