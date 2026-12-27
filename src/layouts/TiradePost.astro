@@ -94,7 +94,7 @@ const stars = [
   .hero { padding: 120px 0 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 860px; }
   .kicker { margin: 0; font-family: var(--font-label); font-size: 14px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--t-metal); }
   h1 { margin: 0; font-family: var(--font-display-t); font-style: italic; font-weight: 600; font-size: clamp(48px, 7vw, 88px); line-height: 1.02; color: var(--t-head); }
-  .sheen { background: linear-gradient(110deg, #dce1ea 35%, #ffffff 48%, #9fb0cf 52%, #dce1ea 65%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
+  .sheen { padding-bottom: 0.2em; margin-bottom: -0.2em; /* the letters are cut out of the box: room for the tail of a g */ background: linear-gradient(110deg, #dce1ea 35%, #ffffff 48%, #9fb0cf 52%, #dce1ea 65%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
   .ornament { display: flex; align-items: center; gap: 14px; }
   .rule { width: 120px; border-top: 1px solid var(--t-metal); }
   .diamond { width: 10px; height: 10px; transform: rotate(45deg); background: var(--t-metal); }
