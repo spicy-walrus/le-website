@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, newestFirst, readingMinutes } from "./posts";
+import { formatDate, newestFirst, postText, readingMinutes } from "./posts";
 
 describe("readingMinutes", () => {
   it("is at least one minute", () => expect(readingMinutes("")).toBe(1));
   it("rounds 220 words a minute", () => expect(readingMinutes("word ".repeat(660))).toBe(3));
+});
+
+describe("postText", () => {
+  it("is the body and the text blocks with their notes, and nothing of the others", () => {
+    const text = postText({ body: "Body.", data: { blocks: [{ type: "text", md: "One.", note: "Two." }, { type: "quote", md: "no", note: "no" }, { type: "text" }] } });
+    expect(text.split(/\s+/).filter(Boolean)).toEqual(["Body.", "One.", "Two."]);
+  });
+  it("is empty for a post without either", () => expect(postText({ data: {} }).trim()).toBe(""));
 });
 
 describe("newestFirst", () => {

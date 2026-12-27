@@ -18,6 +18,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm unused
+      - run: pnpm audit --prod
       - run: pnpm test
       - run: pnpm build
   e2e:

@@ -24,7 +24,7 @@ export const BLOCKS = {
   vote: z.object({ options: z.array(z.string()) }),
 } as const;
 
-export type BlockType = keyof typeof BLOCKS;
+type BlockType = keyof typeof BLOCKS;
 
 /** The CMS saves empty optional fields as null; treat null as "not set" so the schema's defaults apply. */
 export const dropNulls = (v: unknown): unknown =>

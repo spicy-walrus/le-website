@@ -2,7 +2,7 @@
 // Pure functions only; src/layouts/QaPost.astro fetches and paints. Anything missing or odd yields null,
 // and the page keeps the values written in the post.
 
-export type Tone = "green" | "orange" | "blue" | "grey";
+type Tone = "green" | "orange" | "blue" | "grey";
 export interface Badge { label: string; tone: Tone }
 export interface LiveCommit { sha: string; message: string; url: string; when: string }
 export interface LivePull { number: number; title: string; url: string; draft: boolean }

@@ -3,6 +3,7 @@
   import { KINDS } from "../lib/posts";
   import Icon from "./Icon.svelte";
   import { filterPosts, topicFromSearch, TOPICS, type ListPost, type Topic } from "../lib/filter";
+  import { searchSoon } from "../lib/search";
 
   let { posts }: { posts: ListPost[] } = $props();
   let topic = $state<Topic>("all");
@@ -31,14 +32,10 @@
   $effect(() => {
     const q = query.trim();
     if (!q) { hits = null; return; }
-    let stale = false;
-    const timer = setTimeout(async () => {
-      const pf = await loadPagefind();
-      const res = pf ? await pf.search(q) : null;
-      const urls = res ? await Promise.all(res.results.map(async (r) => (await r.data()).url)) : null;
-      if (!stale) hits = urls;
-    }, 150);
-    return () => { stale = true; clearTimeout(timer); };
+    return searchSoon(async () => {
+      const res = await (await loadPagefind())?.search(q);
+      return res ? await Promise.all(res.results.map(async (r) => (await r.data()).url)) : null;
+    }, (urls) => (hits = urls));
   });
 </script>
 

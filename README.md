@@ -21,6 +21,8 @@ pnpm install
 pnpm dev          # background dev server; `pnpm astro dev stop` stops it
 pnpm test         # unit tests (Vitest)
 pnpm check        # types (astro check)
+pnpm unused       # code, exports and packages that nothing uses (Knip)
+pnpm mutants      # puts small mistakes into the logic and looks whether a test notices (Stryker, about a minute)
 pnpm build
 pnpm e2e          # Playwright against dist/ (build first)
 pnpm e2e:update   # remake screenshot baselines in the Playwright Linux image (needs Docker)

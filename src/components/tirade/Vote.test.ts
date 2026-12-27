@@ -31,12 +31,20 @@ describe("Vote", () => {
     expect(screen.getAllByRole("button").slice(3).map((b) => b.getAttribute("aria-pressed"))).toEqual(["false", "false", "false"]);
   });
 
-  it.each(["9", "-1", "1.5", "x"])("takes a kept %s for no pick at all", async (kept) => {
+  it.each(["3", "9", "-1", "1.5", "x"])("takes a kept %s for no pick at all", async (kept) => {
     localStorage.setItem("vote:post-d", kept);
     render(Vote, { id: "post-d", options });
     await Promise.resolve();
     expect(pressed()).toEqual(["false", "false", "false"]);
     expect(screen.getByRole("status").textContent).toContain("Pick one.");
+  });
+
+  it("remembers the first option too", async () => {
+    localStorage.setItem("vote:post-f", "0");
+    render(Vote, { id: "post-f", options });
+    await Promise.resolve();
+    expect(pressed()).toEqual(["true", "false", "false"]);
+    expect(screen.getByRole("status").textContent).toContain("Noted. Tap");
   });
 
   describe("in a browser that keeps nothing", () => {

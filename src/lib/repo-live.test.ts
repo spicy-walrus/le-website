@@ -23,6 +23,8 @@ describe("ago", () => {
     expect(ago("2026-12-22T12:00:00Z", now)).toBe("just now"); // a clock ahead is not "in the future"
     expect(ago("not a date", now)).toBe("");
   });
+  it.each([[59, "just now"], [60, "1m ago"], [3599, "59m ago"], [3600, "1h ago"], [86399, "23h ago"], [86400, "1d ago"]])("%i seconds: %s", (s, says) =>
+    expect(ago(new Date(now.getTime() - s * 1000).toISOString(), now)).toBe(says));
 });
 
 describe("ciBadge", () => {
@@ -68,6 +70,22 @@ describe("pulls", () => {
     expect(pulls([])).toEqual([]);
     expect(pulls({ message: "Not Found" })).toBeNull();
   });
+});
+
+describe("what GitHub could send instead", () => {
+  const odd = [null, "x", 7, {}, { sha: 1 }, { title: " ", html_url: "https://github.com/a/b", number: 1 }, { title: "t", html_url: "https://evil.example/a", number: 1 }, { title: "t", html_url: "https://github.com/a/b", number: "1" }];
+  it("no fact comes of it", () => {
+    expect(commits(odd, now)).toBeNull();
+    expect(pulls(odd, 99)).toEqual([]);
+    for (const v of odd) expect([ciBadge(v), releaseBadge(v), pushed(v, now)]).toEqual([null, null, null]);
+    expect(ciBadge({ workflow_runs: "many" })).toBeNull();
+  });
+  it("a run without a word for its end has failed, a commit without a date has no age", () => {
+    expect(ciBadge({ workflow_runs: [{ status: "completed", conclusion: null }] })).toEqual({ label: "ci · failed", tone: "orange" });
+    expect(commits([{ sha: "1234567890", html_url: "https://github.com/a/b/commit/1", commit: { message: "m" } }], now)?.[0].when).toBe("");
+  });
+  it("three pull requests are shown at most", () =>
+    expect(pulls([1, 2, 3, 4].map((number) => ({ number, title: `t${number}`, html_url: "https://github.com/a/b/pull/1" })))?.map((p) => [p.number, p.draft])).toEqual([[1, false], [2, false], [3, false]]));
 });
 
 describe("replaces", () => {

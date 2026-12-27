@@ -9,7 +9,7 @@ export const siteSchema = z.object({
   name: z.string(),
   description: z.string(),
   github: z.string(),
-  linkedin: z.url().optional(),
+  linkedin: z.url({ protocol: /^https$/ }).optional(),
   home: z.object({ headline: z.string(), intro: z.string(), about: z.string(), now: z.string() }),
   topics: z.object({ qa: topic, existence: topic, tirade: topic }),
   about: z.object({
