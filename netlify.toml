@@ -3,10 +3,10 @@
 [build]
 command = "pnpm build"
 publish = "dist"
-# Skip the build (exit 0) unless something that ends up on the site changed.
-# Pushes that only touch README, SECURITY, e2e/, designs/ or CI don't use build minutes,
-# and neither do previews of the CMS drafts branch (content).
-ignore = "test \"$BRANCH\" = content || git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src public astro.config.mjs package.json pnpm-lock.yaml pnpm-workspace.yaml netlify.toml .node-version"
+# Skip the build (exit 0): `main` goes live only by the Publish button on GitHub (.github/workflows/publish.yml), as each
+# publish costs credits. Its build hook builds in any case; Netlify doesn't ask this line then.
+# Previews of pull requests are free: built unless nothing that ends up on the site changed. The CMS drafts branch (content) never is.
+ignore = "test \"$BRANCH\" = main || test \"$BRANCH\" = content || git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src public astro.config.mjs package.json pnpm-lock.yaml pnpm-workspace.yaml netlify.toml .node-version"
 
 # The address before the site had its own domain: old links lead on, page by page.
 [[redirects]]

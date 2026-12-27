@@ -11,7 +11,7 @@ Live at **https://spicy-walrus.com**.
 - [Astro](https://astro.build) 7, fully static. Svelte 5 islands for the interactive parts: search, topic chips, tabs, layer picker, vote.
 - [Pagefind](https://pagefind.app) search, indexed at build time.
 - Posts are Markdown with a list of typed blocks, edited in [Sveltia CMS](https://sveltiacms.app) at `/admin`.
-- Hosted on Netlify: every push to `main` deploys; pull requests get team-only previews.
+- Hosted on Netlify: `main` goes live by the **Publish** button; pull requests get team-only previews.
 - No server, database, cookies or analytics. All motion stops under *Reduce Motion*.
 
 ## Run it
@@ -37,10 +37,19 @@ Open `/admin` on the live site and sign in with a GitHub token (fine-grained, th
 - **Site settings:** your name, the home page headline, intro, About and Now tiles, GitHub link, each topic page's title and intro, and the About page (headline, bio, optional photo, and the list of places).
 
 Saves go to the **`content` branch** as drafts: no build, nothing goes live. To publish a batch, merge `content` into `main`
-(a pull request `content → main` on GitHub, or `git merge origin/content` locally and push). That is one deploy.
+(a pull request `content → main` on GitHub, or `git merge origin/content` locally and push). Then press **Publish**.
 
 Block types live in `src/lib/blocks.ts`, site text in `src/data/site.json` (schema in `src/lib/site.ts`); both are mirrored in
 `public/admin/config.yml`, and unit tests fail if they drift apart. A new block type also needs a case in `src/components/Blocks.astro`.
+
+## Publishing
+
+GitHub → **Actions** → **Publish** → **Run workflow**. It runs all checks, asks Netlify to build `main` and is green once the live
+site says that it is that commit (`/version.txt`). Each run stands under **Deployments**. A push alone puts nothing live: each
+publish costs 15 of the month's 300 Netlify credits, and once they are used up nothing can go live until they renew.
+
+Set up once: a build hook in Netlify (Project configuration → Build & deploy → Build hooks, branch `main`), kept on GitHub as the
+secret `NETLIFY_BUILD_HOOK` of the environment `production`.
 
 ## Where things are
 
