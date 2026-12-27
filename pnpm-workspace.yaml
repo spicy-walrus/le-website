@@ -4,3 +4,7 @@ allowBuilds:
 # Drop this once astro ships css-what >= 8.1.0.
 overrides:
   css-what: ">=8.1.0"
+  domutils: ">=4.1.0"
+  # The mutation tests' own (Stryker 10.2.0), on developers' computers only. Drop them once it brings these itself.
+  qs: ">=6.16.1 <7"
+  "@stryker-mutator/core>minimatch": ">=11.0.8"

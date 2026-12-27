@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "mutate": [
+    "src/lib/{blocks,filter,posts,repo-live,search,typography}.ts",
+    "src/components/**/*.svelte",
+    "!src/components/Icon.svelte"
+  ],
+  "testRunner": "vitest",
+  "plugins": [
+    "@stryker-mutator/vitest-runner"
+  ],
+  "reporters": [
+    "clear-text",
+    "html",
+    "json"
+  ],
+  "htmlReporter": {
+    "fileName": "mutation-report/index.html"
+  },
+  "clearTextReporter": {
+    "allowColor": false,
+    "logTests": false,
+    "reportTests": false
+  },
+  "tempDirName": ".stryker-tmp",
+  "concurrency": 4,
+  "jsonReporter": {
+    "fileName": "mutation-report/report.json"
+  },
+  "thresholds": {
+    "high": 90,
+    "low": 75,
+    "break": null
+  }
+}

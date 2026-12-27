@@ -1,7 +1,8 @@
 ---
-// GitHub and LinkedIn buttons for every footer, in the page theme's own button style.
+// GitHub, LinkedIn and the switch for motion for every footer, in the page theme's own button style.
 // LinkedIn only shows once it is set in Site settings.
 import Icon from "./Icon.astro";
+import MotionButton from "./MotionButton.astro";
 import { site } from "../lib/site";
 
 interface Props { variant: "tile" | "term" | "stamp" | "deco"; color?: string }
@@ -19,6 +20,7 @@ const text = (label: string) => (variant === "term" ? label.toLowerCase() : labe
       <span>{text(l.label)}</span>
     </a>
   ))}
+  <MotionButton class={`btn btn--${variant} btn--sm`} tile={variant === "tile"} color={color} />
 </span>
 
 <style>

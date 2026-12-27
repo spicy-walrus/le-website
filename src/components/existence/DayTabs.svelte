@@ -1,14 +1,24 @@
 <script lang="ts">
   interface Day { tab: string; place: string; title: string; text: string; tip: string }
   import Icon from "../Icon.svelte";
+  import { tabFor } from "../../lib/tabs";
   let { days, colors }: { days: Day[]; colors: string[] } = $props();
   let current = $state(0);
   const day = $derived(days[current]);
+  let row: HTMLElement;
+
+  function keyed(e: KeyboardEvent) {
+    const to = tabFor(e.key, current, days.length);
+    if (to === null) return;
+    e.preventDefault();
+    current = to;
+    (row.children[to] as HTMLElement).focus();
+  }
 </script>
 
-<div role="tablist" aria-label="Day" class="tabs">
+<div role="tablist" aria-label="Day" class="tabs" bind:this={row}>
   {#each days as d, i}
-    <button type="button" role="tab" class="btn btn--stamp btn--sm" style:--c={colors[i % colors.length]} id={`day-tab-${i}`} aria-controls="day-panel" aria-selected={current === i} onclick={() => (current = i)}>
+    <button type="button" role="tab" class="btn btn--stamp btn--sm" style:--c={colors[i % colors.length]} id={`day-tab-${i}`} aria-controls="day-panel" aria-selected={current === i} tabindex={current === i ? 0 : -1} onkeydown={keyed} onclick={() => (current = i)}>
       <Icon name="clock" size={14} />{d.tab}
     </button>
   {/each}

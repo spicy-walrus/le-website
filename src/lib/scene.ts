@@ -1,7 +1,7 @@
 // The About page's 8-bit scene: time-of-day palettes, the rolling hills, and the sky rule.
 
 export const SKIES = ["dawn", "day", "dusk", "night"] as const;
-export type Sky = (typeof SKIES)[number];
+type Sky = (typeof SKIES)[number];
 
 /**
  * Which sky to show for the visitor's local hour; `?sky=` overrides it.
@@ -40,7 +40,7 @@ interface Palette {
   wind: string;
 }
 
-export const PALETTES: Record<Sky, Palette> = {
+const PALETTES: Record<Sky, Palette> = {
   dawn: { bands: ["#2b2a5e", "#5a4a8a", "#a8638f", "#f08a8a", "#ffb38a", "#ffe0a8"], sun: "#fff0b3", far: "#6a5a8e", mid: "#4a3a6e", grass: "#4f8a5a", dirt: "#6b4430", pebble: "#4a2e20", stars: 0.35, cloud: "#ffe3ec", wind: "rgba(255, 244, 230, 0.7)" },
   day: { bands: ["#2f6fb8", "#3f86cc", "#58a0dd", "#79b9e8", "#a3d2f0", "#cfe8f7"], sun: "#fff3a0", far: "#7a9cc0", mid: "#5a7ea8", grass: "#4caf50", dirt: "#7a4a2a", pebble: "#5a3418", stars: 0, cloud: "#ffffff", wind: "rgba(255, 255, 255, 0.85)" },
   dusk: { bands: ["#241734", "#4b2a5e", "#8a3b6b", "#d6546b", "#ff8a5b", "#ffc078"], sun: "#ffe066", far: "#5b3a6e", mid: "#3a2350", grass: "#3d7a6a", dirt: "#5c3a2a", pebble: "#3e2619", stars: 1, cloud: "#ffd6e0", wind: "rgba(255, 233, 199, 0.7)" },

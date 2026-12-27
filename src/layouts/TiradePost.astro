@@ -29,7 +29,7 @@ const stars = [
   { pos: "left:4%;top:1750px", size: 26, delay: "1.8s" }, { pos: "right:9%;top:2150px", size: 16, delay: "2.8s" },
 ];
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} published={post?.data.date}>
   <div class="t-page">
     <div class="frame-outer">
       <div class="frame-inner">
@@ -46,6 +46,7 @@ const stars = [
             <a href="/" class="brand">{site.name}</a>
             <SiteNav theme="tirade" current="tirade" />
           </header>
+          <main id="main" tabindex="-1">
 
           <section class="hero">
             <p class="kicker">Titillating tirades</p>
@@ -58,8 +59,9 @@ const stars = [
           <article class="prose" data-pagefind-body={index}><slot /></article>
 
           <slot name="after" />
+          </main>
 
-          <footer><span>© {new Date().getUTCFullYear()} {site.name} · Astro &amp; Netlify</span><FooterLinks variant="deco" /><a class="btn btn--deco btn--sm" href="/"><Icon name="back" size={16} /><span>Back home</span></a></footer>
+          <footer><span>© {new Date().getUTCFullYear()} {site.name}</span><FooterLinks variant="deco" /><a class="btn btn--deco btn--sm" href="/"><Icon name="back" size={16} /><span>Back home</span></a></footer>
         </div>
       </div>
     </div>
@@ -88,10 +90,11 @@ const stars = [
   .top { width: 100%; max-width: 1000px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; font-family: var(--font-label); font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
   .brand { letter-spacing: 0.22em; }
 
+  main { width: 100%; display: flex; flex-direction: column; align-items: center; }
   .hero { padding: 120px 0 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 860px; }
   .kicker { margin: 0; font-family: var(--font-label); font-size: 14px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--t-metal); }
   h1 { margin: 0; font-family: var(--font-display-t); font-style: italic; font-weight: 600; font-size: clamp(48px, 7vw, 88px); line-height: 1.02; color: var(--t-head); }
-  .sheen { background: linear-gradient(110deg, #dce1ea 35%, #ffffff 48%, #9fb0cf 52%, #dce1ea 65%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
+  .sheen { padding-bottom: 0.2em; margin-bottom: -0.2em; /* the letters are cut out of the box: room for the tail of a g */ background: linear-gradient(110deg, #dce1ea 35%, #ffffff 48%, #9fb0cf 52%, #dce1ea 65%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
   .ornament { display: flex; align-items: center; gap: 14px; }
   .rule { width: 120px; border-top: 1px solid var(--t-metal); }
   .diamond { width: 10px; height: 10px; transform: rotate(45deg); background: var(--t-metal); }

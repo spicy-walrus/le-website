@@ -30,3 +30,7 @@ target
 # Playwright output
 test-results
 playwright-report
+
+# Mutation testing (pnpm mutants)
+.stryker-tmp
+mutation-report

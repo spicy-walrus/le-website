@@ -3,10 +3,25 @@
 [build]
 command = "pnpm build"
 publish = "dist"
-# Skip the build (exit 0) unless something that ends up on the site changed.
-# Pushes that only touch README, SECURITY, e2e/, designs/ or CI don't use build minutes,
-# and neither do previews of the CMS drafts branch (content).
-ignore = "test \"$BRANCH\" = content || git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src public astro.config.mjs package.json pnpm-lock.yaml pnpm-workspace.yaml netlify.toml .node-version"
+# Skip the build (exit 0): `main` goes live only by the Publish button on GitHub (.github/workflows/publish.yml), as each
+# publish costs credits. Its build hook builds in any case; Netlify doesn't ask this line then.
+# Previews of pull requests are free: built unless nothing that ends up on the site changed. The CMS drafts branch (content) never is.
+ignore = "test \"$BRANCH\" = main || test \"$BRANCH\" = content || git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src public astro.config.mjs package.json pnpm-lock.yaml pnpm-workspace.yaml netlify.toml .node-version"
+
+# The pages carry their own policy for scripts (astro.config.mjs). These hold for /admin as well: nobody may lay it into a page of theirs.
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Content-Security-Policy = "frame-ancestors 'none'"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+# Their names change with their content.
+[[headers]]
+for = "/_astro/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
 
 # The address before the site had its own domain: old links lead on, page by page.
 [[redirects]]

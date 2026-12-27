@@ -1,0 +1,32 @@
+---
+// Stops all that moves by itself, on every page and for good in this browser (WCAG 2.2.2). Base.astro reads the choice before
+// the first paint, theme.css holds everything still. Not shown without JavaScript, or where the system asks for stillness anyway.
+import Icon from "./Icon.astro";
+interface Props { class: string; tile?: boolean; color?: string }
+const { tile, color } = Astro.props;
+---
+<button type="button" class={Astro.props.class} style={color ? `--c: ${color}` : undefined} data-motion-button hidden>
+  {tile && <span class="btn__cell"><Icon name="tile" size={16} /></span>}<span data-motion-word>Motion: on</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-motion-button]");
+  const say = () => buttons.forEach((b) => (b.querySelector("[data-motion-word]")!.textContent = `Motion: ${root.dataset.motion === "off" ? "off" : "on"}`));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const b of buttons) {
+      b.hidden = false;
+      b.addEventListener("click", () => {
+        if (root.dataset.motion === "off") delete root.dataset.motion;
+        else root.dataset.motion = "off";
+        try {
+          if (root.dataset.motion === "off") localStorage.setItem("motion", "off");
+          else localStorage.removeItem("motion");
+        } catch { /* then it holds for this page */ }
+        say();
+        root.dispatchEvent(new Event("motion"));
+      });
+    }
+    say();
+  }
+</script>

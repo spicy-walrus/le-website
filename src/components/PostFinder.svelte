@@ -3,6 +3,7 @@
   import { KINDS } from "../lib/posts";
   import Icon from "./Icon.svelte";
   import { filterPosts, topicFromSearch, TOPICS, type ListPost, type Topic } from "../lib/filter";
+  import { searchSoon } from "../lib/search";
 
   let { posts }: { posts: ListPost[] } = $props();
   let topic = $state<Topic>("all");
@@ -31,14 +32,10 @@
   $effect(() => {
     const q = query.trim();
     if (!q) { hits = null; return; }
-    let stale = false;
-    const timer = setTimeout(async () => {
-      const pf = await loadPagefind();
-      const res = pf ? await pf.search(q) : null;
-      const urls = res ? await Promise.all(res.results.map(async (r) => (await r.data()).url)) : null;
-      if (!stale) hits = urls;
-    }, 150);
-    return () => { stale = true; clearTimeout(timer); };
+    return searchSoon(async () => {
+      const res = await (await loadPagefind())?.search(q);
+      return res ? await Promise.all(res.results.map(async (r) => (await r.data()).url)) : null;
+    }, (urls) => (hits = urls));
   });
 </script>
 
@@ -68,7 +65,7 @@
   {/each}
 </ul>
 {#if shown.length === 0}
-  <p class="none" role="status">No posts match “{query}”.</p>
+  <p class="none" role="status">{query.trim() ? `No posts match “${query}”.` : "Nothing here yet."}</p>
 {/if}
 
 <style>
@@ -81,7 +78,7 @@
   a:hover .post-title { color: var(--accent); }
   .kind { flex: 0 0 170px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .post-title { flex: 999 1 360px; font-size: 18px; font-weight: 500; }
+  .post-title { flex: 999 1 360px; font-size: 18px; font-weight: 600; }
   .date { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
   .none { margin: 0; padding: 18px 4px; color: var(--muted); }
   @media (max-width: 640px) { .bar { margin-top: 0; justify-content: flex-start; } input { width: 100%; } .search { flex: 1 1 100%; } }

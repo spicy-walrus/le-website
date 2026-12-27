@@ -1,6 +1,6 @@
 {
   "name": "The Jacob Reynolds",
-  "description": "A endless crisis visualised: QA, Existence and Titillating tirades.",
+  "description": "An endless crisis visualised: QA, Existence and Titillating tirades.",
   "github": "https://github.com/spicy-walrus",
   "linkedin": "https://www.linkedin.com/in/jacob-reynolds-526630187/",
   "home": {
@@ -27,7 +27,7 @@
     "kicker": "Stage 4 · Gale Force Laser-Kiwi.",
     "headline": "Still walking. Still testing.",
     "intro": "Bonjour I am Jacob, this is an about page congratulations on making it this far.",
-    "bio": "TBD",
+    "bio": "I test software for a living, which mostly means asking “what if someone does this?” until somebody sighs. I set off from Bury St Edmunds, went by way of Adelaide's heat and Dunedin's hills, and these days the Wellington wind does half the stress testing for me.\n\nOff the clock I build zesty, a small proxy that breaks networks on purpose. Yes, that is how I relax.",
     "photo": "",
     "stages": [
       {

@@ -28,7 +28,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
   return { text: lines.concat(lines).join("\n"), dur: `${40 + ((i * 13) % 35)}s`, offset: `${-((i * 53) % 400)}px` };
 });
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} published={post?.data.date}>
   <div class="qa-page">
     <div class="rain" aria-hidden="true">
       {rain.map((c) => <span style={`margin-top:${c.offset};animation-duration:${c.dur}`}>{c.text}</span>)}
@@ -40,6 +40,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
         <a href="/" class="brand">~/<span>{handle}</span></a>
         <SiteNav theme="qa" current="qa" />
       </header>
+      <main id="main" tabindex="-1">
 
       <p class="crumb"><a href="/">home</a> / {post ? <><a href="/qa/" class="lime">qa</a> / {post.id}</> : <span class="lime">qa</span>}</p>
       <h1 data-pagefind-body={index}>{title}</h1>
@@ -98,6 +99,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
       </div>
 
       <slot name="after" />
+      </main>
 
       <footer><span>© {new Date().getUTCFullYear()} {handle} · built with astro</span><FooterLinks variant="term" /><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
     </div>
@@ -115,15 +117,20 @@ const rain = Array.from({ length: 26 }, (_, i) => {
 
   async function get(path: string): Promise<unknown> {
     const key = `repo-live:${path}`;
-    const hit = sessionStorage.getItem(key);
-    if (hit) {
-      const { at, body } = JSON.parse(hit) as { at: number; body: unknown };
+    try {
+      const { at, body } = JSON.parse(sessionStorage.getItem(key) ?? "null") as { at: number; body: unknown };
       if (Date.now() - at < 10 * 60_000) return body;
+    } catch { /* nothing kept, or no storage in this browser */ }
+    try {
+      const res = await fetch(`https://api.github.com/${path}`, { headers: { Accept: "application/vnd.github+json" } });
+      const body: unknown = await res.json().catch(() => null);
+      try {
+        if (res.ok || res.status === 404) sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), body }));
+      } catch { /* full, or none */ }
+      return body;
+    } catch {
+      return null; // this fact stays as the post has it, the others go on
     }
-    const res = await fetch(`https://api.github.com/${path}`, { headers: { Accept: "application/vnd.github+json" } });
-    const body: unknown = await res.json().catch(() => null);
-    if (res.ok || res.status === 404) sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), body }));
-    return body;
   }
 
   function badge(key: "ci" | "release", b: Badge | null) {

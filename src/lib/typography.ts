@@ -5,19 +5,16 @@
  */
 const NOT_PROSE = /(`[^`]*`|\]\((?:[^()]|\([^()]*\))*\)|<[^>\s][^>]*>)/;
 
+const PROSE_QUOTE = new RegExp(`${NOT_PROSE.source}|["']`, "g");
+/** A quote opens at the start, after a space, a bracket or a dash, and right behind an opening tag. */
+const opens = (before: string) => /(^|[\s([{\u2014-]|<[a-z][^<>]*>)$/i.test(before);
+
 export const smartQuotes = (text: string) =>
-  text
-    .split(NOT_PROSE)
-    .map((part, i) =>
-      i % 2
-        ? part
-        : part
-            .replace(/(^|[\s([{\u2014-])"/g, "$1\u201c")
-            .replace(/"/g, "\u201d")
-            .replace(/(^|[\s([{\u2014-])'/g, "$1\u2018")
-            .replace(/'/g, "\u2019"),
-    )
-    .join("");
+  text.replace(PROSE_QUOTE, (m, skip: string | undefined, at: number) => {
+    if (skip) return m;
+    const open = opens(text.slice(0, at));
+    return m === '"' ? (open ? "\u201c" : "\u201d") : open ? "\u2018" : "\u2019";
+  });
 
 /** Paragraphs of a text field: a blank line starts a new one. */
 export const paragraphs = (text: string): string[] =>

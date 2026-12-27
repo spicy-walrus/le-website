@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      small: { update-types: [minor, patch] } # one pull request for all of them
+    ignore:
+      # Until @astrojs/check and @astrojs/svelte take it (28 Dec 2026: up to 6; @volar/kit: below 7).
+      - { dependency-name: typescript, update-types: ["version-update:semver-major"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] }

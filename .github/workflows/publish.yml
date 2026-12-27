@@ -1,0 +1,30 @@
+name: Publish
+# The button that puts `main` live. A push alone doesn't: each publish costs Netlify credits.
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: publish # one at a time
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: { name: production, url: https://spicy-walrus.com } # shows up under Deployments
+    steps:
+      - name: Ask Netlify to build main
+        env: { HOOK: "${{ secrets.NETLIFY_BUILD_HOOK }}" }
+        run: |
+          [ -n "$HOOK" ] || { echo "::error::The secret NETLIFY_BUILD_HOOK is missing in the environment production."; exit 1; }
+          curl -fsS -X POST -d '{}' -o /dev/null "$HOOK" || { echo "::error::Netlify didn't take the build hook."; exit 1; }
+      - name: Wait until this commit is live
+        run: |
+          for _ in $(seq 60); do
+            live=$(curl -fsS --max-time 10 "https://spicy-walrus.com/version.txt?$RANDOM" || true)
+            [ "$live" = "$GITHUB_SHA" ] && { echo "Live: $live"; exit 0; }
+            sleep 10
+          done
+          echo "::error::Not live after 10 minutes; the site says: ${live:-nothing}. Look at the deploys in Netlify: credits used up, a failed build, or a newer push to main."
+          exit 1

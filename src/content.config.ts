@@ -5,7 +5,7 @@ import { block, dropNulls } from "./lib/blocks";
 
 const repo = z.object({
   name: z.string(),
-  url: z.url(),
+  url: z.url({ protocol: /^https$/ }), // it becomes a link: no javascript:
   summary: z.string(),
   badges: z.array(z.object({ label: z.string(), tone: z.enum(["green", "orange", "blue", "grey"]) })).default([]),
   stats: z.string().optional(),

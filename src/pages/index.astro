@@ -11,7 +11,7 @@ import FooterLinks from "../components/FooterLinks.astro";
 import { formatDate, newestFirst, postText, readingMinutes } from "../lib/posts";
 
 const posts = newestFirst(await getCollection("blog"));
-const latest = (kind: string) => posts.find((p) => p.data.kind === kind)!;
+const latest = (kind: string) => posts.find((p) => p.data.kind === kind); // none: no tile
 const qa = latest("qa"), ex = latest("existence"), tt = latest("tirade");
 const mins = (p: (typeof posts)[number]) => readingMinutes(postText(p));
 const list = posts.map((p) => ({ url: `/blog/${p.id}/`, title: p.data.title, description: p.data.description, kind: p.data.kind, date: formatDate(p.data.date) }));
@@ -32,6 +32,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
         <a href="/" class="brand">{site.name}<span>.</span></a>
         <SiteNav theme="home" current="home" />
       </header>
+      <main id="main" tabindex="-1">
 
       <section class="hero">
         <h1>{site.home.headline}</h1>
@@ -39,6 +40,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
       </section>
 
       <div class="bento">
+        {qa && (
         <a class="tile qa" href={`/blog/${qa.id}/`}>
           <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
           <div class="rain" aria-hidden="true">
@@ -51,7 +53,9 @@ const rain = Array.from({ length: 12 }, (_, i) => {
             <span class="meta">{formatDate(qa.data.date)} · {mins(qa)} min</span>
           </div>
         </a>
+        )}
 
+        {ex && (
         <a class="tile ex" href={`/blog/${ex.id}/`}>
           <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
           <svg aria-hidden="true" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
@@ -67,7 +71,9 @@ const rain = Array.from({ length: 12 }, (_, i) => {
             <span class="meta">{formatDate(ex.data.date)} · {mins(ex)} min</span>
           </div>
         </a>
+        )}
 
+        {tt && (
         <a class="tile tt" href={`/blog/${tt.id}/`}>
           <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
           <div class="rays" aria-hidden="true"></div>
@@ -77,6 +83,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
             <span class="title">{tt.data.title}</span>
           </div>
         </a>
+        )}
 
         <div id="about" class="tile about">
           {paragraphs(site.home.about).map((p) => <p>{p}</p>)}
@@ -96,6 +103,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
         <h2>Everything</h2>
         <PostFinder client:visible posts={list} />
       </section>
+      </main>
 
       <footer><span>© {new Date().getFullYear()} {site.name} · Built with Astro · hosted on Netlify</span><FooterLinks variant="tile" color="var(--qa)" /></footer>
     </div>
