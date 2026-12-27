@@ -6,7 +6,7 @@ visitor's own browser (localStorage) and never sent anywhere.
 
 ## Supported versions
 
-Only the live site (https://spicy-walrus-le-website.netlify.app) and the `main` branch are supported.
+Only the live site (https://spicy-walrus.com) and the `main` branch are supported.
 Older commits and deploy previews are not.
 
 ## Reporting a vulnerability

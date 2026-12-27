@@ -4,7 +4,7 @@
 
 A personal blog in three moods, each with its own page design: **QA** (a test log with falling code),
 **Existence** (a travel map) and **Titillating tirades** (art deco).
-Live at **https://spicy-walrus-le-website.netlify.app**.
+Live at **https://spicy-walrus.com**.
 
 ## How it's built
 
