@@ -1,13 +1,13 @@
 ---
+import { paragraphs } from "../../lib/typography";
 interface Props { premises: string[]; conclusion: string }
 const { premises, conclusion } = Astro.props;
-const roman = ["I.", "II.", "III.", "IV.", "V."];
 ---
 <section aria-label="The argument" class="outer">
   <div class="inner">
     <h2>The argument</h2>
     <ol>
-      {premises.map((p, i) => <li><span class="mark">{roman[i]}</span><span>{p}</span></li>)}
+      {premises.map((p) => <li><span class="mark" aria-hidden="true"></span><div>{paragraphs(p).map((x) => <p>{x}</p>)}</div></li>)}
       <li class="therefore"><span class="mark">∴</span><span>{conclusion}</span></li>
     </ol>
   </div>
@@ -17,8 +17,12 @@ const roman = ["I.", "II.", "III.", "IV.", "V."];
   .outer { max-width: 680px; padding: 6px; border: 1px solid var(--t-metal); }
   .inner { border: 1px solid var(--t-line); padding: 30px 34px; display: flex; flex-direction: column; gap: 16px; background: var(--t-panel); }
   h2 { margin: 0; text-align: center; font-family: var(--font-label); font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--t-metal); }
-  ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 20px; line-height: 1.5; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: premise; display: flex; flex-direction: column; gap: 14px; font-size: 20px; line-height: 1.5; }
   li { display: flex; gap: 18px; }
+  li:not(.therefore) { counter-increment: premise; }
+  li:not(.therefore) .mark::before { content: counter(premise, upper-roman) "."; }
+  li p { margin: 0; }
+  li p + p { margin-top: 0.7em; }
   .mark { flex: 0 0 34px; font-family: var(--font-display-t); font-style: italic; color: var(--t-metal); }
   .therefore { padding-top: 14px; border-top: 1px solid var(--t-line); font-style: italic; color: var(--t-head); }
 </style>

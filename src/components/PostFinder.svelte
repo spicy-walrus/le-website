@@ -68,7 +68,7 @@
   {/each}
 </ul>
 {#if shown.length === 0}
-  <p class="none" role="status">No posts match “{query}”.</p>
+  <p class="none" role="status">{query.trim() ? `No posts match “${query}”.` : "Nothing here yet."}</p>
 {/if}
 
 <style>

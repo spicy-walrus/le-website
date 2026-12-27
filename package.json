@@ -8,7 +8,7 @@
     "build:test": "astro build --mode fixtures --outDir dist-test && pagefind --site dist-test",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "e2e": "playwright test",
     "e2e:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.1-noble bash -lc 'npm i -g pnpm@12.30.1 >/dev/null && CI=true pnpm install --frozen-lockfile && pnpm build:test && pnpm exec playwright test e2e/visual.spec.ts --update-snapshots=all'"
   },

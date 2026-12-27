@@ -5,15 +5,26 @@
   const key = $derived(`vote:${id}`);
   let picked = $state<number | null>(null);
 
+  let kept = $state(true); // false where the browser keeps nothing, as with cookies blocked
+
   onMount(() => {
-    const saved = Number(localStorage.getItem(key));
-    if (localStorage.getItem(key) !== null && saved >= 0 && saved < options.length) picked = saved;
+    try {
+      const saved = localStorage.getItem(key);
+      const i = Number(saved);
+      if (saved !== null && Number.isInteger(i) && i >= 0 && i < options.length) picked = i;
+    } catch {
+      kept = false;
+    }
   });
 
   function pick(i: number) {
     picked = picked === i ? null : i;
-    if (picked === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, String(picked));
+    try {
+      if (picked === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, String(picked));
+    } catch {
+      kept = false;
+    }
   }
 </script>
 
@@ -26,7 +37,9 @@
   {/each}
 </div>
 <p class="note" role="status">
-  {picked === null ? "Pick one. It stays in this browser; nothing is sent anywhere." : "Noted. Tap it again to change your mind."}
+  {picked !== null
+    ? `Noted${kept ? "" : ", until you leave the page"}. Tap it again to change your mind.`
+    : kept ? "Pick one. It stays in this browser; nothing is sent anywhere." : "Pick one. Nothing is sent anywhere, and this browser won’t keep it."}
 </p>
 
 <style>

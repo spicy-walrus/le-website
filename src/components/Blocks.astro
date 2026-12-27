@@ -19,8 +19,8 @@ interface Props { blocks: Block[]; kind: Kind; slug: string }
 const { blocks, kind, slug } = Astro.props;
 
 const md = (s: string) => marked.parse(smartQuotes(s), { async: false });
-/** Adds the margin-note number at the end of the last paragraph. */
-const withMarker = (html: string, n: number) => html.replace(/<\/p>\s*$/, `<sup>${n}</sup></p>`);
+/** Adds the margin-note number at the end of the last paragraph or list item. */
+const withMarker = (html: string, n: number) => html.replace(/(<\/(?:p|li)>)(?!.*<\/(?:p|li)>)/s, `<sup>${n}</sup>$1`);
 const LAYER_TONES = [["#ffe8a3", "#1b1a17"], ["#ffb547", "#1b1a17"], ["#ff7a59", "#1b1a17"], ["#3a3f8f", "#ffffff"]];
 const LAYER_HEIGHT = { small: 56, medium: 80, large: 120 };
 const TINTS = ["#cff3ee", "#dde3ff", "#ffe8a3"];
@@ -69,5 +69,7 @@ let votes = 0;
     case "vote":
       // The first poll keeps the post's own key, so picks saved before a post had two polls still show.
       return <Vote client:visible id={votes++ === 0 ? slug : `${slug}-${votes}`} options={b.options} />;
+    default:
+      return b satisfies never; // a new block type needs its case above
   }
 })}

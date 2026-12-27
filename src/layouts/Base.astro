@@ -10,8 +10,11 @@ import "../styles/theme.css";
 import "../styles/buttons.css";
 import { site } from "../lib/site";
 
-interface Props { title: string; description?: string }
-const { title, description = site.description } = Astro.props;
+interface Props { title: string; description?: string; published?: Date }
+const { title, description = site.description, published } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+// For search engines: a post, who wrote it and when.
+const article = published && { "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, url, datePublished: published.toISOString().slice(0, 10), author: { "@type": "Person", name: "Jacob Reynolds", url: Astro.site } };
 const pageTitle = title === "le website" ? title : `${title} · le website`;
 ---
 <html lang="en">
@@ -21,7 +24,18 @@ const pageTitle = title === "le website" ? title : `${title} · le website`;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" type="application/rss+xml" title="le website" href="/rss.xml" />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    <meta property="og:site_name" content="le website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL("/images/share.png", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {article && <script is:inline type="application/ld+json" set:html={JSON.stringify(article).replaceAll("<", "\\u003c")} />}
   </head>
   <body>
     <slot />

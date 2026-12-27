@@ -49,4 +49,4 @@ export const block = z.discriminatedUnion("type", [
 export type Block = z.infer<typeof block>;
 
 /** "Where it sits" → "where-it-sits", for heading ids and the contents list. */
-export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-");
+export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/[\s_]+/g, "-") || "section";

@@ -27,7 +27,7 @@ const pinSpots = [{ x: 1080, y: 300, lx: 1110 }, { x: 90, y: 1250, lx: 124 }, { 
 const pins = ["HOME", ...(trip?.stops ?? Astro.props.stops ?? [])].slice(0, 4).map((label, i) => ({ label, ...pinSpots[i], color: PINS[i], delay: `${i * 0.6}s` }));
 const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} published={post?.data.date}>
   <div class="x-page">
     <svg class="map" aria-hidden="true" viewBox="0 0 1280 4300" preserveAspectRatio="xMidYMin slice">
       <defs>

@@ -15,6 +15,12 @@ describe("smartQuotes", () => {
     expect(smartQuotes(`<a href="https://x.com">it's</a>`)).toBe(`<a href="https://x.com">it\u2019s</a>`);
     expect(smartQuotes("<https://x.com/it's>")).toBe("<https://x.com/it's>");
   });
+  it("closes a quote right behind code, a link or a closing tag", () => {
+    expect(smartQuotes('He said "use `x`"')).toBe("He said \u201cuse `x`\u201d");
+    expect(smartQuotes('"see [it](/a)", then')).toBe("\u201csee [it](/a)\u201d, then");
+    expect(smartQuotes("the `id`'s place")).toBe("the `id`\u2019s place");
+    expect(smartQuotes('<em>"Hi"</em> and "<b>no</b>"')).toBe("<em>\u201cHi\u201d</em> and \u201c<b>no</b>\u201d");
+  });
 });
 
 describe("paragraphs", () => {

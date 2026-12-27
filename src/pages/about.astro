@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import { paragraphs } from "../lib/typography";
 import "@fontsource/press-start-2p/400.css";
 import "@fontsource/vt323/400.css";
@@ -52,8 +53,12 @@ const leaves = Array.from({ length: 7 }, (_, i) => ({ y: 30 + ((i * 17) % 50), d
 // Inlined so the sky is chosen before the first paint; without JavaScript the page stays at dusk.
 const skyScript = `document.currentScript.parentElement.dataset.sky=(${pickSky.toString()})(new Date().getHours(),new URLSearchParams(location.search).get("sky"));`;
 const kicker = about.kicker.split("{time}");
+// Astro doesn't count is:inline into the page's security policy.
+const sha256 = (t: string) => `sha256-${createHash("sha256").update(t).digest("base64")}` as const;
+Astro.csp?.insertStyleHash(sha256(skyCss()));
+Astro.csp?.insertScriptHash(sha256(skyScript));
 ---
-<Base title="About" description={`${about.intro} ${about.bio}`}>
+<Base title="About" description={about.intro}>
   <style is:inline set:html={skyCss()}></style>
   <div class="about-page" data-sky="dusk">
     <script is:inline set:html={skyScript}></script>

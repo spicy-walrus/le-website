@@ -8,6 +8,15 @@ publish = "dist"
 # Previews of pull requests are free: built unless nothing that ends up on the site changed. The CMS drafts branch (content) never is.
 ignore = "test \"$BRANCH\" = main || test \"$BRANCH\" = content || git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src public astro.config.mjs package.json pnpm-lock.yaml pnpm-workspace.yaml netlify.toml .node-version"
 
+# The pages carry their own policy for scripts (astro.config.mjs). These hold for /admin as well: nobody may lay it into a page of theirs.
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Content-Security-Policy = "frame-ancestors 'none'"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
 # The address before the site had its own domain: old links lead on, page by page.
 [[redirects]]
 from = "https://spicy-walrus-le-website.netlify.app/*"
