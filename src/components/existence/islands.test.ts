@@ -24,4 +24,13 @@ describe("DayTabs", () => {
     expect(screen.getByRole("tab", { name: "Day 3" }).getAttribute("aria-selected")).toBe("true");
     expect(screen.getByRole("tabpanel", { name: "Day 3" }).textContent).toContain("Day 3 tip");
   });
+  it("goes along the days by the arrow keys, with one stop for the Tab key", async () => {
+    render(DayTabs, { days: [day("Day 1"), day("Day 2"), day("Day 3")], colors: ["red"] });
+    const tabs = screen.getAllByRole("tab");
+    tabs[0].focus();
+    await fireEvent.keyDown(tabs[0], { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(tabs[2]);
+    expect(screen.getByRole("tabpanel", { name: "Day 3" }).textContent).toContain("Day 3 text");
+    expect(tabs.map((t) => t.tabIndex)).toEqual([-1, -1, 0]);
+  });
 });

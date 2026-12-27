@@ -27,7 +27,7 @@ const posts = newestFirst((await getCollection("blog")).filter((p) => p.data.kin
 </QaPost>
 
 <style>
-  .runs { list-style: none; margin: 0; padding: 0; border: 1px solid #262b33; border-radius: 12px; overflow: hidden; background: #0a0c0e; }
+  .runs { list-style: none; margin: 0; padding: 0; border: 1px solid #262b33; border-radius: 12px; background: #0a0c0e; }
   li + li { border-top: 1px solid #262b33; }
   /* .runs li > a outranks the article's lime underlined link style */
   .runs li > a { display: flex; align-items: center; gap: 12px 20px; padding: 20px 22px; flex-wrap: wrap; color: inherit; text-decoration: none; }

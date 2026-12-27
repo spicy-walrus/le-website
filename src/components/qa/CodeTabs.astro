@@ -15,14 +15,27 @@ const { tabs } = Astro.props;
 </div>
 
 <script>
+  import { tabFor } from "../../lib/tabs";
   for (const root of document.querySelectorAll<HTMLElement>("[data-codetabs]")) {
     const panels = [...root.querySelectorAll<HTMLElement>(".panels > pre")];
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
     const show = (n: number) => {
       panels.forEach((p, i) => (p.hidden = i !== n));
-      tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === n)));
+      tabs.forEach((t, i) => {
+        t.setAttribute("aria-selected", String(i === n));
+        t.tabIndex = i === n ? 0 : -1; // Tab leads into the row, the arrows along it
+      });
     };
-    tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(i));
+      t.addEventListener("keydown", (e) => {
+        const to = tabFor(e.key, i, tabs.length);
+        if (to === null) return;
+        e.preventDefault();
+        show(to);
+        tabs[to].focus();
+      });
+    });
     show(0);
   }
 </script>

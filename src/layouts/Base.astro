@@ -1,7 +1,6 @@
 ---
 import "@fontsource/allo/400.css";
 import "@fontsource/allo/400-italic.css";
-import "@fontsource/allo/500.css";
 import "@fontsource/allo/600.css";
 import "@fontsource/allo/700.css";
 import "@fontsource-variable/geist-mono";
@@ -38,6 +37,7 @@ const pageTitle = title === "le website" ? title : `${title} · le website`;
     {article && <script is:inline type="application/ld+json" set:html={JSON.stringify(article).replaceAll("<", "\\u003c")} />}
   </head>
   <body>
+    <a class="skip" href="#main">Skip to the content</a>
     <slot />
   </body>
 </html>

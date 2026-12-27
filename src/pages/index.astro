@@ -32,6 +32,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
         <a href="/" class="brand">{site.name}<span>.</span></a>
         <SiteNav theme="home" current="home" />
       </header>
+      <main id="main" tabindex="-1">
 
       <section class="hero">
         <h1>{site.home.headline}</h1>
@@ -102,6 +103,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
         <h2>Everything</h2>
         <PostFinder client:visible posts={list} />
       </section>
+      </main>
 
       <footer><span>© {new Date().getFullYear()} {site.name} · Built with Astro · hosted on Netlify</span><FooterLinks variant="tile" color="var(--qa)" /></footer>
     </div>

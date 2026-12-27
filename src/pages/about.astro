@@ -88,14 +88,14 @@ Astro.csp?.insertScriptHash(sha256(skyScript));
         <a href="/" class="brand">{site.name}</a>
         <SiteNav theme="about" current="about" />
       </header>
-      <section class="hero">
+      <section class="hero" aria-labelledby="title">
         <p class="px kicker">{kicker.map((part, i) => <>{i > 0 && <span class="sky-word"></span>}{part}</>)}</p>
-        <h1 class="px">{about.headline}</h1>
+        <h1 id="title" class="px">{about.headline}</h1>
       </section>
     </div>
     </div>
 
-    <main class="wrap content">
+    <main id="main" tabindex="-1" class="wrap content">
       <section class="player" aria-label="About me">
         {about.photo
           ? <img class="avatar" src={about.photo} alt={site.name} width="200" height="200" />

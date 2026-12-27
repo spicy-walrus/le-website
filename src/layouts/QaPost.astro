@@ -40,6 +40,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
         <a href="/" class="brand">~/<span>{handle}</span></a>
         <SiteNav theme="qa" current="qa" />
       </header>
+      <main id="main" tabindex="-1">
 
       <p class="crumb"><a href="/">home</a> / {post ? <><a href="/qa/" class="lime">qa</a> / {post.id}</> : <span class="lime">qa</span>}</p>
       <h1 data-pagefind-body={index}>{title}</h1>
@@ -98,6 +99,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
       </div>
 
       <slot name="after" />
+      </main>
 
       <footer><span>© {new Date().getUTCFullYear()} {handle} · built with astro</span><FooterLinks variant="term" /><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
     </div>

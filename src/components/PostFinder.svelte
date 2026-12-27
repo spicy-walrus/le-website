@@ -78,7 +78,7 @@
   a:hover .post-title { color: var(--accent); }
   .kind { flex: 0 0 170px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .post-title { flex: 999 1 360px; font-size: 18px; font-weight: 500; }
+  .post-title { flex: 999 1 360px; font-size: 18px; font-weight: 600; }
   .date { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
   .none { margin: 0; padding: 18px 4px; color: var(--muted); }
   @media (max-width: 640px) { .bar { margin-top: 0; justify-content: flex-start; } input { width: 100%; } .search { flex: 1 1 100%; } }

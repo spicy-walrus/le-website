@@ -68,6 +68,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
         <a href="/" class="brand">{site.name}</a>
         <SiteNav theme="existence" current="existence" />
       </header>
+      <main id="main" tabindex="-1">
 
       <section class="hero">
         <span class="sticker">{post ? "EXISTENCE · TRAVEL LOG" : "EXISTENCE · ALL TRIPS"}</span>
@@ -142,6 +143,7 @@ const postcardTints = ["#ffd84d", "#ff7a59", "#14b8a6"];
       )}
 
       <slot name="after" />
+      </main>
 
       <footer><span>© {new Date().getUTCFullYear()} {site.name}{date && ` · ${formatDate(date)} · ${minutes} min read`}</span><FooterLinks variant="stamp" color="#ffb347" /><a class="btn btn--stamp btn--sm" style="--c: #ff7a6b" href="/"><Icon name="back" size={16} />Back home</a></footer>
     </div>
