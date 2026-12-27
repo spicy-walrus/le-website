@@ -7,11 +7,15 @@ import "@fontsource-variable/geist-mono";
 import "@fontsource/playfair-display/600-italic.css";
 import "../styles/theme.css";
 import "../styles/buttons.css";
+import { createHash } from "node:crypto";
 import { site } from "../lib/site";
 
 interface Props { title: string; description?: string; published?: Date }
 const { title, description = site.description, published } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
+// Before the first paint, so that nothing moves for a moment (MotionButton.astro).
+const motion = `try{if(localStorage.getItem("motion")==="off")document.documentElement.dataset.motion="off"}catch{}`;
+Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(motion).digest("base64")}`);
 // For search engines: a post, who wrote it and when.
 const article = published && { "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, url, datePublished: published.toISOString().slice(0, 10), author: { "@type": "Person", name: "Jacob Reynolds", url: Astro.site } };
 const pageTitle = title === "le website" ? title : `${title} · le website`;
@@ -21,6 +25,7 @@ const pageTitle = title === "le website" ? title : `${title} · le website`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
+    <script is:inline set:html={motion}></script>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={url} />

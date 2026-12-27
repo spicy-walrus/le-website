@@ -12,7 +12,7 @@ Live at **https://spicy-walrus.com**.
 - [Pagefind](https://pagefind.app) search, indexed at build time.
 - Posts are Markdown with a list of typed blocks, edited in [Sveltia CMS](https://sveltiacms.app) at `/admin`.
 - Hosted on Netlify: `main` goes live by the **Publish** button; pull requests get team-only previews.
-- No server, database, cookies or analytics. All motion stops under *Reduce Motion*.
+- No server, database, cookies or analytics. All motion stops under *Reduce Motion* and by the button in the footer.
 
 ## Run it
 

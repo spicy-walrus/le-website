@@ -20,7 +20,7 @@ for (const t of TOPICS) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(t.heading);
     // The topic page marks its own tab (QA's tabs use short names).
     await expect(page.getByRole("navigation", { name: "Main" }).locator('[aria-current="page"]')).toContainText(t.short === "qa" ? "qa" : t.tab);
-    const first = page.locator("main, article, .listing, .runs, .entries").getByRole("link").first();
+    const first = page.locator("article, .listing, .runs, .entries").getByRole("link").first();
     const href = await first.getAttribute("href");
     expect(href).toMatch(/^\/blog\/.+\/$/);
     await first.click();

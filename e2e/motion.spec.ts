@@ -153,3 +153,41 @@ test.describe("with reduced motion", () => {
     expect(await page.locator(".scene .ground").evaluate((g) => (g as HTMLElement).style.backgroundPositionX)).toBe("");
   });
 });
+
+test.describe("the button in the footer", () => {
+  test.use({ reducedMotion: "no-preference" });
+  const moving = () => document.getAnimations().filter((a) => a.playState === "running").length;
+
+  for (const path of ["/", "/about/", "/qa/", "/existence/", "/tirades/"]) {
+    test(`${path}: holds everything still, there and on the next page, until it is pressed again`, async ({ page }) => {
+      await page.goto(path);
+      expect(await page.evaluate(moving)).toBeGreaterThan(0);
+      const button = page.getByRole("button", { name: /^\W*Motion: / });
+      await button.click();
+      await expect(button).toContainText("Motion: off");
+      expect(await page.evaluate(moving)).toBe(0);
+      await page.goto("/qa/");
+      expect(await page.evaluate(moving)).toBe(0);
+      await page.getByRole("button", { name: /Motion: off/ }).click();
+      expect(await page.evaluate(moving)).toBeGreaterThan(0);
+    });
+  }
+
+  test("About: the runner stops and goes on", async ({ page }) => {
+    await page.goto("/about/?gust");
+    const at = () => page.locator(".ground").evaluate((e) => (e as HTMLElement).style.backgroundPositionX);
+    const start = await at();
+    await expect.poll(at).not.toBe(start);
+    await page.getByRole("button", { name: /Motion: on/ }).click();
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(100);
+    const held = await at();
+    await page.waitForTimeout(400);
+    expect(await at()).toBe(held);
+  });
+});
+
+test("with reduced motion there is no such button", async ({ page }) => {
+  await page.goto("/qa/");
+  await expect(page.getByRole("button", { name: /Motion/ })).toHaveCount(0);
+});
