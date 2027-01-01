@@ -39,7 +39,7 @@ Open `/admin` on the live site and sign in with a GitHub token (fine-grained, th
 - **Site settings:** your name, the home page headline, intro, About and Now tiles, GitHub link, each topic page's title and intro, and the About page (headline, bio, optional photo, and the list of places).
 
 Saves go to the **`content` branch** as drafts: no build, nothing goes live. To publish a batch, merge `content` into `main`
-(a pull request `content → main` on GitHub, or `git merge origin/content` locally and push). Then press **Publish**.
+with a pull request `content → main` on GitHub: `main` takes nothing before its checks are green. Then press **Publish**.
 
 Block types live in `src/lib/blocks.ts`, site text in `src/data/site.json` (schema in `src/lib/site.ts`); both are mirrored in
 `public/admin/config.yml`, and unit tests fail if they drift apart. A new block type also needs a case in `src/components/Blocks.astro`.
