@@ -6,7 +6,7 @@ import FlipMosaic from "../components/FlipMosaic.astro";
 import PostFinder from "../components/PostFinder.svelte";
 import Icon from "../components/Icon.astro";
 import SiteNav from "../components/SiteNav.astro";
-import { site } from "../lib/site";
+import { site, year } from "../lib/site";
 import FooterLinks from "../components/FooterLinks.astro";
 import { formatDate, newestFirst, postText, readingMinutes } from "../lib/posts";
 
@@ -105,7 +105,7 @@ const rain = Array.from({ length: 12 }, (_, i) => {
       </section>
       </main>
 
-      <footer><span>© {new Date().getFullYear()} {site.name} · Built with Astro · hosted on Netlify</span><FooterLinks variant="tile" color="var(--qa)" /></footer>
+      <footer><span>© {year} {site.name} · Built with Astro · hosted on Netlify</span><FooterLinks variant="tile" color="var(--qa)" /></footer>
     </div>
   </div>
 </Base>
