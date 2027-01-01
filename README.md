@@ -28,7 +28,7 @@ pnpm e2e          # Playwright against dist/ (build first)
 pnpm e2e:update   # remake screenshot baselines in the Playwright Linux image (needs Docker)
 ```
 
-CI runs all of it on every push and pull request. Screenshot comparisons only run on Linux.
+CI runs on pull requests and pushes to `main`. It checks production dependencies and flags high or critical advisories across the full lockfile. Screenshot comparisons only run on Linux.
 
 ## Writing posts
 
@@ -46,9 +46,13 @@ Block types live in `src/lib/blocks.ts`, site text in `src/data/site.json` (sche
 
 ## Publishing
 
-GitHub → **Actions** → **Publish** → **Run workflow**. It runs all checks, asks Netlify to build `main` and is green once the live
-site says that it is that commit (`/version.txt`). Each run stands under **Deployments**. A push alone puts nothing live: each
-publish costs 15 of the month's 300 Netlify credits, and once they are used up nothing can go live until they renew.
+GitHub → **Actions** → **Publish** → **Run workflow**. It runs all checks, asks Netlify to build `main` and waits for
+`/version.txt` to match the chosen commit. It then checks the security headers on `/` and `/admin/` and the script policy on the home page.
+If that last check fails, the site may already be live. To repeat the check without publishing, run
+`node scripts/check-live-site.mjs <full-commit-sha>` with Node 24.
+
+Each run stands under **Deployments**. A push alone puts nothing live. Each publish costs 15 of the month's 300 Netlify credits,
+and once they are used up nothing can go live until they renew.
 
 Set up once: a build hook in Netlify (Project configuration → Build & deploy → Build hooks, branch `main`), kept on GitHub as the
 secret `NETLIFY_BUILD_HOOK` of the environment `production`.
