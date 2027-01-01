@@ -7,7 +7,7 @@ import "@fontsource/vt323/400.css";
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import SiteNav from "../components/SiteNav.astro";
-import { site } from "../lib/site";
+import { site, year } from "../lib/site";
 import { heightAt, pickSky, skyCss } from "../lib/scene";
 
 const about = site.about;
@@ -147,7 +147,7 @@ Astro.csp?.insertScriptHash(sha256(skyScript));
           <a class="sign" href="/rss.xml">→ RSS</a>
           <MotionButton class="sign" />
         </div>
-        <p class="px small">© {new Date().getUTCFullYear()} {site.name} · To be continued…</p>
+        <p class="px small">© {year} {site.name} · To be continued…</p>
       </footer>
     </main>
   </div>

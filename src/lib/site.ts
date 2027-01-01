@@ -24,5 +24,7 @@ export const siteSchema = z.object({
 
 // Test builds (--mode fixtures) use fixed sample text so screenshots don't change when the real text does.
 export const site = siteSchema.parse(dropNulls(import.meta.env.MODE === "fixtures" ? fixture : real));
+/** For the footers. Fixed in test builds, or the screenshots break at New Year. */
+export const year = import.meta.env.MODE === "fixtures" ? 2026 : new Date().getUTCFullYear();
 /** The name in the QA pages' shell style: "The Jacob Reynolds" → "the-jacob-reynolds". */
 export const handle = slugify(site.name);

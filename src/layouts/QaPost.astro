@@ -6,7 +6,7 @@ import Base from "./Base.astro";
 import Icon from "../components/Icon.astro";
 import SiteNav from "../components/SiteNav.astro";
 import FooterLinks from "../components/FooterLinks.astro";
-import { handle } from "../lib/site";
+import { handle, year } from "../lib/site";
 import { formatDate } from "../lib/posts";
 import { githubRepo } from "../lib/repo-live";
 
@@ -101,7 +101,7 @@ const rain = Array.from({ length: 26 }, (_, i) => {
       <slot name="after" />
       </main>
 
-      <footer><span>© {new Date().getUTCFullYear()} {handle} · built with astro</span><FooterLinks variant="term" /><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
+      <footer><span>© {year} {handle} · built with astro</span><FooterLinks variant="term" /><a class="btn btn--term btn--sm" href="/"><Icon name="back" size={16} /><span>back home</span></a></footer>
     </div>
   </div>
 </Base>
