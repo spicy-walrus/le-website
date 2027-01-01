@@ -7,7 +7,7 @@ concurrency: publish # one at a time
 jobs:
   checks:
     if: github.ref == 'refs/heads/main'
-    uses: ./.github/workflows/ci.yml
+    uses: $/.github/workflows/ci.yml
   publish:
     needs: checks
     runs-on: ubuntu-latest
