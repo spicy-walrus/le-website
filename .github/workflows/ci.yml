@@ -20,6 +20,7 @@ jobs:
       - run: pnpm check
       - run: pnpm unused
       - run: pnpm audit --prod
+      - run: pnpm audit --audit-level high
       - run: pnpm test
       - run: pnpm build
   e2e:
